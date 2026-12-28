@@ -109,8 +109,12 @@ For $k=3$ write $Q=H_s^2$ and $L=U^{-1/2}$. The remaining trace equals that of
   (\Delta_u L)(L^{-1}QL^{-1})(L\Delta_u)(Q L^{-1})(L\Delta_u)Q .
 \]
 The three intervening operator norms are at most $\gamma^{-1}$,
-$\gamma^{-1/2}(\gamma+s)^{-1/2}$ and $(\gamma+s)^{-1}$ by $Q\preceq\gamma^{-1}U^{-1}$. Apply Proposition~\ref{p:cubic} with $\xi=0$ on $[1/4,3/4]$, setting the contractions to zero outside the shifted interval and using $C=P_{u-h}+\gamma U$ inside. After conditioning at $u$ this gives the integrable bound
-$\poly(m)e^{-m\eta/2}\gamma^{-3/2}(\gamma+s)^{-3/2}$ on the averaged absolute conditional trace. For $k\ge5$ use Lemma~\ref{l:odd} below at time $u$ with $B_s/\sqrt{w_s}$ fixed from $t$. The resulting estimate also integrates, since the prefactor is $w_s^k$. This proves \eqref{eq:absolute}.
+$\gamma^{-1/2}(\gamma+s)^{-1/2}$ and $(\gamma+s)^{-1}$ by $Q\preceq\gamma^{-1}U^{-1}$. By Section~\ref{d:iteration}, the pilot $U$ satisfies the risk bound with $\beta=0$. For large $m$ the shifted interval $[1/4+h,1/2+h]$ lies in $[1/4,3/4]$. On the shifted interval use $C=P_{u-h}+\gamma U$ and divide the two inner factors by their norm bounds. Extend these contractions by zero outside that interval. Taking the square root in Proposition~\ref{p:cubic} and using the norm bound on the final $Q$ gives
+\[
+ \EE\left|\EE\left[\tr\big((\Delta_u Q)^3\big)\mid\mathcal F_u\right]\right|
+ \le \poly(m)e^{-m\lambda_*/2}\gamma^{-3/2}(\gamma+s)^{-3/2}.
+\]
+Here the outer expectation averages over $u$. The factor of two from the ratio of the interval lengths is absorbed in the polynomial. The bound is integrable in $s$. For $k\ge5$ use Lemma~\ref{l:odd} below at time $u$ with $B_s/\sqrt{w_s}$ fixed from $t$. The resulting estimate also integrates, since the prefactor is $w_s^k$. This proves \eqref{eq:absolute}.
 
 \Needspace{7\baselineskip}
 \subsection{Polynomial approximation of the entropy integrand}\label{e:poly}
@@ -167,6 +171,3 @@ This construction gives a single finite rule at each dimension. The number of ne
 \Needspace{7\baselineskip}
 \subsection{Estimation of mutual information}\label{e:qmi}
 On each marginal, invert the ordinary shadow using the same records restricted to its $n$ sites. Project the average onto the density matrices in Frobenius norm after rescaling. By the full risk calculation in Section~\ref{a:tomo} and trace versus Frobenius norm, the expected squared trace norm error is at most $10^n/M$. This tends to zero exponentially. Entropy continuity and Markov's inequality give $o(1)$ error in probability for each marginal. Subtract the joint estimate and convert to bits. The fixed gap $\eps\log2-a_0>0$ absorbs both marginal errors and the joint excess by Markov's inequality. The worst-case failure probability tends to zero. This proves the upper assertion in Theorem~\ref{th:main} for sufficiently large dimensions. Finite smaller dimensions can be handled by ordinary tomography with an enlarged constant.
-
-
-

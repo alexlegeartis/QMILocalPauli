@@ -1,8 +1,8 @@
-/build/
+/paper/build/
 __pycache__/
 *.pyc
 .venv/
-/local-checks.txt
+local-checks.txt
 *.aux
 *.bbl
 *.blg

@@ -55,7 +55,7 @@ Here and below $\|\cdot\|_2$ on coefficient arrays sums over all three
 indices.
 
 \begin{lemma}[Approximation above the weight cutoff]\label{le:secfilter}
-For each fixed $0<\eta<1$ there is an array symmetric in $U,V$
+For each fixed filter tolerance $0<\vartheta<1$ there is an array symmetric in $U,V$
 such that $F_{UV}(P)$ vanishes for $w(P)\le p_*m$ and
 \begin{equation}\label{eq:secseed}
  F_{UV}(P)=t\sqrt r\, \varphi(w(P)/m)
@@ -66,9 +66,9 @@ and $l_0,\beta_l$ are bounded independently of $m$.
 Writing $a/(t\sqrt r)=\sum_j c_j E_j+e$ by orthogonal projection,
 we have for all sufficiently large $m$
 \begin{align}
- c_k&=1,\quad \sum_{j>k}c_j^2\le\eta^2,\quad
- \sum_{j<k}(1+k-j)0.994^{k-j}|c_j|\le\eta,\quad
- \|e\|_2=o(1),\quad \|a\|_2\le C_\eta t\sqrt r. \label{eq:secapprox}
+ c_k&=1,\quad \sum_{j>k}c_j^2\le\vartheta^2,\quad
+ \sum_{j<k}(1+k-j)0.994^{k-j}|c_j|\le\vartheta,\quad
+ \|e\|_2=o(1),\quad \|a\|_2\le C_\vartheta t\sqrt r. \label{eq:secapprox}
 \end{align}
 The array is invariant under simultaneous site permutations, as
 well as independent permutations of the three nonzero letters at each site of $Q$, and depends on $U,V$ only through their supports.
@@ -290,7 +290,7 @@ Since $\sum_V n_{UV,j}=t r_j\tau_j^2$, using \eqref{eq:secseed} and
 $\PP(P)=3^{w(P)}/D^2$ on the setting gives
 \begin{equation}\label{eq:setting}
  \sum_V\sum_{\substack{P\sim\theta\\\sigma(P)=\sigma(U+V)}}
-        F_{UV}(P)^2\le C_\eta D^2(r t/\nst )3^{-p_*m}.
+        F_{UV}(P)^2\le C_\vartheta D^2(r t/\nst )3^{-p_*m}.
 \end{equation}
 This is a row bound for every setting, including those chosen
 from the transcript.
@@ -308,8 +308,8 @@ For one representative of each coset modulo $S$ use the signed sum
  \mathcal E(u)=\sum_{[Q],U,V}|u_{[Q]}^{UV}|^2.
 \]
 For the part $a_F=a\mathbf1_{\mathcal N^c}$ we may require $\mathcal E(a_F)=o(rt^2m^{-20})$ with failure at most $1/16$.
-Character orthogonality gives the folded square for a pair as $\nst \EE_P|F_{F,UV}(P)|^2\mathbf1_{\{\sigma(P)=\sigma(U+V)\}}$, where $P$ is uniform on all words and $F_F$ is the transform of $a_F$. Except for $P=U+V$, averaging the indicator costs at most $(1+o(1))/\nst $. Parseval and \eqref{eq:secdefect} suffice there. At the exceptional word use $F_F=F-F_{\mathcal N}$, $|F_{UV}|\le C_\eta r/\tau_k$ from \eqref{eq:secseed}, and Cauchy--Schwarz on the $N_0$ terms. The total extra cost is at most
-$C_\eta \nst 4^{-m}t^2(r^2/\tau_k^2+N_0 r)=o(rt^2m^{-20})$, since $\tau_k^{-1}\le e^{0.00006m}$. Apply Markov's inequality. We defer fixing the code until the entropy estimate below.
+Character orthogonality gives the folded square for a pair as $\nst \EE_P|F_{F,UV}(P)|^2\mathbf1_{\{\sigma(P)=\sigma(U+V)\}}$, where $P$ is uniform on all words and $F_F$ is the transform of $a_F$. Except for $P=U+V$, averaging the indicator costs at most $(1+o(1))/\nst $. Parseval and \eqref{eq:secdefect} suffice there. At the exceptional word use $F_F=F-F_{\mathcal N}$, $|F_{UV}|\le C_\vartheta r/\tau_k$ from \eqref{eq:secseed}, and Cauchy--Schwarz on the $N_0$ terms. The total extra cost is at most
+$C_\vartheta \nst 4^{-m}t^2(r^2/\tau_k^2+N_0 r)=o(rt^2m^{-20})$, since $\tau_k^{-1}\le e^{0.00006m}$. Apply Markov's inequality. We defer fixing the code until the entropy estimate below.
 
 
 \Needspace{7\baselineskip}
@@ -338,7 +338,7 @@ In particular $\tr P_c\to1$ and $\tr P_c^2\le64$.
 One can choose a code satisfying all preceding conditions and a deterministic
 $L_0\succeq0$, scalar on the $\Pi_s$, such that
 \[
- \tr(L_0+L_0\log^+ L_0)\le C_A\eta+o(1),\qquad
+ \tr(L_0+L_0\log^+ L_0)\le C_A\vartheta+o(1),\qquad
        -L_0\preceq\mathcal X^\circ(a-a_c)\preceq L_0
 \]
 with probability tending to one. The same correction works at both
@@ -375,9 +375,9 @@ near words are in distinct cosets. Hence
 where $L(z)=t^{-1}(\sum_{U,V}\max_{[Q]}|z_{[Q]}^{UV}|^2)^{1/2}$.
 To verify the second bound write $b_F=\mathcal T a-b_N$. For $z=a_F$ or $b_F$, translating the latter back first, at fixed $U,V$ a coefficient of weight $w$ occurs at least $3^w$ times by axis symmetry. Use at most $2^{40}$ words of weight below $0.41m$ per coset, and at most $\nst $ others. Thus
 \[
- L(z)\le C_\eta\sqrt r(2^{40}3^{-0.016m/2}+\nst 3^{-0.41m/2}).
+ L(z)\le C_\vartheta\sqrt r(2^{40}3^{-0.016m/2}+\nst 3^{-0.41m/2}).
 \]
-The transformed near terms have $L\le C_\eta \nst \sqrt{N_0r}/D$ by flatness of $\mathcal T$ and Cauchy--Schwarz for each $U,V$. Since $\mathcal Tc=b_F-\mathcal T a_N$, the result follows from $h_r<0.016\log3$, $2h_{\rm st}+h_r<0.41\log3$ and $h_{\rm st}+(0.100+h_r)/2<\log2$.
+The transformed near terms have $L\le C_\vartheta \nst \sqrt{N_0r}/D$ by flatness of $\mathcal T$ and Cauchy--Schwarz for each $U,V$. Since $\mathcal Tc=b_F-\mathcal T a_N$, the result follows from $h_r<0.016\log3$, $2h_{\rm st}+h_r<0.41\log3$ and $h_{\rm st}+(0.100+h_r)/2<\log2$.
 
 \stephead{2}{Centered estimates on the near set}
 For a near array $u$ (or one translated by $\pauliy_*$) set
@@ -472,7 +472,7 @@ Here we may lose a factor $C m^2$ in $L^{m^2}$ norm. To verify this,
 decouple as above, and use the elementary Gaussian series bound
 $C m\sigma$ twice, first conditionally and then on the resulting
 block row and column. The four resulting norms for a series
-$\sum_{ij}\xi_i \xi_j' M_{ij}$ are those of
+$\sum_{ij}\gamma_i \gamma_j' M_{ij}$ are those of
 $(\sum M_{ij} M_{ij}^\dagger)^{1/2}$,
 $(\sum M_{ij}^\dagger M_{ij})^{1/2}$ and the two block matrices
 $[M_{ij}]_{ij},[M_{ij}]_{ji}$ (interchange only the block indices).
@@ -512,8 +512,8 @@ For a group of levels $G$ use subscript $G$ for sums over it.
 Use one group for each $j<k$ and one group $+$ for
 all levels $j\ge k$. By \eqref{eq:secapprox}--\eqref{eq:secdefect},
 \begin{align}
- &e_+\le\eta^2+o(1),\qquad
- \sum_{j<k}(1+k-j)0.994^{k-j}\sqrt{e_j}\le\eta+o(1),\qquad
+ &e_+\le\vartheta^2+o(1),\qquad
+ \sum_{j<k}(1+k-j)0.994^{k-j}\sqrt{e_j}\le\vartheta+o(1),\qquad
  \sum_{j,J}(h+j-J)e_{j,J}=o(1). \label{eq:seclevel}
 \end{align}
 For the second bound use Cauchy--Schwarz on the omitted norm.
@@ -544,14 +544,14 @@ Use weights proportional to $2^{-l}$ for groups with $l=k-j>0$,
 and fixed positive fractions for $+$ and the floor term, splitting
 each group into its two summands.
 The part from $M_G+q_G$ has average plus average entropy at most
-$C\eta+o(1)$ by \eqref{eq:split15} and \eqref{eq:seclevel}.
+$C\vartheta+o(1)$ by \eqref{eq:split15} and \eqref{eq:seclevel}.
 For $j\ge0.08k$ the three bounds needed for this estimate are
 \[
   \rho_j M_j\le 0.994^l\sqrt{e_j},\qquad
   \rho_j q_j\le 0.02^{l/2}\sqrt{e_j},\qquad
   \log^+(M_j+q_j)\le C(1+l).
 \]
-For $j<0.08k$ use \eqref{eq:low15} on $a$ and the translated $\mathcal T a$ to obtain $\sqrt{e_j}\le C_\eta e^{-0.091k}$, hence $\rho_j M_j\le C_\eta e^{-0.010k}$. The logarithmic cost on these levels is $O_\eta(k)$. On the higher levels use
+For $j<0.08k$ use \eqref{eq:low15} on $a$ and the translated $\mathcal T a$ to obtain $\sqrt{e_j}\le C_\vartheta e^{-0.091k}$, hence $\rho_j M_j\le C_\vartheta e^{-0.010k}$. The logarithmic cost on these levels is $O_\vartheta(k)$. On the higher levels use
 $\sqrt{e_j}\le C 0.994^{-l}$ from \eqref{eq:seclevel} and
 $\log(r/r_j),\log(1/\rho_j)\le C(1+l)$ by the binomial ratios
 for $l\le k/2$ and the exponential cardinality bounds otherwise.
@@ -566,7 +566,7 @@ and independent relabelings of the three axes at each site, applied simultaneous
 Recall that the hash has not yet been fixed. Even before conditioning
 on the code events, Jensen's inequality twice gives
 \[
- \EE_{\rm hash}\langle\psi(Hp_{\cdot,J})\rangle
+ \EE_{\rm hash}\langle\psi(\nst p_{\cdot,J})\rangle
  \le \EE_{\rm hash}\log(1+\nst \sum_s p_{s,J}^2)
  \le\log(2+o(1)+\nst /r_J)\le C[1+(h+k-J)_+].
 \]
@@ -583,7 +583,7 @@ are bounded by an absolute constant times
  \qquad l_+=0,\quad l_{\{j\}}=k-j .
 \]
 Here $\sqrt{e_G\rho_G}$ is bounded uniformly.
-The first sum is $O(\eta)+o(1)$. For the second, the first power
+The first sum is $O(\vartheta)+o(1)$. For the second, the first power
 of the defect in \eqref{eq:secdefect} may be replaced by its square,
 by the same rapidly decaying tail proof. Hence Cauchy--Schwarz
 bounds the second sum by
@@ -647,7 +647,7 @@ Take $c>0$ and $0<\Delta<c/2$ as in Lemma~\ref{l:pair}. Choose $B_*$ so large th
 \[
  h_2(\theta_0)+\theta_0(1+\log_2(140/\zeta))<\Delta/3.
 \]
-Fix $\matchdeg$ as specified in Appendix~\ref{app:adaptive}. Choose the path above, then the filter tolerance $\eta$ sufficiently small depending on its amplitude bound. With the common deterministic correction put
+Fix $\matchdeg$ as specified in Appendix~\ref{app:adaptive}. Choose the path above, then the filter tolerance $\vartheta$ sufficiently small depending on its amplitude bound. With the common deterministic correction put
 \[
  b_1=1-\theta_0+\theta_0\tr(P_c+L_0),\qquad
  B=\frac{(1-\theta_0)\Id+\theta_0(P_c+L_0)}{b_1},\qquad
@@ -658,6 +658,4 @@ The mean of $\mathcal X(a)$ is constant along the path. The cutoff kills the tra
  b_1 T=(1-\theta_0)\Id+\theta_0 Z_c+\theta_0 E',
                    \qquad 0\preceq E'\preceq2 L_0.
 \]
-Thus $T/D$ is a state with maximally mixed marginals and $T,B\succeq\Id/2$ eventually. For a two-component mixture, its entropy lies between the weighted entropies and their sum with the binary mixing entropy. By the Gram bound the entropy deficit of the normalized first two terms differs from $ic$ by less than $\Delta/3+o(1)$ at endpoint $i$. For the correction, $u=\tr E'$ satisfies $u+\tr\psi(E')\le C_{A_0}\eta+o(1)$ by eigenvalue monotonicity. When $u>0$ its normalized deficit in nats times $u$ is at most $\tr\psi(E')-u\log u$. The same binary mixture bounds show that the change in deficit tends to zero as $\eta\downarrow0$ after the dimension limit. This proves $|I(T/D)-ic|<\Delta$ except on an event of probability at most $\zeta+o(1)$ at either endpoint. We condition only after bounding the distance between the two transcript laws.
-
-
+Thus $T/D$ is a state with maximally mixed marginals and $T,B\succeq\Id/2$ eventually. For a two-component mixture, its entropy lies between the weighted entropies and their sum with the binary mixing entropy. By the Gram bound the entropy deficit of the normalized first two terms differs from $ic$ by less than $\Delta/3+o(1)$ at endpoint $i$. For the correction, $u=\tr E'$ satisfies $u+\tr\psi(E')\le C_{A_0}\vartheta+o(1)$ by eigenvalue monotonicity. When $u>0$ its normalized deficit in nats times $u$ is at most $\tr\psi(E')-u\log u$. The same binary mixture bounds show that the change in deficit tends to zero as $\vartheta\downarrow0$ after the dimension limit. This proves $|I(T/D)-ic|<\Delta$ except on an event of probability at most $\zeta+o(1)$ at either endpoint. We condition only after bounding the distance between the two transcript laws.

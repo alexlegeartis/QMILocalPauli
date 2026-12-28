@@ -9,16 +9,20 @@ with Local Pauli Measurements\par}
 {\small\itshape assisted by Astra 6.3\par}
 \end{center}
 \begin{abstract}
-Estimating quantum mutual information from local Pauli measurements takes exponentially fewer copies than full tomography and exponentially more than testing exact independence. For two $n$-qubit registers we measure the cost by the $n$th root of the minimax number of copies. On the class $I\le R$, testing $I=0$ against $I\ge g$ has upper base at most $12$ for fixed $0<g<R$. Estimation to $0.1$ bit has lower base above $85.72044$ and upper base below $94.63727$ when $R>0.2$. Tomography at sufficiently small fixed trace distance has base $100$. For every fixed $0<2\eps<R$ the estimation lower bound persists and the upper base remains strictly below $100$. Allowing any fixed $0<\eta<g$ under the null raises the testing lower base above $85.72044$. The lower bounds allow adaptive settings. Independent uniform settings suffice for estimation, with unrestricted classical computation.
+Estimating quantum mutual information $I$ from local Pauli measurements takes exponentially fewer copies than full tomography and exponentially more than testing exact independence. For two $n$-qubit registers with $I\le R$, we bound the $n$th root of the minimax copy cost. For fixed $0<g<R$, testing $I=0$ against $I\ge g$ has upper base at most $12$. For $g<5/(6\log 2)-1$ bits, the lower base exceeds $10.217762$. In this range, bounding the product of the marginal weighted Pauli norms by $K^n$ gives exact base $10K$ for $1\le K\le\sqrt{104}/10$.
+
+For every fixed $0<2\eps<R$, estimation to $\eps$ bits has lower base above $85.72044$ and upper base below $100$, the exact base for tomography at sufficiently small fixed trace distance. At $\eps=0.1$ bit the upper base is below $94.63727$. Replacing $I=0$ by $I\le\eta$ for any fixed $0<\eta<g$ raises the testing lower base above $85.72044$.
+
+The estimation lower bound compares adaptive transcripts for ensembles with matching moments of column weights and a cutoff in Pauli weight. For the upper bound, we use independent uniform settings and unrestricted classical computation. A Gaussian model for sums of local shadows yields posterior moment bounds for polynomial entropy approximation.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-Two registers are independent exactly when their joint state is the product of their marginals. This identity gives a way to sample the null distribution without knowing either marginal. Measure two independent copies in the same setting and combine the first register of one record with the second register of the other. At a product state, recombination preserves the outcome law.
+Quantum mutual information (QMI) measures the correlations between two registers. It vanishes precisely when the joint state is the product of its marginals. This identity suggests a test that needs no estimate of either marginal. Measure two copies in the same setting and pair the first register of one record with the second register of the other. The resulting record has the product law, which under independence coincides with the original law.
 
-Quantifying the correlations requires more information. Even with both marginals known, the quantum mutual information (QMI) depends on the joint spectrum through its entropy. Two ensembles with different entropies can induce nearly identical distributions on the records. Full tomography also requires information about the eigenvectors, while the joint entropy depends only on the eigenvalues. We quantify the cost of these three tasks in the same experiment.
+Estimating the amount of correlation requires access to the joint entropy. Even with known marginals, states with different joint spectra can produce nearly identical data. Tomography also requires the eigenvectors. We compare the copy costs of all three tasks when each measurement returns one sign per qubit and the settings can depend on earlier records.
 
 \subsection{Main findings}
-Each register has $n$ qubits. We allow arbitrary mixed and entangled states with $I\le R$, for fixed $R>0$. One copy yields all $2n$ signs in a local Pauli setting chosen using the preceding records. Figure~\ref{fig:bases} summarizes the exponential bases of the copy costs. The endpoints bound the liminf and limsup of the $n$th root of the copy cost.
+Each register has $n$ qubits. We allow arbitrary mixed and entangled states with $I\le R$ for fixed $R>0$. Figure~\ref{fig:bases} bounds the liminf and limsup of the $n$th root of each copy cost.
 
 \begin{center}
 \refstepcounter{figure}\label{fig:bases}
@@ -28,7 +32,7 @@ Each register has $n$ qubits. We allow arbitrary mixed and entangled states with
    {\draw[black!70] (\x,0)--(\x,-3) node[below=1pt] {$\x$};}
   \draw[teal,line width=3pt] (10.217762,0)--(12,0);
   \draw[teal] (12,2)--(14,17)--(19,17);
-  \node[right,teal] at (19,17) {Exact independence \ $10.22$--$12$};
+  \node[right,teal] at (19,17) {Exact independence \ $10.21$--$12$};
   \draw[black!75] (10,-15)--(13,-31)--(16,-31);
   \node[right] at (16,-31) {Uniform marginals \ $10$};
   \draw[rust,line width=3pt] (85.72044,0)--(94.63727,0);
@@ -42,10 +46,10 @@ Each register has $n$ qubits. We allow arbitrary mixed and entangled states with
   \draw[rust,fill=white] (100,35) circle(1.7pt);
   \node[left,rust] at (85,35) {Positive tolerance or $0<2\eps<R$};
 \end{tikzpicture}\par
-\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Copy bases per $n$-qubit register for $R>0.2$ and $0<g<\min\{R,g_*\}$, $g_*\approx 0.20225$. Labels are rounded for display. The point $10$ refers to exact testing with maximally mixed marginals. The open endpoint at $100$ denotes a strict bound for each fixed choice of parameters. See Table~\ref{tab:bases} for the inequalities.}
+\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Copy bases per $n$-qubit register for $R>0.2$ and $0<g<\min\{R,g_*\}$, $g_*\approx 0.20225$. Interval endpoints are rounded outwards. The point $10$ refers to exact testing with maximally mixed marginals. The open endpoint at $100$ denotes a strict bound for each fixed choice of parameters. See Table~\ref{tab:bases} for the inequalities.}
 \end{center}
 
-For the exact null, a quadratic test comparing the two record laws has upper base at most $12$. If the null allows even a small fixed positive QMI, the reference distribution can already differ from the input. The resulting lower base exceeds $85.72044$, the same lower bound as for estimation at every nontrivial fixed accuracy. At $0.1$ bit, estimation has upper base below $94.63727$, compared with $100$ for reconstruction to sufficiently small fixed trace distance.
+A quadratic test comparing the original and recombined records has upper base at most $12$ under an exact null. If the null allows even a small fixed positive QMI, the reference distribution can already differ from the input. The resulting lower base exceeds $85.72044$, the same lower bound as for estimation at every nontrivial fixed accuracy. At $0.1$ bit, estimation has upper base below $94.63727$, compared with $100$ for reconstruction to sufficiently small fixed trace distance.
 
 The estimation bound is information-theoretic. The measurements are independent and uniform, but the classical decision rule may require a linear program of doubly exponential size. The lower bound allows the most general adaptive choice of settings between copies. The source and numerical scripts are available at \codesource.
 
@@ -54,24 +58,24 @@ The estimation bound is information-theoretic. The measurements are independent 
 The local shadow of \citet{hkp} reconstructs every compatible parity from one record. For $m$ qubits the tomography bounds of \citet{paulitomo,tomo} give a copy cost of $10^m$ up to polynomial factors, with a lower bound covering single-qubit measurements. With $m=2n$, the base per register is $100$. We prove a matching lower bound on the smaller class with bounded QMI and maximally mixed marginals. Testing the maximally mixed state using local Pauli measurements has cost $10^{m/2}$ up to polynomial factors \cite{mixed}. A two-outcome measurement of a Pauli word, as in \citet{yu}, returns a single parity.
 
 \para{Independence and mutual information}
-Recombination of outcomes appears in the trace-distance test of \citet[Algorithm~5]{yuind}. \citet{fidelity} study adaptive tests with a fidelity gap and general single-copy measurements. For a QMI gap, \citet{fla} use collective measurements and quantum $\chi^2$ tomography. In that setting \citet{svet} obtain nearly matching bounds. Here the unknown product law affects the variance of each parity statistic. We estimate this variance before allocating copies, and show that nonuniform marginals can raise the testing base even when disclosed in advance.
+Recombination of outcomes appears in the trace-distance test of \citet[Algorithm~5]{yuind}. \citet{fidelity} study adaptive tests with a fidelity gap and general single-copy measurements. For a QMI gap, \citet{fla} use collective measurements and quantum $\chi^2$ tomography. In that setting \citet{svet} obtains nearly matching bounds. Here the unknown product law affects the variance of each parity statistic. We estimate this variance before allocating copies and show that nonuniform marginals can raise the testing base even when disclosed in advance.
 
 \para{Entropy estimation}
-Under collective access, \citet{wang} combine moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies a fixed rank-one measurement repeated independently. In our experiment the controller can change settings as it learns about the state. We therefore bound the information in an entire adaptive transcript. For the upper bound we exploit the covariance of the local Pauli measurement to estimate a small number of spectral moments.
+Under collective access, \citet{wang} combines moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies a fixed rank-one measurement repeated independently. In our experiment the controller can change settings as it learns about the state. We therefore bound the information in an entire adaptive transcript. For the upper bound we exploit the covariance of the local Pauli measurement to estimate a small number of spectral moments.
 
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-Problem & Measurement model & Copy scale\\
+Problem & Measurement model & Copies for two $n$-qubit registers\\
 \midrule
-Tomography \cite{paulitomo,tomo} & Local Pauli & $10^m$\\
-Mixedness \cite{mixed} & Local Pauli & $10^{m/2}$\\
+Tomography \cite{paulitomo,tomo} & Local Pauli & $10^{2n}=100^n$\\
+Mixedness \cite{mixed} & Local Pauli & $10^n$\\
 QMI testing \cite{fla,svet} & Collective & $4^n$ \cite{svet}\\
-Entropy \cite{wang,cgw} & Collective & $\Theta(D^2/\log^4 D)$\\
+Entropy estimation \cite{wang,cgw} & Collective & $\Theta(16^n/n^4)$\\
 \bottomrule
 \end{tabular*}\par
 \smallskip
-\parbox{0.98\linewidth}{\footnotesize Here $m=2n$, $D=2^m$, and the first three rows give scales up to polynomial factors. The testing rows use the gap and null hypothesis of the cited problem. The collective QMI rate is for balanced registers and a sufficiently small fixed gap.}
+\parbox{0.98\linewidth}{\footnotesize The first three rows omit polynomial factors in $n$. Collective QMI testing assumes a sufficiently small fixed gap. The entropy bound is for fixed error in dimension $D=4^n$, with $D^2/\log^4 D=\Theta(16^n/n^4)$.}
 \end{center}
 
 \section{Problem formulation}\label{sec:model}
@@ -286,7 +290,7 @@ To remove that signal, we allow a small number of additional entries at much lar
 \]
 The endpoint deficits still differ by $\log_2 B_*+O(1)$. Section~\ref{b:path} constructs the path by inverting a Vandermonde matrix. Here $\matchdeg$ is a fixed moment order chosen for the copy budget in Lemma~\ref{l:pair}.
 
-A diagonal construction in a known basis would expose the weights to a single setting. We embed them in an ensemble of positive matrices, using Gaussian columns that are reused across many Pauli translates. For a translate $Q$ write $W_Q$ for the matrix of translated columns. The resulting sum
+If the matrix were diagonal in a known product Pauli basis, one setting would sample its diagonal directly. We embed them in an ensemble of positive matrices, using Gaussian columns that are reused across many Pauli translates. For a translate $Q$ write $W_Q$ for the matrix of translated columns. The resulting sum
 \[
              Z_c=\sum_{Q} W_Q\,\wtmat\, W_Q^\dagger,
              \qquad \wtmat=\diag(y_1,\ldots,y_d)
@@ -296,7 +300,7 @@ is positive at every point of the path. The columns need not be orthogonal. The 
 \subsection{Pauli support and positive corrections}
 A setting reveals only the Pauli words compatible with its axes. For a word of weight $j$, the fraction of compatible settings is $3^{-j}$. We therefore want the part of the state that varies along the path to have high Pauli weight. Two difficulties arise. Removing low weights from a positive matrix can create negative eigenvalues. Moreover, a bound averaged over settings does not exclude a setting that reveals substantially more information than the average.
 
-For positivity we apply a smooth multiplier to the centered fluctuation of $Z_c$. It vanishes on every weight at most $p_*m$, where $p_*>1/2$. In particular it removes the trace and both partial traces of the fluctuation. Lemma~\ref{le:secfilter} constructs the multiplier using neighboring levels of Pauli translates. Its approximation is one-sided. The larger errors are allowed on levels whose translates occupy fewer joint eigenspaces of a commuting Pauli group.
+We first apply a smooth multiplier to the centered fluctuation of $Z_c$. It vanishes on every weight at most $p_*m$, where $p_*>1/2$. Every Pauli word supported on just one register has weight at most $m/2$. Hence the filtered fluctuation has zero trace and both of its partial traces vanish. Lemma~\ref{le:secfilter} constructs the multiplier using neighboring levels of Pauli translates. The upper spectral edge of the limiting tridiagonal operator lies above $p_*$, so the multiplier can retain the central level while suppressing low Pauli weights. The approximation is one-sided. Larger errors are allowed on levels whose translates occupy fewer joint eigenspaces of a commuting Pauli group.
 
 This localization matters because an operator norm bound alone might force us to add a large multiple of the identity. Instead, Lemma~\ref{le:secpos} bounds the error $E$ between the filtered and original centered matrices by
 \[
@@ -438,4 +442,3 @@ The minimax estimator is specified by a finite linear program whose size can be 
 
 \para{Acknowledgment}
 Astra 6.3 assisted with the mathematical derivations, numerical calculations and preparation of the manuscript.
-

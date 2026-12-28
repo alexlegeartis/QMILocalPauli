@@ -1,6 +1,6 @@
 \Needspace{10\baselineskip}
 \section{Arbitrary fixed precision and numerical certificates}\label{app:cert}
-\proofintro{Starting with the observation model of Appendix~\ref{app:moments}, we control an arbitrary fixed odd posterior moment and derive the accuracy criterion \eqref{eq:kbound}. Sections~\ref{f:poly} and~\ref{f:audit} supply the one-site calculation and finite certificates used in Appendices~\ref{app:test}, \ref{app:priors} and \ref{app:moments}--\ref{app:est}.}
+\proofintro{Starting with the observation model of Appendix~\ref{app:moments}, we control an arbitrary fixed odd posterior moment and derive the accuracy criterion \eqref{eq:kbound}. Section~\ref{f:poly} gives the one-site calculation used in Lemma~\ref{l:gpower}. Section~\ref{f:audit} records the resulting numerical bounds for QMI estimation.}
 
 \Needspace{7\baselineskip}
 \subsection{Posterior bounds for fixed odd degrees}\label{f:odd}
@@ -23,12 +23,12 @@ The estimate is uniform in $s\ge0$. In particular the unscaled product of $k$ re
 \end{lemma}
 \begin{proof}
 \stephead{1}{Replacement by observable increments}
-Absorb the phase of the conditional expectation into a contraction. We argue by induction over odd degrees. Centering gives the assertion for $j=1$. For $j\ge3$ leave the first factor $X_t$ unchanged. Divide $(t,v]$ into $j-1$ equal parts of length $r=h/(j-1)$. Write $\xi_i$ for the $i$th increment of $Z$ divided by $r$, minus $T$. Replace every other occurrence by $X_t+\alpha S\xi_i S$, with a different increment in each. This preserves expectation by conditional independence given $T,\Ft$. All replacement factors are observable at $v$. Thus conditioning replaces the first factor by $S D_t S$. Expand the remaining factors. The term with no noise costs $\lesssim_*\sqrt h$ by \eqref{eq:fdrift} and H\"older.
+Absorb the phase of the conditional expectation into a contraction. We argue by induction over odd degrees. Centering gives the assertion for $j=1$. For $j\ge3$ leave the first factor $X_t$ unchanged. Divide $(t,v]$ into $j-1$ equal parts of length $r=h/(j-1)$. Write $N_i$ for the $i$th increment of $Z$ divided by $r$, minus $T$. Replace every other occurrence by $X_t+\alpha S N_i S$, with a different increment in each. This preserves expectation by conditional independence given $T,\Ft$. All replacement factors are observable at $v$. Thus conditioning replaces the first factor by $S D_t S$. Expand the remaining factors. The term with no noise costs $\lesssim_*\sqrt h$ by \eqref{eq:fdrift} and H\"older.
 
 \stephead{2}{Partial products and posterior cumulants} Suppose $1\le q<j-1$ noises occur. The exact
 tensor identity for distinct increments is
 \begin{equation}\label{eq:ibp31}
- \EE[(P_v-P_t)\otimes\xi_{i_1}\otimes\cdots\otimes\xi_{i_q}\mid T,\Ft]
+ \EE[(P_v-P_t)\otimes N_{i_1}\otimes\cdots\otimes N_{i_q}\mid T,\Ft]
    =\EE[\operatorname{Cum}_{q+1,v}(T)\mid T,\Ft],
 \end{equation}
 where the cumulant is under the posterior at $v$. To prove it use
@@ -58,7 +58,7 @@ independent posterior draw of $T'-P_v$ given the history at $v$.
 Terms containing $SD_tS$ cost $\lesssim_*\sqrt h$ by Cauchy--Schwarz and \eqref{eq:fdrift}. All other factors have polynomial operator-norm moments by \eqref{eq:op} after scaling, also for conditional replicas since their marginal law is unchanged.
 In the terms left over the $j-1-q$ true slots form a nonempty group conditionally independent of the cumulant draws. The group sizes sum to the odd number $j$. Some group has odd size $j'<j$. By conditional exchangeability use it as the true state at $v$, and simulate the others from independent seeds given the history at $v$. Repeated positions in a group use the same draw. Truncate the simulated factors at a polynomial threshold, absorbing them into adapted contractions after rescaling. The discarded contribution is superexponentially small by the $m^2$ moment bound and H\"older. The induction hypothesis on the shifted time interval gives the asserted estimate.
 
-\stephead{4}{The product of all $j-1$ noises} Move the two exterior copies of $S$ in $SD_tS$ onto the neighboring factors. Let $W$ be the remaining product, so the expression to bound is the average of $\tr(D_t W)$. At weight $l=mx$ use Cauchy--Schwarz and \eqref{eq:fdrift}. For the other factor condition on $T,\Ft$ and all but two noises. Each scaled noise $\alpha\xi_i$ has covariance at most $C_k h^{-1}\Gamma$. Apply \eqref{eq:guidedouble} to the selected two, pulling out operator norms of the other sandwiched noises. Since $r_l\le 4^m e^{-m d(x)}$ with $d(x)=D_{\rm b}(x\Vert 0.75)$, this gives
+\stephead{4}{The product of all $j-1$ noises} Move the two exterior copies of $S$ in $SD_tS$ onto the neighboring factors. Let $W$ be the remaining product, so the expression to bound is the average of $\tr(D_t W)$. At weight $l=mx$ use Cauchy--Schwarz and \eqref{eq:fdrift}. For the other factor condition on $T,\Ft$ and all but two noises. Each scaled noise $\alpha N_i$ has covariance at most $C_k h^{-1}\Gamma$. Apply \eqref{eq:guidedouble} to the selected two, pulling out operator norms of the other sandwiched noises. Since $r_l\le 4^m e^{-m d(x)}$ with $d(x)=D_{\rm b}(x\Vert 0.75)$, this gives
 \[
  \av{\hs{G_lW}^2}\lesssim_* h^{-(j-1)}
             e^{m(\log(1.0048)-d(x))/2}.
@@ -132,5 +132,4 @@ For the cubic estimate take $\delta=0.027559407$. On each of the $1200$ subinter
 \[
  94.63726989 < 100e^{-2\delta} < 94.63726990 .
 \]
-The \href{https://github.com/alexlegeartis/QMILocalPauli/tree/main/checks}{accompanying scripts} use rational and interval arithmetic for these inequalities and the finite calculations in Appendices~\ref{app:test}, \ref{app:priors} and~\ref{app:moments}--\ref{app:est}.
-
+The \href{https://github.com/alexlegeartis/QMILocalPauli/blob/main/verification/README.md}{verification guide} links each numerical bound to the corresponding script and specifies the arithmetic used.

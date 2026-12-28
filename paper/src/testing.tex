@@ -156,11 +156,11 @@ Then $\sum C_i^2=\id$. Reserve one flag qubit and $r$ further qubits
 in each register. Set $l=\lfloor(n-1-\lceil5\log_2 n\rceil)/k\rfloor$
 and $r=n-1-kl$. Put $\delta=n^{-2}$. The marginal in each register is
 \begin{equation}
- \eta=\big[(1-\delta)\omega^{\otimes l}
+ \omega_n=\big[(1-\delta)\omega^{\otimes l}
                   +\delta\tau^{\otimes l}\big]\otimes\id_{2^{r+1}}/2^{r+1}.
  \label{a:eq7}
 \end{equation}
-Write $\sigma=\eta\otimes\eta$. The additional qubits are part of the
+Write $\sigma=\omega_n\otimes\omega_n$. The additional qubits are part of the
 $n$ input qubits per side. The controller receives no ancillary system.
 
 
@@ -208,8 +208,8 @@ identity uses $\tr B=1$ and positivity. Odd expectations vanish.
 
 \para{Operator norm bound}
 For completeness, $\E\lambda_{\max}(G_{\rm ref})\le2$ by Gaussian comparison
-with $2\operatorname{Re}\langle v,\mathbf z\rangle/\sqrt{L_c}$ on complex unit
-vectors, where $\mathbf z$ is standard complex normal. For unit vectors $v,w$, the increment variance of $v^\dagger G_{\rm ref}v$ is $2(1-|\langle v,w\rangle|^2)/L_c$, bounded
+with $2\operatorname{Re}\langle v,\mathbf w\rangle/\sqrt{L_c}$ on complex unit
+vectors, where $\mathbf w$ is standard complex normal. For unit vectors $v,v'$, the increment variance of $v^\dagger G_{\rm ref}v$ is $2(1-|\langle v,v'\rangle|^2)/L_c$, bounded
 by that of the comparison process. Gaussian concentration at Lipschitz
 constant $L_c^{-1/2}$ and a union bound for $\pm G_{\rm ref}$ give
 $(\E\norm{G_{\rm ref}}_{\op}^{2p})^{1/(2p)}\le2+C\sqrt{p/L_c}$ \cite[Chs.~5,7]{versh}.
@@ -498,7 +498,7 @@ $10^{l_1}104^{l_2}=(10K)^{n-O(\log n)}$.
 The marginal states can be disclosed to the controller in advance.
 
 By the triangle inequality and multiplicativity,
-$\pnorm{\eta}^2\le(104/100)^{l_2}\le K^n$. Thus the hard inputs satisfy the constraint of Theorem~\ref{th:marg}. Bound \eqref{a:eq4} applies to that whole class,
+$\pnorm{\omega_n}^2\le(104/100)^{l_2}\le K^n$. Thus the hard inputs satisfy the constraint of Theorem~\ref{th:marg}. Bound \eqref{a:eq4} applies to that whole class,
 including arbitrary states with those norm constraints.
 The two costs agree up to polynomial factors, proving Theorem~\ref{th:marg}.
 
@@ -574,5 +574,3 @@ For the upper bound each shadow in $T$ units has the form
 \]
 Averaging $s$ independent shadows gives expected squared normalized Hilbert--Schmidt error at most $10^m/s$. Projection onto the set of rescaled states cannot increase this error.
 Since $\tn X\le\hs X$, Markov's inequality gives the required accuracy with $O(10^m/\xi^2)$ copies.
-
-

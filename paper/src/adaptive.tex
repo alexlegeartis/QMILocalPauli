@@ -29,10 +29,10 @@ predictive difference after marginalizing any common nuisance.
 \Needspace{7\baselineskip}
 \subsection{Comparison of adaptive likelihoods}
 Use a real parameter $h=(h_P)$ indexed by Pauli words,
-with independent standard complex Gaussian vectors $\mathbf z_l$ of
+with independent standard complex Gaussian vectors $\mathbf w_l$ of
 dimension $d_0\le D$ and fixed Hermitian matrices $A_P$. Set
 \[
- h_P=\sum_{l=1}^d y_l \mathbf z_l^\dagger A_P \mathbf z_l/d_0,\qquad
+ h_P=\sum_{l=1}^d y_l \mathbf w_l^\dagger A_P \mathbf w_l/d_0,\qquad
  V_1=D^{-2}\max_\theta\on{\sum_{P\sim\theta} A_P^2}.
 \]
 Take $d\le D$ and $A_I=0$. Along a piecewise smooth path on $[0,1]$
@@ -129,20 +129,25 @@ tuples. Sum the remaining likelihood before bounding the test.
 These bounds also justify all differentiations and Gaussian
 integrations by parts at fixed dimension.
 
-Differentiate $\EE_{\mathbf z} f(h)$ along the path. In the term for column
+Differentiate $\EE_{\mathbf w} f(h)$ along the path. In the term for column
 $l$ apply complex Gaussian integration by parts repeatedly to
-$\mathbf z_l^\dagger A_P \mathbf z_l\,\partial_P f$. A closure at derivative order
+$\mathbf w_l^\dagger A_P \mathbf w_l\,\partial_P f$. A closure at derivative order
 $j<\matchdeg$ contains $\sum_l y_l' y_l^{j-1}=0$, multiplying the same
 expected trace contraction for every $l$. The remainder at order
 $\matchdeg$ is the quadratic form of the contracted derivative just bounded,
 multiplied by $y_l' y_l^{\matchdeg-1}/d_0^\matchdeg$, by the identity
 \[
- \EE (\mathbf z_l^\dagger C \mathbf z_l)F(h)=
+ \EE (\mathbf w_l^\dagger C \mathbf w_l)F(h)=
  \Tr C\,\EE F(h)+\frac{y_l}{d_0}\sum_P
-            \EE\big[(\mathbf z_l^\dagger C A_P \mathbf z_l)\partial_P F(h)\big].
+            \EE\big[(\mathbf w_l^\dagger C A_P \mathbf w_l)\partial_P F(h)\big].
 \]
-For $\mathbf z_l^\dagger C\mathbf z_l=\sum_{ij}\overline{\mathbf z}_i C_{ij}\mathbf z_j$, use $\EE\,\mathbf z_j f=\EE\,\partial_{\overline{\mathbf z}_j} f$ with $f=\overline{\mathbf z}_i F(h)$. The derivative on $F$ gives $(A_P\mathbf z_l)_j$ and thus the displayed order $C A_P$. Here the derivative in the expectation acts only on $F$. Use $\EE\|\mathbf z_l\|^2=d_0$ on the good contribution
-and Cauchy--Schwarz with $\EE\|\mathbf z_l\|^4=d_0(d_0+1)$ on the exceptional
+Write $w_{lj}$ for coordinate $j$ of column $\mathbf w_l$. To obtain the identity, expand the quadratic form as $\sum_{ij}\overline{w}_{li}C_{ij}w_{lj}$ and apply
+\[
+ \EE[w_{lj}\overline{w}_{li}F(h)]
+ =\EE\big[\partial_{\overline{w}_{lj}}(\overline{w}_{li}F(h))\big].
+\]
+Differentiating $\overline{w}_{li}$ gives the trace term. The chain rule gives $\partial_{\overline{w}_{lj}}h_P=(y_l/d_0)(A_P\mathbf w_l)_j$, which fixes the order $C A_P$. Use $\EE\|\mathbf w_l\|^2=d_0$ on the good contribution
+and Cauchy--Schwarz with $\EE\|\mathbf w_l\|^4=d_0(d_0+1)$ on the exceptional
 one. Integrating, summing over columns and averaging protocol coins
 proves the lemma.
 \end{proof}
@@ -154,20 +159,22 @@ For an unsigned word $P$ take
 \[
  (A_P)_{UV}=F_{UV}(P)J_U^\dagger P J_V.
 \]
-The block is zero unless $\sigma(P)=\sigma(U+V)$. In each row at most $M$ blocks survive. Cauchy--Schwarz gives
-$\|A_P z\|^2\le M\sum_{U,V:\sigma(P)=\sigma(U+V)} F_{UV}(P)^2\|z_V\|^2$.
+The block is zero unless $\sigma(P)=\sigma(U+V)$. In each row at most $M$ blocks survive. For a block vector $v=(v_V)_V$, Cauchy--Schwarz gives
+\[
+ \|A_P v\|^2\le M\sum_{U,V:\sigma(P)=\sigma(U+V)} F_{UV}(P)^2\|v_V\|^2.
+\]
 Summing and using \eqref{eq:setting} with the labels interchanged yields
 \[
- \frac{NV_1}{d_0^2}\le C_\eta M N \frac{r\nst}{D^2t}3^{-p_*m}.
+ \frac{NV_1}{d_0^2}\le C_\vartheta M N \frac{r\nst}{D^2t}3^{-p_*m}.
 \]
 For $N=\lfloor b^n\rfloor$ with $4<b<\rate$ the right side is at most
 $e^{-\nu m}$ eventually, for $0<\nu<\frac12\log(\rate/b)$. Smaller budgets can be padded. Fix a moment order $\matchdeg>4\log(2)/\nu$, before choosing the amplitude bound and filter tolerance.
 For a setting eigenvector $v$, \eqref{eq:affine23} holds with
 $\beta_{\theta,z}=v^\dagger Bv$, $\gamma=\theta_0/b_1$.
 By the Pauli expansion, $\Tr(P\mathcal X(a))=h_P$ with the blocks $\sqrt{d_b}Z_U$ of each column
-concatenated into $\mathbf z_l$. The matrix for the quadratic form
+concatenated into $\mathbf w_l$. The matrix for the quadratic form
 $v^\dagger \mathcal X(a)v$ before division by $d_0$ has Frobenius norm
-at most $C_\eta t r/\tau_k$. To see this, each block is a compression
+at most $C_\vartheta t r/\tau_k$. To see this, each block is a compression
 of the multiplier applied to $vv^\dagger$ and costs at most the
 maximum multiplier times $\fr{vv^\dagger}=1$.
 The scalar Bernstein inequality for independent centered
@@ -187,6 +194,3 @@ First taking $m$ large for each fixed $\zeta$, then choosing a
 diagonal sequence $\zeta\downarrow0$, gives \eqref{eq:odds23}
 with vanishing accumulated information. The priors do not depend
 on the protocol. Thresholding a scalar estimate at $c/2$ now proves the lower bound whenever $c-2\Delta>2\eps$. This proves Lemma~\ref{l:pair} and its estimation consequence.\qed
-
-
-
