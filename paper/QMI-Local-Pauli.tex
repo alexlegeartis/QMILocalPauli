@@ -17,7 +17,7 @@
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{1.5pt}
-\setlength{\bibsep}{4pt}
+\setlength{\bibsep}{2.5pt}
 \setlist{leftmargin=1.6em,itemsep=1pt,topsep=3pt}
 \raggedbottom
 % Main statements use square rules. Definitions have their own counter.
@@ -123,19 +123,23 @@ with Local Pauli Measurements\par}
 {\large Alexey Kravatskiy\par}
 \end{center}
 \begin{abstract}
-Estimating quantum mutual information $I$ from local Pauli measurements requires exponentially fewer copies than full tomography and exponentially more than testing exact independence. We consider two $n$-qubit registers. The upper bounds require no cap on $I$. The lower bounds hold even under $I\le R$ for any fixed $R>0$ in the parameter ranges below. The lower and upper bases are the liminf and limsup of the $n$th root of the minimax copy count.
+With collective measurements on two $n$-qubit registers, estimating quantum mutual information $I$ costs $\Theta(16^n/n^4)$ copies at small fixed error, compared with $\Theta(16^n)$ for tomography. With local Pauli measurements the saving is exponential.
 
-Testing $I=0$ against $I\ge g$ has upper base at most $12$ for fixed $0<g<R$. When $0<g<\min\{R,g_*\}$, with $g_*=(5/6)\log_2 e-1\approx0.20225$ bits, the lower base exceeds $10.217762$. A bound of $K^n$ on the product of the marginal weighted Pauli norms then gives exact base $10K$ for $1\le K\le\sqrt{1.04}$.
+We allow adaptive settings between copies and record every outcome. The lower and upper bases are the liminf and limsup of the $n$th root of the minimax copy count. Upper bounds require no cap on $I$. Lower bounds hold even for $I\le R$ with fixed $R>0$ in the ranges below.
 
-For fixed $0<\eps<R/2$, the estimation bases lie strictly between $85.72044$ and $100$. At $\eps=0.1$ bit the upper base is below $94.63727$ even for arbitrary states. Tomography has exact base $100$ at sufficiently small fixed trace distance. For $0<g<R$, allowing any fixed $0<\eta<g$ in the null $I\le\eta$ raises the testing lower base above $85.72044$.
+For fixed error $0<\eps<R/2$, both estimation bases lie in $(85.72044,100)$. At $0.1$ bit the upper base is below $94.63727$. Tomography has base $100$ at small fixed trace distance.
 
-All lower bounds allow adaptive choices between copies. For estimation, the lower bound combines moment matching with Pauli weight filtering. The upper bound uses independent uniform settings and controls posterior moments through a Gaussian approximation to sums of local shadows.
+Testing $I=0$ against $I\ge g$ for fixed $0<g<R$ has upper base at most $12$. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the lower base above $85.72044$. For $g<g_*=(5/6)\log_2 e-1\approx0.20225$ bits, exact testing has lower base above $10.217762$. In this range, bounding the product of the marginal weighted Pauli norms by $K^n$ gives exact base $10K$ for $1\le K\le\sqrt{1.04}$, even with known marginals.
+
+For estimation we use moment matching and Pauli weight filtering in the lower bound, and posterior moment estimates with independent uniform settings in the upper bound.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-A local Pauli measurement returns one sign per qubit. The choice of an $X$, $\pauliy$ or $Z$ axis for each qubit defines a setting. A single record contains the setting and all the signs, so it gives the parity on every subset of qubits. The next setting can depend on earlier records. This design requires no quantum memory across copies.
+How much cheaper is it to estimate the total correlation of two registers than to reconstruct their joint state? For two $n$-qubit registers with $D=4^n$, the quantum mutual information (QMI) is $I(\rho)=\vN(\rho_A)+\vN(\rho_B)-\vN(\rho)$. At small fixed errors, collective measurements give copy costs $\Theta(D^2)$ for tomography~\cite{haah,ow} and $\Theta(D^2/\log^4 D)$ for joint entropy~\cite{wang,cgw}.
 
-For two $n$-qubit registers, the quantum mutual information (QMI) $I(\rho)=\vN(\rho_A)+\vN(\rho_B)-\vN(\rho)$ measures their total correlation. An estimate accurate to less than $g/2$ can test independence against $I\ge g$. In turn, tomography to trace distance $o(1/n)$ gives vanishing QMI error by entropy continuity. Figure~\ref{fig:bases} compares the costs of solving each task directly on the class $I\le R$.
+On unrestricted states the same rate holds for QMI as for joint entropy. Both marginal entropies cost $O(D/\log^4 D)$ copies since each marginal has dimension $\sqrt D$. Subtracting either QMI or joint entropy from their sum estimates the other quantity. In each direction, it suffices to estimate the three terms to one third of the target error and reduce each failure probability to $1/9$ by a constant number of repetitions.
+
+A local Pauli measurement returns all $2n$ signs along axes chosen using earlier records. Figure~\ref{fig:bases} compares independence testing, QMI estimation and tomography in this model.
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
@@ -165,23 +169,24 @@ For two $n$-qubit registers, the quantum mutual information (QMI) $I(\rho)=\vN(\
 \end{center}
 
 \subsection{Main findings}
-At $I=0$ the joint state is $\rho_A\otimes\rho_B$. Pairing the $A$ outcomes of one copy with the $B$ outcomes of an independent copy measured in the same setting samples the product of the two marginals. Under independence this preserves the joint law. The variance of the comparison depends on the marginals, and even known nonuniform marginals can raise the testing cost.
+Under independence, pairing the $A$ outcome of one copy with the $B$ outcome of another in the same setting preserves the joint law. This yields a test with upper base $12$. Any fixed positive tolerance below the gap allows correlations under the null. We construct two ensembles with QMI on opposite sides of the gap and nearly identical transcript laws, giving a lower base above $85.72$ for both tolerant testing and estimation.
 
-A positive tolerance changes what a test must accept. The original and recombined laws may now differ under either hypothesis. A lower bound comes from two ensembles whose joint entropies differ while their adaptive measurement records have nearly identical laws. The same ensembles bound the accuracy of any QMI estimator.
-
-The joint entropy depends only on the spectrum. We estimate it through a few moments of a scalar measure constructed from the state and a preliminary estimate. The measurements use independent uniform settings. The classical decision rule can require a linear program with doubly exponentially many variables. The source is at \codesource.
+For estimation we approximate the entropy around a posterior mean and bound the remainder using posterior moments. The exponential saving in copies can come at the cost of a doubly exponential linear program.
 
 \subsection{Related work}
-Table~\ref{tab:related} gives earlier copy bounds for two $n$-qubit registers.
+Table~\ref{tab:related} gives the benchmarks for two $n$-qubit registers. Under collective measurements, estimating entropy saves a factor of order $n^4$ over tomography.
 
-\para{Pauli tomography and mixedness}
-The local shadow of \citet{hkp} uses all compatible parities in a record. A Pauli word measurement as in \citet{yu} returns one parity. For full records, \citet{paulitomo,tomo} give bounds for tomography and \citet{mixed} for mixedness testing. The tomography lower bound of \citet{tomo} allows arbitrary single-qubit measurements. We show that the tomography lower bound persists under the QMI cap even with known maximally mixed marginals.
+\smallskip\noindent
+\textbf{Pauli tomography and mixedness.}\enspace
+Each local Pauli record gives every compatible parity, as in classical shadows~\cite{hkp}, while a two-outcome Pauli measurement gives one~\cite{yu}. With full records, tomography has base $100$~\cite{paulitomo,tomo} and mixedness testing has base $10$~\cite{mixed}. With a fixed QMI cap and maximally mixed marginals, we obtain these bases for tomography and independence testing at small fixed errors and gaps. Some known nonuniform marginals raise the testing base above $10$.
 
-\para{Independence and mutual information}
-\citet[Algorithm~5]{yuind} uses recombination for a trace-distance test. \citet{fidelity} study a fidelity gap with general single-copy measurements. For QMI testing with collective measurements, \citet{fla} use quantum $\chi^2$ tomography and \citet{svet} obtains nearly matching bounds.
+\smallskip\noindent
+\textbf{Independence testing.}\enspace
+For a fixed small QMI gap, \citet{svet} sharpened the collective bound of \citet{fla} to base $4$. A different approach underlies the trace-distance test of \citet[Algorithm~5]{yuind}, which forms the product of the marginals from independent copies. Adaptive tests for a fidelity gap can use general single-copy measurements~\cite{fidelity}. For a QMI gap with local Pauli measurements, we implement Yu's construction by recombining outcomes. The unknown marginals affect the variance, so we use preliminary data to weight the settings in the level search of \citet{mixed}.
 
-\para{Entropy estimation}
-Under collective access, \citet{wang} combines moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies repetitions of a fixed rank-one measurement. Here the choice of setting can change after every copy, so the lower bound must control the entire adaptive transcript.
+\smallskip\noindent
+\textbf{Entropy estimation.}\enspace
+Haar randomization and moment matching~\cite{wang} give the collective lower bound, matched by polynomial estimators~\cite{cgw}. For a fixed rank-one measurement, \citet{song} bounds the risk in terms of frame spread. Here the axes may change after each copy. Our lower bound controls the full adaptive transcript, while the upper bound exploits the dependence of Pauli noise on the weight of each word.
 
 \begin{center}\small
 \refstepcounter{table}\label{tab:related}
@@ -189,18 +194,20 @@ Under collective access, \citet{wang} combines moment matching with Haar randomi
 \toprule
 Problem & Measurement model & Copies for two $n$-qubit registers\\
 \midrule
-Tomography \cite{paulitomo,tomo} & Local Pauli & $10^{2n}=100^n$\\
-Mixedness \cite{mixed} & Local Pauli & $10^n$\\
-QMI testing \cite{fla,svet} & Collective & $4^n$ \cite{svet}\\
+Tomography \cite{haah,ow} & Collective & $\Theta(16^n)$\\
 Entropy estimation \cite{wang,cgw} & Collective & $\Theta(16^n/n^4)$\\
+QMI testing \cite{svet} & Collective & $4^n$\\
+\midrule
+Tomography \cite{paulitomo,tomo} & Local Pauli & $100^n$\\
+Mixedness testing \cite{mixed} & Local Pauli & $10^n$\\
 \bottomrule
 \end{tabular*}\par
 \smallskip
-\parbox{0.98\linewidth}{\footnotesize\textbf{Table \thetable.} Prior copy bounds by measurement model. The first three rows omit polynomial factors in $n$. The collective QMI rate assumes a sufficiently small fixed gap. The entropy bound is for fixed error in dimension $4^n$.}
+\parbox{0.98\linewidth}{\footnotesize\textbf{Table \thetable.} Prior bounds at small fixed error or gap. The last three rows omit polynomial factors in $n$. Figure~\ref{fig:bases} gives our local Pauli bounds for QMI.}
 \end{center}
 
-\para{Organization}
-Sections~\ref{sec:model} and~\ref{sec:results} define the experiment and state the results. Figure~\ref{fig:proofs} maps the proofs. Sections~\ref{sec:hard} and~\ref{sec:easier} outline the estimation bounds. Section~\ref{sec:disc} gives open problems, and Appendices~\ref{app:test}--\ref{app:cert} contain the proofs.
+\noindent\textbf{Organization.}\enspace
+Sections~\ref{sec:model}--\ref{sec:results} give the model and results. Sections~\ref{sec:hard}--\ref{sec:easier} outline the arguments in Figure~\ref{fig:proofs}. Section~\ref{sec:disc} discusses open problems. Appendices~\ref{app:test}--\ref{app:cert} contain the proofs. The manuscript and code are available at \codesource.
 
 \section{Problem formulation}\label{sec:model}
 Let $\rho=\rho_{AB}$ be a density matrix on $(\mathbb C^2)^{\otimes n}\otimes(\mathbb C^2)^{\otimes n}$, with $m=2n$ and $D=2^m$. We impose no assumptions on rank, the marginals, separability or the preparation of $\rho$.
@@ -224,12 +231,10 @@ A \emph{copy} is an independent preparation of $\rho$. A \emph{shot} measures on
 The pair $(\theta,z)$ is a \emph{record}. The ordered sequence of records is the \emph{transcript}. The protocol fixes all axes before observing any outcome on this copy. It uses no quantum memory or collective operation.
 \end{definition}
 
-The history also includes private randomness. Averaging a uniform bound on conditional transcript distance gives the same bound for histories.
-
-For $P\in\{\Id,X,\pauliy,Z\}^{\otimes m}$, the weight $w(P)$ counts its nonidentity factors. Write $P\sim\theta$ if $\theta$ agrees with $P$ on those qubits (also called sites in the appendices). The parity $\chi_z(P)$ on the support has conditional expectation $\Tr P\rho$ whenever $P\sim\theta$. A uniform setting contains that word with probability $3^{-w(P)}$.
+For $P\in\{\Id,X,\pauliy,Z\}^{\otimes m}$, the weight $w(P)$ counts its nonidentity factors. Write $P\sim\theta$ if $\theta$ agrees with $P$ at all such sites. For $P\sim\theta$, the parity $\chi_z(P)=\prod_{i:P_i\ne\Id}z_i$ has conditional expectation $\Tr P\rho$ given $\theta$. Under uniform settings $\PP(P\sim\theta)=3^{-w(P)}$.
 
 \begin{definition}[Minimax copy complexities]\label{def:tasks}
-Each complexity is the least worst-case number of copies for which some randomized protocol succeeds with probability at least $2/3$ at every promised state in $\mathcal D_n(R)$.
+Each complexity is the least worst-case number of copies for which some randomized protocol succeeds with probability at least $2/3$ for every $\rho\in\mathcal D_n(R)$ satisfying the conditions of the task.
 \begin{itemize}[leftmargin=1.2em,topsep=4pt,itemsep=3pt]
 \item \textbf{Testing.} For $0\le\eta<g<R$, the test must accept if $I(\rho)\le\eta$ and reject if $g\le I(\rho)\le R$. Its minimax cost is $\test_n(\eta,g;R)$. At $\eta=0$ the null is exactly $\rho=\rho_A\otimes\rho_B$.
 \item \textbf{Estimation.} $\est_n(\eps;R)$ is the cost of producing $\widehat I$ with $|\widehat I-I(\rho)|\le\eps$.
@@ -237,7 +242,7 @@ Each complexity is the least worst-case number of copies for which some randomiz
 \end{itemize}
 \end{definition}
 
-All parameters are fixed as $n\to\infty$. We assume $2\eps<R$, since otherwise $R/2$ needs no data. Classical time, memory and precision are unrestricted. Only the copies provide information about the unknown state.
+All parameters are fixed as $n\to\infty$. We assume $2\eps<R$ since for $2\eps\ge R$ the constant estimator $\widehat I\equiv R/2$ attains the required accuracy with zero copies. Classical time, memory and precision are unrestricted. The private randomness is independent of $\rho$.
 
 \begin{definition}[Exponential bases]\label{def:bases}
 For a complexity sequence $C=(C_n)$ the lower and upper exponential bases per $n$-qubit register are
@@ -293,7 +298,7 @@ one can take the upper base $100\exp(-0.002/k^2)$. Such a $k$ always exists. The
 \Needspace{11\baselineskip}
 \subsection{Independence testing}
 \begin{theorem}[Unrestricted marginals]\label{th:test}
-For fixed $0<g<R$, $\bmax(\test(0,g;R))\le12$. The test accepts $I=0$ and rejects $I\ge g$ with no cap on $I$. For
+For fixed $g>0$, testing $I=0$ against $I\ge g$ has upper base at most $12$ with no cap on $I$. Thus $\bmax(\test(0,g;R))\le12$ for $R>g$. For
 \[
  0<g<\min\{R,g_*\},\qquad g_*=\frac{5}{6\log2}-1=0.202245\ldots ,
 \]
@@ -324,30 +329,30 @@ For a marginal $\omega$ on $n$ qubits define
 \[
  \pnorm{\omega}^2=\sum_P5^{-w(P)}(\Tr P\omega)^2 .
 \]
-The norm is multiplicative. In $\test^K$ we impose on both hypotheses the bound $\pnorm{\rho_A}\pnorm{\rho_B}\le K^n$.
+The norm is multiplicative. Both hypotheses of $\test^K$ require $\pnorm{\rho_A}\pnorm{\rho_B}\le K^n$.
 \end{definition}
 
-On one qubit with Bloch vector $r$, $\pnorm{\omega}^2=1+|r|^2/5\le6/5$. For any $n$-qubit marginal, include each qubit independently in $J$ with probability $1/5$. Pauli orthogonality gives $\pnorm{\omega}^2=\EE_J 2^{|J|}\Tr\omega_J^2\le(6/5)^n$. Thus $K=6/5$ covers all marginals and gives $10K=12$.
+On one qubit with Bloch vector $r$, $\pnorm{\omega}^2=1+|r|^2/5\le6/5$. Include each of the $n$ sites independently in $J$ with probability $1/5$. For the marginal $\omega_J=\Tr_{J^c}\omega$, Pauli orthogonality gives $\pnorm{\omega}^2=\EE_J 2^{|J|}\Tr\omega_J^2\le(6/5)^n$. Thus $K=6/5$ covers all marginals and gives $10K=12$.
 
 \begin{theorem}[Marginals with bounded weighted Pauli norm]\label{th:marg}
-For fixed $K\ge1$ and $0<g<R$, $\bmax(\test^K(0,g;R))\le\min\{10K,12\}$. If also $g<g_*$ and $1\le K\le\sqrt{104}/10$, then
+For fixed $K\ge1$ and $g>0$, testing under the marginal constraint has upper base at most $\min\{10K,12\}$ with no cap on $I$. For $R>g$, $\bmax(\test^K(0,g;R))\le\min\{10K,12\}$. If also $g<g_*$ and $1\le K\le\sqrt{1.04}$, then
 \[
             \lim_{n\to\infty}\test_n^K(0,g;R)^{1/n}=10K .
 \]
 The lower bound holds even if the protocol knows both marginals in advance.
 \end{theorem}
 
-At $K=1$ both marginals are maximally mixed. Products of one- and two-qubit blocks give the lower bound throughout Theorem~\ref{th:marg}. A three-qubit block gives Theorem~\ref{th:test}.
+At $K=1$ both marginals are maximally mixed. One- and two-qubit blocks give the lower bound in Theorem~\ref{th:marg}, and a three-qubit block gives that in Theorem~\ref{th:test}.
 
 \para{Weighted quadratic statistic}
-Write $\sigma=\rho_A\otimes\rho_B$. Compare outcomes from $\rho$ with recombined outcomes from $\sigma$ in the same setting. The weight $3^j$ cancels the probability $3^{-j}$ of observing a given parity of weight $j$. Pauli orthogonality gives
+Write $\sigma=\rho_A\otimes\rho_B$. Weighting each parity by its inverse sampling probability and using Pauli orthogonality gives
 \[
  \EE_\theta\sum_{P\sim\theta}3^{w(P)}
        \big(\Tr P(\rho-\sigma)\big)^2=D\Tr(\rho-\sigma)^2 .
 \]
 Under independence every summand vanishes. If $I\ge g$, continuity of entropy gives a lower bound of $g^2/m^2$ on the right for large $m$.
 
-A preliminary sample estimates how both outcome distributions contribute to the variance. Allocating more copies to noisier settings gives a cost of at most $\poly(m,1/g)\,10^nK^n$. For the lower bound we perturb a product state while preserving its marginals. The threshold $g_*$ is the entropy deficit at the positivity boundary of this perturbation.
+A preliminary sample estimates how both outcome distributions contribute to the variance. Allocating more copies to noisier settings gives a cost of at most $\poly(m,1/g)\,10^nK^n$. For the lower bound we perturb a product state while preserving its marginals. As the perturbation approaches the boundary of positivity, the limiting QMI approaches $g_*$.
 
 \subsection{Testing with positive tolerance}
 \begin{cor}[Copy complexity under a tolerant null]\label{cor:tol}
@@ -391,7 +396,7 @@ The top row of Figure~\ref{fig:proofs} gives the lower bound. For every fixed $\
 \end{center}
 
 \section{Lower bound for QMI estimation}\label{sec:hard}
-To obtain a lower bound for a single numerical quantity, we need states on which that quantity actually varies. A packing argument for tomography alone cannot supply this. Even states far apart in trace distance can have the same spectrum. We instead vary the joint entropy while holding both marginals maximally mixed. On this class,
+States far apart in trace distance can have identical spectra. A tomography packing alone therefore gives little information about a scalar functional such as joint entropy. We vary this entropy while keeping both marginals maximally mixed. Then QMI equals the entropy deficit relative to the maximally mixed joint state,
 \[
              I(\rho)=m-\vN(\rho)=\tr(T\log_2 T),\qquad T=D\rho .
 \]
@@ -457,7 +462,7 @@ The cutoff contributes the factor $3^{-p_*m}$, while the ratio $r\nst/t$ account
 \[
                \rate=16\exp\{2[p_*\log 3-h_r-h_{\rm st}+h_t]\}.
 \]
-The values in \eqref{eq:rate} use one feasible choice of the two relative weights and the cutoff. Any choice satisfying the inequalities in Appendix~\ref{app:priors} gives a lower bound by the same argument.
+Section~\ref{b:multiplier} gives one feasible choice of the two relative weights and the cutoff. Any choice satisfying the inequalities in Appendix~\ref{app:priors} gives a lower bound by the same argument.
 
 When $b<\rate$ the scale in \eqref{eq:lowerguide} decays exponentially. Choosing $\matchdeg$ sufficiently large absorbs the dimension factor in the likelihood bound. Appendix~\ref{app:adaptive} first extends the likelihood smoothly on the exceptional set and then conditions the endpoint priors on positivity and the required entropy intervals. This order preserves the moment cancellations and completes Lemma~\ref{l:pair}.
 
@@ -479,7 +484,7 @@ This calculation identifies the tomography scale. To prove that the scale persis
 Now take $N=\lceil10^m e^{-\delta m}\rceil$ for a positive constant $\delta$. At this budget the mean squared error of the unprojected joint shadow grows exponentially. Applying an entropy continuity bound to the preceding risk guarantee gives no useful control of the joint entropy. For a marginal the numerator is only $10^n$, so the same records estimate both marginal entropies with vanishing error at the values of $\delta$ used here. We can concentrate on estimating $\vN(\rho)$.
 
 \subsection{A Gaussian experiment from the observed records}
-The variance of a parity depends on the underlying state, which is unknown. From $7^m$ preliminary records we fit a reference state $B/D$ such that $p_B\ge p_T/2$ for every record with high probability. A fresh record can then be centered using predictions from $B$. Specifically, the conditional Bloch vector $r_i$ at qubit $i$ depends on the axes and outcomes of the preceding qubits in the record. Replacing the local factor in $Y$ by
+The variance of a parity depends on the underlying state, which is unknown. From $7^m$ preliminary records we fit a reference state $B/D$ such that $p_B\ge p_T/2$ for every record with high probability. On a fresh record we center each measured sign in the local shadow using its conditional mean under $B/D$. The conditional Bloch vector $r_i$ at qubit $i$ depends on the preceding axes and outcomes. Replacing the local factor in $Y$ by
 \[
        \Id+r_i\cdot\sigma+3(z_i-r_{i,\theta_i})\sigma_{\theta_i},
                    \qquad \sigma=(X,\pauliy,Z),
@@ -498,7 +503,7 @@ Given the fitted $B$, we can use $2N$ fresh records to simulate the Gaussian pat
  Z_t=tT+\sqrt\tau\,\Gamma^{1/2}W_t,\qquad
  \tau=128\cdot10^m/N,\qquad 0\le t\le1,
 \end{equation}
-up to a vanishing total variation error. Here $W_t$ is standard Brownian motion in coefficient space. A direct normal approximation in the full record alphabet would have to control $6^m$ errors at once. Instead, Section~\ref{sec:poisson} first randomizes the sample size so that the counts are independent Poisson variables. A kernel based on Hermite polynomials converts each count to an approximately Gaussian observation with known variance. The error per count is small enough to sum over the alphabet. A Gaussian bridge supplies the rest of the path from its endpoint. Consequently any estimator constructed for \eqref{eq:pathmain} is available in the original experiment.
+up to a vanishing total variation error. Here $W_t$ is standard Brownian motion in coefficient space. A direct normal approximation in the full record alphabet would have to control $6^m$ errors at once. Instead, Section~\ref{sec:poisson} first randomizes the sample size so that the counts are independent Poisson variables. A kernel based on Hermite polynomials converts each count to an approximately Gaussian observation with known variance. The error per count is small enough to sum over the alphabet. A Gaussian bridge supplies the rest of the path from its endpoint. The same simulation transfers any estimator for \eqref{eq:pathmain} to the original experiment with vanishing total variation error.
 
 \subsection{Third moments of the posterior distribution}\label{sec:third}
 Fix a prior and condition on the records through time $t$ in the simulated experiment. Write $P_t=\Et T$ and $\Delta_t=T-P_t$. The conditional mean removes terms linear in $\Delta_t$, but the error of a quadratic entropy approximation involves the third moment. A bound on the norm of the entire third moment tensor would lose the saving in the number of copies. The relevant quantity contracts its three factors by matrix multiplication.
@@ -552,36 +557,35 @@ For greater precision we use a different degree. Lemma~\ref{l:odd} bounds a high
 \subsection{A minimax estimator based on record counts}
 The posterior depends on the prior, but the measurement design is the same for all priors. This allows us to construct a single decision rule. We measure loss by the excess of the absolute error over a fixed allowance. Convexity lets us average out the auxiliary randomness and retain only the counts of the $6^m$ records.
 
-For every prior on a sufficiently fine finite net of states, an estimator based on the counts achieves vanishing expected loss. The bound is uniform over priors. Finite convex minimax reverses the order of optimization, giving one rule with vanishing worst-case loss. Section~\ref{e:lp} specifies a rational linear program for this rule and extends it to all states by continuity. The linear program can be large because it includes all net points and all possible count vectors.
+For every prior on a sufficiently fine finite net of states, an estimator based on the counts achieves vanishing expected loss. The bound is uniform over priors. Finite convex minimax reverses the order of optimization, giving one rule with vanishing worst-case loss. Section~\ref{e:lp} specifies a rational linear program for this rule and extends it to all states by continuity. The program includes every net point and every possible count vector, so its size can be doubly exponential in $n$.
 
 Combining the joint estimate with the two marginal entropies completes Theorem~\ref{th:main}. The total budget is $7^m+2\lceil10^m e^{-\delta m}\rceil$, whose base per register is $100e^{-2\delta}$. The cubic and higher-degree bounds provide different positive choices of $\delta$.
 
 \section{Discussion and open problems}\label{sec:disc}
-Exact independence yields a product law that can be sampled by recombination. A fixed positive tolerance admits ensembles whose entropy gap is hard to detect. Estimating QMI still requires exponentially fewer copies than full tomography.
+For unrestricted states and small fixed errors, collective measurements give QMI estimation and tomography the same exponential base $16$. With local Pauli measurements, estimating QMI requires exponentially fewer copies than tomography and exponentially more than testing exact independence. Even a small fixed tolerance in the null removes the low cost of exact testing. The marginals also matter, since some known nonuniform marginals make the test exponentially harder than maximally mixed ones.
 
-\para{Exponential base for QMI estimation}
-At $0.1$ bit and $R>0.2$, both bases lie between $85.72044$ and $94.63727$. Whether they coincide is open. Raising the Pauli weight cutoff hides more information in each setting but can increase the entropy cost of restoring positivity. The upper bound estimates the product of two noise matrices and the posterior covariance in successive steps. A joint estimate could narrow the interval. It is also open whether adaptation between copies can improve on independent uniform settings.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.65em,itemsep=8pt,parsep=4pt,topsep=9pt]
+\item \textbf{Limiting bases and finite sample sizes.}
+At $\eps=0.1$ bit and $R>0.2$, both estimation bases lie between $85.72044$ and $94.63727$. Does $\est_n(\eps;R)^{1/n}$ converge? Raising the Pauli weight cutoff hides more information per setting but can increase the entropy cost of restoring positivity. A joint bound on the product of two noise matrices and the posterior covariance could improve the upper bound.
 
-\para{Dependence on the marginals}
-For $0<g<\min\{R,g_*\}$, the exact testing base grows as $10K$ on $1\le K\le\sqrt{104}/10$. With unrestricted marginals the bounds are $10.217762$ and $12$. The three-qubit block leaves slack in \eqref{a:eq6}. Larger blocks might improve the lower bound, while a finer allocation of copies among settings might reduce the upper bound. Extending the lower bound to $g\ge g_*$ would require a larger entropy gap than the present construction permits.
+The transition from exact to tolerant testing remains open when $\eta_n\downarrow0$. For estimation, the degree in \eqref{eq:kbound} grows as $\eps$ decreases. Does one base below $100$ suffice for all fixed $\eps>0$? How does the cost grow when $\eps_n\downarrow0$?
 
-\para{Vanishing tolerances and errors}
-The transition between exact and tolerant testing remains open when $\eta_n\downarrow0$. For estimation, the degree required by \eqref{eq:kbound} grows as $\eps$ decreases, so the resulting upper bound approaches $100$. It is unknown whether one base strictly below $100$ suffices for every fixed positive accuracy, or how the cost grows for $\eps_n\downarrow0$.
+The cubic estimate contains a term of order $\poly(m)e^{-m\lambda_*/2}$ with $\lambda_*=10^{-9}$. A useful finite-$n$ threshold for the saving over tomography would require sharper control of the error terms.
 
-\para{Finite sample sizes}
-The bounds are asymptotic in $n$. In particular, the cubic estimate uses $\lambda_*=10^{-9}$ in a term of order $\poly(m)e^{-m\lambda_*/2}$. The proof gives no practical threshold for $n$ at which the saving over tomography takes effect.
+\item \textbf{Marginals in exact independence testing.}
+For $0<g<\min\{R,g_*\}$, the base is $10K$ on the classes of Theorem~\ref{th:marg} with $1\le K\le\sqrt{1.04}$. For unrestricted marginals the bounds remain $10.217762$ and $12$. The three-qubit block leaves slack in \eqref{a:eq6}. Larger blocks might raise the lower bound, and a finer allocation of copies among settings might lower the upper bound. Extending the lower bound to $g\ge g_*$ would require a larger entropy deficit than the present construction permits.
 
-\para{Classical computation}
-The minimax linear program can be doubly exponential in $n$. Can an estimator retain an exponential saving over tomography with processing time polynomial in the number of records?
+\item \textbf{Classical computation.}
+The QMI estimator uses independent uniform settings, but the minimax linear program can be doubly exponential in $n$. Can an estimator retain an exponential saving over tomography with classical processing time polynomial in the number of records?
 
-\para{General single-qubit measurements}
-The tomography lower bound of \citet{tomo} extends beyond the Pauli axes. Our estimation lower bound uses the fraction $3^{-j}$ of settings compatible with a word of weight $j$. Do the testing and estimation lower bounds persist for arbitrary single-qubit POVMs chosen before each copy is measured?
+\item \textbf{Choice of measurements and adaptivity.}
+Can adaptation between copies improve on independent uniform settings for QMI estimation? Would the testing or estimation bases decrease if the protocol could select later axes on a copy using earlier outcomes on that copy?
 
-\para{Within-copy adaptivity}
-The protocol fixes all axes before observing the first outcome on a copy. A sequential protocol could choose later axes using earlier outcomes on that copy. The effect of this additional information on the testing and estimation bases is open.
+The tomography lower bound of \citet{tomo} allows arbitrary single-qubit measurements. Our estimation lower bound uses the fraction $3^{-j}$ of settings compatible with a word of weight $j$. Do the testing and estimation lower bounds persist for arbitrary single-qubit POVMs chosen before observing any outcome on the copy?
+\end{enumerate}
 
-\para{Acknowledgment}
-Astra 6.3 assisted with the mathematical derivations, numerical calculations and preparation of the manuscript.
+\subsection*{Acknowledgments}
+Astra~6.3 assisted with the mathematical derivations, numerical calculations and preparation of the manuscript.
 \clearpage
 \appendix
 \technicaltrue
@@ -615,16 +619,14 @@ and define
 \]
 A word of weight $j$ occurs under uniform axes with probability $3^{-j}$.
 It follows that $\E_\theta q_\theta=L$, $q_\theta\le3^m L$ and
-$\E_\theta h_\theta(\omega)^2=\pnorm{\omega}^2$. For two independent records at
-one setting and from one state $\omega$,
+$\E_\theta h_\theta(\omega)^2=\pnorm{\omega}^2$. For fixed $\theta$, introducing an independent copy $z'$ of $z$ with law $p_\omega(\cdot\mid\theta)$ gives
 \begin{equation}
  \norm{\E_{\omega,\theta}\phi\phi^\top}_F^2
  =\E_{\omega,\theta}\prod_i(1+3z_i z_i')^2=10^m h_\theta(\omega)^2.
  \label{a:eq2}
 \end{equation}
 The last equality expands $(1+3s)^2=10+6s$ for $s=\pm1$.
-If a random subset $J$ includes each site independently with probability $1/5$,
-Pauli orthogonality also gives
+Include each site in $J$ independently with probability $1/5$ and put $\omega_J=\Tr_{J^c}\omega$. Pauli orthogonality gives
 \[
  \pnorm{\omega}^2=\E_J 2^{|J|}\Tr\omega_J^2\le(6/5)^m .
 \]
@@ -654,7 +656,7 @@ Assume that the preliminary estimates satisfy the simultaneous error bound above
 Then $w_\theta\ge1$ and $w_\theta\ge h_\theta(\rho)+h_\theta(\sigma)$
 for large $m$. Reject immediately if $W>4K_0$. Under the null
 $W\le1+2K_0+o(1)$, so an erroneous rejection at this step requires a failure of the preliminary estimates.
-Enumerating the settings for this calculation is allowed.
+We compute $W$ by summing over all $3^m$ settings, since classical computation is unrestricted.
 
 Draw subsequent settings from $\lambda_\theta=3^{-m}w_\theta/W$.
 The score $u_\theta=Wq_\theta/w_\theta$ has mean $L$ under $\lambda$
@@ -906,9 +908,9 @@ $C\Tr(M_\theta V_t M_a V_t)\le C\gamma^2$ in expectation.
 
 \para{Uniform bound over the settings}
 For $\lambda=1/(C\sqrt\gamma)$ small enough that $\lambda$ times each
-jump norm is at most one, the Hessian norm of $f(y)=\cosh(\lambda\norm y)$
-is at most $\lambda^2 f(y)$. Along one jump $f$ grows by at most a factor
-$e$. Taylor's formula gives $\E f(J_t)\le e^{C't\gamma}$.
+jump norm is at most one, the Hessian norm of $\psi(y)=\cosh(\lambda\norm y)$
+is at most $\lambda^2\psi(y)$. Along one jump $\psi$ grows by at most a factor
+$e$. Taylor's formula gives $\E\psi(J_t)\le e^{C't\gamma}$.
 For $t\gamma\le1$ integrate the union tail
 $\min(1,2\cdot3^m e^{C'-\lambda s})$ to obtain
 $\E\max_\theta u_t^\top M_\theta u_t\le C''m^2\gamma$.
@@ -1045,7 +1047,7 @@ from $b$. There are two useful equalities in \eqref{a:eq6}.
 Take $\tau=\Id/2$ and the matrices $(\Id,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
 Then $S^2=10 \Id$, $\mu=10$ and the exponential base is $10$.
 The upper bound follows from \eqref{a:eq4}. Since $\pnorm{\omega}\ge1$ with equality
-only at maximal mixing, this proves Theorem~\ref{th:marg} at $K=1$.
+only for the maximally mixed state, this proves Theorem~\ref{th:marg} at $K=1$.
 
 \para{Two sites}
 Use $\tau=(\Id\Id+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
@@ -1071,13 +1073,11 @@ $\Id\Id,a\Id,\Id b,ab$, the coefficient matrix is
 Use $v_a^2+w_a^2=v_b^2+w_b^2=2/3$ to obtain the stated Gram matrix.
 Hence $\mu=\Tr(D_w P D_w P)=104$,
 $\pnorm{\tau}^2=104/100$ and the exponential base is $\sqrt{104}$.
-The product null uses a vanishing weight of this $\tau$ on many blocks.
-Its trace distance to maximal mixing tends to zero. A promise of
-convergence in trace norm therefore does not imply the base $10$.
+In \eqref{a:eq7} the weight of $\tau^{\otimes l}$ tends to zero, so each marginal converges in trace distance to the maximally mixed state. Even with this convergence the testing base can exceed $10$.
 
 \para{Interpolation by tensor products}
-Fix $K\in[1,\sqrt{104}/10]$ and let
-$\beta=\log K/\log(\sqrt{104}/10)$. Reserve $r=\lceil5\log_2 n\rceil$
+Fix $K\in[1,\sqrt{1.04}]$ and let
+$\beta=\log K/\log(\sqrt{1.04})$. Reserve $r=\lceil5\log_2 n\rceil$
 qubits and a flag on each side as above. Write $N_0=n-r-1$ and use
 $l_2=\lfloor\beta N_0/2\rfloor$ two-site blocks and $l_1=N_0-2l_2$
 one-site blocks per register. In \eqref{a:eq7} replace the two tensor powers by
@@ -1118,8 +1118,7 @@ probability bounded below. In fact sign pairing gives
 \]
 For fixed supports the average commutation sign is $(-1/3)^u$
 where $u\ge 2j-m$ is the overlap size. Apply Markov's inequality.
-Both signs of a retained perturbation give positive states
-bounded by $1.84\Id$ in $T$ units. The marginals are maximally
+For every retained $x$ both signs satisfy $0\preceq T_{\pm x}\preceq1.84\Id$. The marginals are maximally
 mixed since every word meets both sides.
 Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I(T_x/D)\le\alpha^2\le R$. The scalar bound used in this average is
 
@@ -1167,7 +1166,7 @@ $\Omega(r)$ nats for success $2/3$. Thus
 \[
                 s=\Omega(r3^j)=\Omega(100^n/\sqrt n).
 \]
-For the upper bound each shadow in $T$ units has the form
+For the upper bound the rescaled shadow estimator of $T=D\rho$ is
 \[
      Y=\bigotimes_i(\Id+3z_i\theta_i),\qquad \hs{Y}^2=10^m.
 \]
@@ -1200,7 +1199,7 @@ To see this, reserve $\matchdeg-1$ groups of $\lfloor d A^{-3/2}\rfloor$ entries
 The first right side is zero. The others and their derivatives are $O_{\matchdeg,B_*}(A^{-1/2})$ for large $d$. The Jacobian at the starting vector is an invertible Vandermonde matrix with rescaled rows. Its local smooth inverse gives a positive path for the reserved variables. The common mean is $1+O_\matchdeg(A^{-1/2})$. Divide all weights by this constant. The reserved contribution to the entropy average is $O_\matchdeg(A^{-1/2}\log A)$ and rounding errors vanish for fixed $A$. Choosing $A$ large proves the claims. We denote the final common bound by $A_0$.
 
 \Needspace{7\baselineskip}
-\subsection{One-sided approximation by a Pauli multiplier}
+\subsection{One-sided approximation by a Pauli multiplier}\label{b:multiplier}
 Set
 \[
  \begin{gathered}
@@ -1333,7 +1332,7 @@ converges to
 \[
  \frac{a(y+u)-a(x+y)+[a(x)-a(u)]/2}{x-u}.
 \]
-It is the trailing average of
+This is the integral average over $[u,x]$ of
 $\log((v+y)/(3(1-v-y)))+\tfrac12\log(3(1-v)/v)$.
 The integrand decreases on $(0,x]$ since
 $2x<y(1-x-y)$. The average is below $0.081$ at zero and below
@@ -1369,7 +1368,7 @@ below $0.692$.
 \subsection{Uniform setting bounds for a stabilizer code}
 A syndrome $\sigma(Q)$ lists commutation bits against an ordered basis of the stabilizer.
 Identify words with $\mathbb F_2^{2m}$ and let
-$q(a,b')=a\cdot b'$ count the parity of the number of $\pauliy$ letters.
+$q(a,b)=a\cdot b$ count the parity of the number of $\pauliy$ letters.
 Its polar form $[\cdot,\cdot]$ is the commutation form.
 Take a uniform ordered independent totally singular frame of
 length $s=\log_2 \nst $ and let $S$ be its span. Choose consistent
@@ -1581,7 +1580,7 @@ At fixed $m,t$ the summand-dependent terms in the corollary vanish as $L\to\inft
  \Prb\{\on G>2\sigma+C(m^{3/4}\sqrt{\sigma v}+v\sqrt t)\}
        \le4D^4e^{-t}\qquad(t\ge0).
 \]
-Put $t=\log(4D^4)+u$. Since $\sqrt t\le\sqrt{\log(4D^4)}+\sqrt u$, the positive excess over the threshold at $u=0$ is stochastically dominated by $Cv\sqrt Y$ for a mean-one exponential variable $Y$. Its $L^{m^2}$ norm is bounded by $Cv\,\Gamma(1+m^2/2)^{1/m^2}=O(mv)$, as required.
+Put $t=\log(4D^4)+u$. Since $\sqrt t\le\sqrt{\log(4D^4)}+\sqrt u$, the positive excess over the threshold at $u=0$ is stochastically dominated by $Cv\sqrt{E_0}$ for a mean-one exponential variable $E_0$. Its $L^{m^2}$ norm is bounded by $Cv\,\Gamma(1+m^2/2)^{1/m^2}=O(mv)$, as required.
 
 \para{Application to the centered series}
 For centered quadratic expressions subtract an independent copy,
@@ -1735,11 +1734,10 @@ For the other summand the symmetries imply
 Conditional on an output weight, the squared coefficient
 mass induces a uniform output word by site permutations
 and independent relabelings of the three axes at each site, applied simultaneously to the two words.
-Recall that the hash has not yet been fixed. Even before conditioning
-on the code events, Jensen's inequality twice gives
+Before conditioning on the code events, average over the random stabilizer $S$. Two applications of Jensen's inequality and \eqref{eq:collision} give
 \[
- \EE_{\rm hash}\langle\psi(\nst p_{\cdot,J})\rangle
- \le \EE_{\rm hash}\log(1+\nst \sum_s p_{s,J}^2)
+ \EE_S\langle\psi(\nst p_{\cdot,J})\rangle
+ \le \EE_S\log(1+\nst \sum_s p_{s,J}^2)
  \le\log(2+o(1)+\nst /r_J)\le C[1+(h+k-J)_+].
 \]
 The last comparison follows from bounded adjacent ratios down to
@@ -1837,9 +1835,7 @@ Thus $T/D$ is a state with maximally mixed marginals and $T,B\succeq\Id/2$ event
 
 
 
-Let $L$ be a fair bit selecting one of two priors, and let
-$\mathcal H_s$ contain the private randomness and the first $s$
-records. Write $u_s=\PP(L=1\mid\mathcal H_s)$, and $p_{i,s}$ for
+Let $L$ be a fair bit selecting one of the priors. The history $\mathcal H_s$ consists of the first $s$ records and the private randomness of the protocol. The latter has the same law under both priors. Thus a uniform bound on the total variation distance between transcript laws conditional on the randomness also bounds the distance between history laws, by averaging. Write $u_s=\PP(L=1\mid\mathcal H_s)$, and $p_{i,s}$ for
 the predictive distribution of the next string at the chosen setting
 under label $i$. Use $\bar p_s=(1-u_s)p_{0,s}+u_s p_{1,s}$.
 Define the accumulated information
@@ -1856,7 +1852,7 @@ orthogonality and Bayes' rule give
  2\EE|u_N-1/2|=\TV(\mathbb P_1,\mathbb P_0),\qquad
  4\mathcal I_N\le\TV(\mathbb P_1,\mathbb P_0)\le2\sqrt{\mathcal I_N}
 \end{equation}
-for the two transcript laws. In particular every term uses the
+for the two laws of $\mathcal H_N$. In particular every term uses the
 predictive difference after marginalizing any common nuisance.
 
 \Needspace{7\baselineskip}
@@ -1894,7 +1890,7 @@ at intermediate parameters where positivity of a state has not
 been imposed.
 
 \begin{lemma}[Total variation bound for adaptive protocols]\label{lem:lik23}
-For $N\ge D$, the two endpoint transcript laws of this extended
+For $N\ge D$, the two endpoint laws of $\mathcal H_N$ in this extended
 experiment satisfy, uniformly over adaptive protocols,
 \[
  \TV(\mathbb P_1,\mathbb P_0)
@@ -2014,9 +2010,7 @@ The scalar Bernstein inequality for independent centered
 exponentials after diagonalization gives a failure probability
 $e^{-\omega(m)}$ even after a union bound over $6^m$ records.
 The two parameters in Bernstein's inequality, $d(t r/\tau_k)^2/d_0^2$ and $t r/(\tau_k d_0)$, are
-exponentially small by $h_r+2h_{\rm st}+0.00012<\log2$. This estimate
-is uniform in the path parameter and does not require simultaneous
-validity along a sample path.
+exponentially small by $h_r+2h_{\rm st}+0.00012<\log2$. We apply the bound pointwise in the path integral, so no union bound over $s\in[0,1]$ is needed.
 
 Apply Lemma~\ref{lem:lik23} before conditioning. Since
 $d d_0\le4^m$, the transcript distance is $o(1)$.
@@ -2350,17 +2344,17 @@ Condition on the history at $t_0$ so that $U,V$ are fixed. Write
 \[
  \operatorname{dil}(R)=\begin{pmatrix}0&R\\R^\top&0\end{pmatrix},\qquad
  f(x)=(\omega+|x|)\log(1+|x|/\omega)-|x|,\qquad
- \Phi(Y)=\Tr f(Y).
+ \Phi(M)=\Tr f(M).
 \]
-For a real symmetric $Y$ with eigenvalues $x_i$ and a symmetric direction $H$ written in an eigenbasis of $Y$, the second derivative is
+For a real symmetric $M$ with eigenvalues $x_i$ and a symmetric direction $H$ written in an eigenbasis of $M$, the second derivative is
 \[
- \left.\frac{\dd^2}{\dd s^2}\Phi(Y+sH)\right|_{s=0}
+ \left.\frac{\dd^2}{\dd s^2}\Phi(M+sH)\right|_{s=0}
    =\sum_{i,j}|H_{ij}|^2
        \int_0^1 f''((1-u)x_i+ux_j)\,\dd u .
 \]
-For a polynomial, differentiate $\Tr f'(Y+sH)H$ term by term. Each monomial $x^r$ of $f'$ contributes $\sum_{a=0}^{r-1}x_i^a x_j^{r-1-a}$, the divided difference at $x_i,x_j$, with the derivative on the diagonal. For $f$ above, approximate the continuous function $f''$ uniformly on a compact interval containing the spectrum, and integrate the approximants twice with the values of $f,f'$ fixed at zero. The functions and their first two trace derivatives then converge uniformly on bounded sets in fixed dimension.
+For a polynomial, differentiate $\Tr f'(M+sH)H$ term by term. Each monomial $x^r$ of $f'$ contributes $\sum_{a=0}^{r-1}x_i^a x_j^{r-1-a}$, the divided difference at $x_i,x_j$, with the derivative on the diagonal. For $f$ above, approximate the continuous function $f''$ uniformly on a compact interval containing the spectrum, and integrate the approximants twice with the values of $f,f'$ fixed at zero. The functions and their first two trace derivatives then converge uniformly on bounded sets in fixed dimension.
 
-Since $f''(x)=(\omega+|x|)^{-1}$, the integral is at least $(\omega+|x_i|+|x_j|)^{-1}$. For $Y=\operatorname{dil}(R)$ the absolute value is $\diag(P,Q)$. Thus the lower bound for the Hessian is the quadratic form of the inverse of $H\mapsto\omega H+|Y|H+H|Y|$. At $H=\operatorname{dil}(H_l)$ its two off-diagonal blocks contribute equally. The factor $1/2$ in It\^o's formula therefore leaves at least $\Tr[H_l^\top\mathcal D^{-1}(H_l)]$.
+Since $f''(x)=(\omega+|x|)^{-1}$, the integral is at least $(\omega+|x_i|+|x_j|)^{-1}$. For $M=\operatorname{dil}(R)$ the absolute value is $\diag(P,Q)$. Thus the lower bound for the Hessian is the quadratic form of the inverse of $H\mapsto\omega H+|M|H+H|M|$. At $H=\operatorname{dil}(H_l)$ its two off-diagonal blocks contribute equally. The factor $1/2$ in It\^o's formula therefore leaves at least $\Tr[H_l^\top\mathcal D^{-1}(H_l)]$.
 
 Apply It\^o's formula to $\Phi(\operatorname{dil}(R))$ and average over the initial history. By \eqref{eq:process},
 \[
@@ -2477,7 +2471,7 @@ At one site, with $\pmat=\EE R_0$ as before, concavity gives
  (\Id-M/3)b/\sqrt3&bb^\top/3-M/3+M^2/9
  \end{pmatrix}.
 \]
-Here $T=\EE x'b_a R_0$. The displayed expectation follows by summing the two signs.
+Here $T=\EE[z'b_a R_0]$. Sum over $z'=\pm1$ and average over the three axes to obtain the displayed matrix.
 Replace $\pmat+\kappa T$ by the majorant
 \[
  \pmat'=\begin{pmatrix}
@@ -2562,8 +2556,7 @@ symmetric before antisymmetric. Their diagonal entries lie in
  (0.2146,0.2148).
 \]
 The only off-diagonal coupling in each block is between entries
-one and four, with square below $0.00276$. These bounds give the
-two positive determinant tests. The entries follow by computing
+one and four, with square below $0.00276$. For either sign, the diagonal product in the coupled $2\times2$ block of $L\pm T$ exceeds $0.00276$, so the block is positive definite. The entries follow by computing
 $U_{ad,a'd'}=\sum_{bc}\psi_{abcd}\overline{\psi_{a'bcd'}}$.
 The factor $\phi$ must be retained in that sum.
 
@@ -2590,10 +2583,10 @@ $L_i t_r/0.228$, with $t_4=0.295$ and $t_6=0.1665$. At one site allow
 arbitrary ancillary matrices $A_i$ in place of scalar coefficients.
 Put $a_0=\|A_0\|_{S_r}$ and $b_0^2=\sum_{i>0}\|A_i\|_{S_r}^2$.
 Write the output as $A_{\rm c}+H'$ with constant part $A_{\rm c}=\mu^{1/r}\otimes A_0$. Normalize the $4\times4$ matrix of block norms $(\|(H')_{uv}\|_{S_r})_{uv}$ by $\sqrt{t_r}\mu_1^{1/r-1/2}b_0$ (the case $b_0=0$ is immediate). Denote the off-diagonal and diagonal parts of
-the result by $N,D$. Let $d^2$ be the fraction of $b_0^2$ due to
+the result by $N,M_{\mathrm{diag}}$. Let $d^2$ be the fraction of $b_0^2$ due to
 the three centered diagonal inputs. Then
 \[
- \fr N^2\le q_0=1-d^2,\quad \fr D^2\le 0.42d^2,\quad \on D\le 0.374d .
+ \fr N^2\le q_0=1-d^2,\quad \fr{M_{\mathrm{diag}}}^2\le 0.42d^2,\quad \on{M_{\mathrm{diag}}}\le 0.374d .
 \]
 To verify the three estimates, observe that each off-diagonal block uses one ordered unit, with relative squared weight at most one since
 $(0.16/0.228)(0.289/0.135)^{1/3}<1$. For the diagonal Frobenius bound apply Cauchy--Schwarz to the three centered inputs, costing at most $3(0.019/0.228)(0.289/0.135)^{2/3}<0.42$. In the last inequality use
@@ -2603,7 +2596,7 @@ $\sqrt{0.019/0.228}(0.289/0.135)^{1/3}$.
 
 
 \stephead{4}{Expansion of the endpoint moments}
-Expand $\Tr[((A_{\rm c}+H')^\dagger(A_{\rm c}+H'))^{r/2}]$. The linear terms vanish because $\Tr\sqrt\mu D_i=0$ for $i>0$. Apply Schatten H\"older to each ancillary trace along a cycle of block indices. Each constant step costs at most $\mu_1^{1/r}a_0$. Summing the remaining cycle gives a trace of a product of $N+D$ and its transpose, times the normalization to power $j$ if there are $j$ nonconstant steps. With the refinement below for $j=2$, the total is at most
+Expand $\Tr[((A_{\rm c}+H')^\dagger(A_{\rm c}+H'))^{r/2}]$. The linear terms vanish because $\Tr\sqrt\mu D_i=0$ for $i>0$. Apply Schatten H\"older to each ancillary trace along a cycle of block indices. Each constant step costs at most $\mu_1^{1/r}a_0$. Summing the remaining cycle gives a trace of a product of $N+M_{\mathrm{diag}}$ and its transpose, times the normalization to power $j$ if there are $j$ nonconstant steps. With the refinement below for $j=2$, the total is at most
 \[
  a_0^r+\sum_{j=2}^r\binom rj (0.288)^{1-j/2}t_r^{j/2}
                        a_0^{r-j}b_0^j c_j ,
@@ -2632,8 +2625,8 @@ For the mixed trace write $N=H_0+K_0$ with symmetric and skew parts.
 It is $\Tr H_0^3-\Tr H_0 K_0^2$. Use
 $\on{H_0}\le\sqrt{3/4}\fr{H_0}$ by tracelessness, followed by
 $(u+v)^{3/2}\ge u^{3/2}+\tfrac32 u^{1/2}v$ for the squared norms.
-A single diagonal factor costs at most $\on D\fr N^2$, two give
-zero and three cost at most $\on D\fr D^2$. This gives $c_3$.
+A single diagonal factor costs at most $\on{M_{\mathrm{diag}}}\fr N^2$, two give
+zero and three cost at most $\on{M_{\mathrm{diag}}}\fr{M_{\mathrm{diag}}}^2$. This gives $c_3$.
 
 \stephead{6}{Polynomial bounds and interpolation}
 For completeness put
@@ -2641,11 +2634,11 @@ For completeness put
  P_j=\mathbf1_{2\mid j}\binom{r/2}{j/2}
         -\binom rj(0.288)^{1-j/2}t_r^{j/2}c_j
 \]
-with a zero first term at odd $j$. For $r=4$ set $P_5=0,P_6=1$.
+with a zero first term at odd $j$. For $r=4$ use $P_5=0$ and the auxiliary value $P_6=1$ only in the following inequalities.
 One has $P_2,P_6>0$ and
 $P_4-P_3^2/(4P_2)-P_5^2/(4P_6)>0.001$.
 To obtain the last inequality, divide the range of $d$ into $1000$ equal intervals and bound $q_0$ and $1-0.58d^2$ at the left endpoint and
-positive powers of $d$ in $c_3$ at the right. For $a_0=1$ divide the difference from $(1+b_0^2)^{r/2}$ by $b_0^2$ and complete the squares with coefficients $P_2$ and $P_6$. For $r=4$ the auxiliary $P_6$ is used only in the displayed test, where $P_5=0$. Homogeneity and continuity supply the boundary cases. The one-site estimate is valid with arbitrary ancillary inputs. Iterating it over sites proves the endpoint contractions. 
+positive powers of $d$ in $c_3$ at the right. For $a_0=1$ divide the difference from $(1+b_0^2)^{r/2}$ by $b_0^2$ and complete the square with coefficient $P_2$ and, when $r=6$, the square with coefficient $P_6$. Homogeneity and continuity supply the boundary cases. The one-site estimate is valid with arbitrary ancillary inputs. Iterating it over sites proves the endpoint contractions. 
 
 For the interpolation between the two synthesis maps use
 $1/r(z)=(1-z)/4+z/6$ and $t(z)=t_4^{1-z}t_6^z$ on the complex
@@ -2739,7 +2732,7 @@ By construction, $F\Gamma F\preceq2e^{md}\omega_x G_j$, and $\pi_q$ on the shell
 \]
 Parameters $q,r$ may depend on the shell, as specified below.
 
-We claim $R_F=\EE\hs{F\Delta_{t_0}}^2\lesssim_* e^{m(\beta+\nu)}$. Let $E_i$ be the spectral projections of $C$ on dyadic intervals with lower endpoints $u_i\ge1$, and put $u=\min(u_i,u_j)$ for a pair. Set $\Delta=\Delta_{t_0}$, $H'=F\Delta$ and $V'=\tau e^{m(d-d_q(x)+\log\Xi)}$. Weighted least squares and Hermiticity give
+We claim $R_F=\EE\hs{F\Delta_{t_0}}^2\lesssim_* e^{m(\beta+\nu)}$. Let $E_i$ be the spectral projections of $C$ on dyadic intervals with lower endpoints $u_i\ge1$. At most $O(m)$ intervals meet the spectrum since $\on C\le D\tr C\le C_0 2^m$. For a pair put $u=\min(u_i,u_j)$. Set $\Delta=\Delta_{t_0}$, $H'=F\Delta$ and $V'=\tau e^{m(d-d_q(x)+\log\Xi)}$. Weighted least squares and Hermiticity give
 \[
  \EE\hs{E_i\Delta E_j}^2\le2u\risk,\qquad
  \EE\hs{E_i H' E_j}^2\lesssim_*\min(R_F,V'u^{-2/r}).
@@ -2790,7 +2783,7 @@ The other estimate is Lemma~\ref{l:gpower} applied directly in \eqref{eq:three}.
  D_i(x,d)=d_p(x)+u_+ +\max\left\{\kappa d,
                (\mathcal L+u_-/v)/K_*-d\right\}.
 \end{equation}
-Here $e^{-m d_p(x)}$ removes the tilt in the covariance $FK_iF$. We may weaken the first term in the maximum to zero.
+On this shell $O=e^{m d_p(x)}\omega_x\Id$, so $e^{-m d_p(x)}O^{1/2}JO^{1/2}=FK_iF$. We may weaken the first term in the maximum to zero.
 
 \begin{lemma}[Uniform lower bound on the exponent]\label{l:margin}
 There are shell choices $q,r$ for which, uniformly over $i,x,d$, with $\lambda_*=10^{-9}$,
@@ -2862,10 +2855,7 @@ The last comparison uses the risk bound on $R\Delta_{t_0}$ \emph{before}
 applying $D'_i$. The actual output is the sum of
 $\sqrt\tau D'_i J_iU_i^\top z_t$ over the bands.
 
-For a triple of bands take $i,j$ to have the two largest starting
-points and call the last one $\ell$. Cyclically order the first
-two as needed after taking a polar contraction for the trace
-norm. With $P=|U_j^\top C_t U_i|$, $Q=|U_i^\top C_t U_j|$,
+Label each triple of bands so that $\lambda_i,\lambda_j\ge\lambda_\ell$. After choosing a polar contraction for the trace norm, order $i,j$ cyclically as needed. With $P=|U_j^\top C_t U_i|$, $Q=|U_i^\top C_t U_j|$,
 $\omega=e^{-m^2}$ and $\mathcal D(Z)=\omega Z+PZ+ZQ$, the
 rectangular estimate of Section~\ref{d:process} gives, for
 $H_l=U_i^\top K_{t,l} U_j$,
@@ -3037,7 +3027,7 @@ On a fresh interval of length $h=e^{-\lambda m}$ after $t$, take $j$ disjoint eq
  \poly(m)\frac{w_s^{j-1}}{\gamma+s}
    \exp\{m[\log(0.4)+j(\delta+\lambda)]/2\}\qquad(2\le j\le k).
 \end{equation}
-Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. 
+Expand about $T$. In each error term condition on $T,\Ft$ and all but one Gaussian increment. By cyclicity put the remaining $G$ first in the trace and apply $\EE|\tr(G A)|^2\le(0.4)^m\hs A^2$ from \eqref{eq:guidemom}. The adjacent inverse square roots contribute at most $(\gamma+s)^{-1}$. By \eqref{eq:op} the other factors have operator norm at most $\poly(m)w_s\sqrt{\tau/h}$ in fixed $L^b$. Apply H\"older and sum over terms. 
 For $2\le j<k$, let $\widehat r_j(s)$ be the same trace estimate using the first $j$ of $k$ equal increments on $[3/4,1]$, each divided by its length. These increments are reused for every $s$. Now \eqref{eq:traceerror} holds with $\lambda=0$, since each increment has fixed length $1/(4k)$. By \eqref{eq:mom} we take
 \[
  \widehat M_j=(j-1)\int_0^\infty \widehat r_j(s)\,\dd s,\qquad
@@ -3096,7 +3086,7 @@ For $k=3$ and $\eps\ge0.1$ one may use $\gamma_0=10^{-5}$, $a_0=0.066$, since th
 \begin{equation}\label{eq:estimate}
  \widehat A_0-p_0 M_0-\sum_{j=2}^{k-1}p_j\widehat M_j+b_{\gamma_0}/2 .
 \end{equation}
-The first moment vanishes. Equations \eqref{eq:regular}, \eqref{eq:absolute} and \eqref{eq:approx} imply expected loss $o(1)$ for $\ell(v,s)=(|v-s|-a_0)_+$ with $s=\sN(\rho)$. The bound transfers to the actual records by Lemma~\ref{lem:gaussguide} and the restriction argument there, since the loss is bounded by $m$. This construction has used a prior.
+The first moment vanishes. Equations \eqref{eq:regular}, \eqref{eq:absolute} and \eqref{eq:approx} imply expected loss $o(1)$ for $\ell(v,s)=(|v-s|-a_0)_+$ with $s=\sN(\rho)$. The bound transfers to the actual records by Lemma~\ref{lem:gaussguide} and the restriction argument there, since the loss is bounded by $m$. So far the estimator depends on the chosen prior.
 Take $M=7^m+2N$ independent records with uniform settings, including the preliminary sample. Their distribution given a state is independent of the prior. Average out all auxiliary randomness given the full list and then average over permutations of that list. Convexity ensures no increase in risk. The resulting rule depends only on the vector of counts of the $6^m$ possible records. A prior is unnecessary in the following algorithm.
 
 \begin{enumerate}
@@ -3165,20 +3155,19 @@ times gives the posterior cumulant of order $q+1$ by differentiating
 the log normalizer. Each Gaussian integration by parts multiplies
 by $(\tau/r)\Gamma$, and the derivative of the natural parameter
 with respect to that noise is $r(\tau\Gamma)^{-1}$. These cancel.
-No derivative acts on a different noise or on the other true slots
-since we condition on $T,\Ft$. Compact support and positive definite
+Given $T,\Ft$, the increments are independent and $X_t$ is fixed, so only $P_v$ contributes to the derivatives. Compact support and positive definite
 $\Gamma$ justify these identities at each finite $m$. Contract the
 tensor with the original ordered product, applying the map $H\mapsto\alpha SHS$ to each of its $q+1$ coordinates.
 
 \stephead{3}{Reduction to a lower odd degree}
-Condition on $\mathcal F_v$. In the $j-1-q$ remaining positions of the product write $X_t=X_v+SD_tS$. For Pauli coordinates $a_1,\ldots,a_{q+1}$ let $Y=T-P_v$. Since $q+1\ge2$, translating by the posterior mean leaves the cumulant unchanged. Its expansion is
+Condition on $\mathcal F_v$. In the $j-1-q$ remaining positions of the product write $X_t=X_v+SD_tS$. Since $q+1\ge2$, centering at $P_v$ leaves the cumulant unchanged. For Pauli coordinates $a_1,\ldots,a_{q+1}$, its expansion in terms of $\Delta_v=T-P_v$ is
 \[
  \big[\operatorname{Cum}_{q+1,v}(T)\big]_{a_1,\ldots,a_{q+1}}
  =\sum_{\pi\in\mathcal P_{\ge2}([q+1])}
     (-1)^{|\pi|-1}(|\pi|-1)!
-    \prod_{B\in\pi}\EE_v\!\left[\prod_{i\in B}Y_{a_i}\right].
+    \prod_{B\in\pi}\EE_v\!\left[\prod_{i\in B}(\Delta_v)_{a_i}\right].
 \]
-Here $\mathcal P_{\ge2}$ denotes partitions with no singleton blocks, since $\EE_vY=0$. Represent each block by a fresh posterior draw of $T'-P_v$, using the same draw at every position in that block. The draws are conditionally independent across blocks.
+Here $\mathcal P_{\ge2}$ denotes partitions with no singleton blocks, since $\EE_v\Delta_v=0$. Represent each block by a fresh posterior draw of $T'-P_v$, using the same draw at every position in that block. The draws are conditionally independent across blocks.
 
 Terms containing $SD_tS$ cost $\lesssim_*\sqrt h$ by Cauchy--Schwarz and \eqref{eq:fdrift}. All other factors have polynomial operator-norm moments by \eqref{eq:op} after scaling, also for conditional replicas since their marginal law is unchanged.
 In the remaining terms the $j-1-q$ original positions form one more group. Its size is positive and the partition has at least one block. The sizes sum to $j$, so one group has odd size $j'<j$. Conditional on $\mathcal F_v$, the true state and the posterior draws are exchangeable. Assign the true state to this odd group and generate the other groups from the posterior using independent auxiliary randomness. In the ordered product the $j'$ factors from the selected group are now copies of $X_v$.
@@ -3217,7 +3206,7 @@ On $[-1,3]$ this truncates the Chebyshev series of $\phi$. To obtain the coeffic
 by splitting the sum at $k/2$.
 
 
-Choose any fixed odd $k\ge5$ with $a<\eps\log2$. Appendix~\ref{app:est} then supplies the regularization and the linear program for the estimator. Since $7<10e^{-\delta}$, the resulting upper base is at most $100\exp(-0.002/k^2)<100$. This choice proves strictness for every fixed accuracy, including arbitrarily small constants. The quantifiers do not give a single exponent uniformly below $100$ as $\eps$ decreases to zero.
+Choose any fixed odd $k\ge5$ with $a<\eps\log2$. Appendix~\ref{app:est} then supplies the regularization and the linear program for the estimator. Since $7<10e^{-\delta}$, the resulting upper base is at most $100\exp(-0.002/k^2)<100$. The required degree $k$ grows as $\eps\downarrow0$, so this argument gives no single upper base strictly below $100$ for all $\eps>0$.
 
 \Needspace{7\baselineskip}
 \subsection{Coefficients of the one-site polynomial}\label{f:poly}
@@ -3255,13 +3244,14 @@ For the parameters of Appendix~\ref{app:priors}, \eqref{eq:rate} gives
 \[
         85.7204417974 < \rate < 85.7204417975 .
 \]
-For the cubic estimate take $\delta=0.027559407$. On each of the $1200$ subintervals in \eqref{eq:clear}, fixing the field at the midpoint gives an endpoint margin above $1.17\cdot10^{-7}$. The resulting upper bound at $0.1$ bit satisfies
+For $\delta=0.027559407$ choose $(q,r)$ at the midpoint $x_c$ of each of the $1200$ cells in Lemma~\ref{l:margin}. At both endpoints \eqref{eq:clear} exceeds $1.17\cdot10^{-7}$. The upper bound at $0.1$ bit satisfies
 \[
  94.63726989 < 100e^{-2\delta} < 94.63726990 .
 \]
+The accompanying programs reproduce the bounds by rational and interval arithmetic.\par
 \renewcommand{\bibfont}{\small\raggedright\interlinepenalty=10000\relax}
 \phantomsection\addcontentsline{toc}{section}{References}
-\begin{thebibliography}{24}
+\begin{thebibliography}{26}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -3332,6 +3322,14 @@ P{\'e}ter~E. Frenkel.
 \newblock \emph{Quantum}, 7:\penalty0 1102, 2023.
 \newblock \arx{2208.12194}.
 
+\bibitem[Haah et~al.(2017)Haah, Harrow, Ji, Wu, and Yu]{haah}
+Jeongwan Haah, Aram~W. Harrow, Zhengfeng Ji, Xiaodi Wu, and Nengkun Yu.
+\newblock Sample-optimal tomography of quantum states.
+\newblock \emph{IEEE Transactions on Information Theory}, 63\penalty0
+  (9):\penalty0 5628--5641, 2017.
+\newblock \doi{10.1109/TIT.2017.2719044}.
+\newblock \arx{1508.01797}.
+
 \bibitem[Hansen and Pedersen(2003)]{jensen20}
 Frank Hansen and Gert~K. Pedersen.
 \newblock {Jensen}'s operator inequality.
@@ -3359,6 +3357,14 @@ James~A. Mingo and Roland Speicher.
 \newblock \emph{Free Probability and Random Matrices}.
 \newblock Springer, 2017.
 \newblock \doi{10.1007/978-1-4939-6942-5}.
+
+\bibitem[O'Donnell and Wright(2016)]{ow}
+Ryan O'Donnell and John Wright.
+\newblock Efficient quantum tomography.
+\newblock In \emph{Proceedings of the 48th Annual ACM Symposium on Theory of
+  Computing (STOC 2016)}, pages 899--912. ACM, 2016.
+\newblock \doi{10.1145/2897518.2897544}.
+\newblock \arx{1508.01907}.
 
 \bibitem[Pr{\'e}kopa(1973)]{prek}
 Andr{\'a}s Pr{\'e}kopa.

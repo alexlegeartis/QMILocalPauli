@@ -9,6 +9,16 @@ How many copies of a bipartite quantum state are needed to test independence, es
 
 Figure 1 and Table 2 summarize the exponential bounds and their parameter ranges. Figure 2 shows how the proofs fit together. The bounds concern the number of copies with unrestricted classical computation.
 
+## Reproduce the numerical bounds
+
+With Python 3, SymPy and mpmath installed, run the following command from the repository root.
+
+~~~sh
+sh verification/check.sh
+~~~
+
+Each successful calculation prints a PASS line with the corresponding equation or lemma numbers. The first failure stops the run. For pinned versions and detailed output, see the [instructions](verification/README.md).
+
 ## Repository
 
 | Directory | Contents | Run from the repository root |

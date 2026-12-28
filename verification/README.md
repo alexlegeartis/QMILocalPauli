@@ -1,6 +1,6 @@
 # Numerical verification
 
-[Paper](../paper/QMI-Local-Pauli.pdf) · [Reference output](checks.txt) · [Dependencies](requirements.txt)
+[Paper](https://github.com/alexlegeartis/QMILocalPauli/blob/main/paper/QMI-Local-Pauli.pdf) · [Reference output](checks.txt) · [Dependencies](requirements.txt)
 
 The programs check finite inequalities and algebraic identities for the parameters in the paper. The proofs of the statistical and asymptotic claims are in the appendices.
 
@@ -16,15 +16,21 @@ The programs check finite inequalities and algebraic identities for the paramete
 
 ## Reproduce the calculations
 
-From the repository root, run the following commands with Python assertions enabled.
+Run these commands in the directory containing this README, either in the repository or in the ancillary files. The first command installs the pinned dependencies. The second prints one PASS line per program with references to the paper.
 
-```sh
-python3 -m pip install -r verification/requirements.txt
-sh verification/check.sh > local-checks.txt
-diff -u verification/checks.txt local-checks.txt
-```
+~~~sh
+python3 -m pip install -r requirements.txt
+sh check.sh
+~~~
 
-The reference environment used Python 3.12.16, SymPy 1.14.0 and mpmath 1.3.0. Two sequential runs on an Intel Xeon Platinum 8573C took 15.0 and 12.3 seconds including startup. Different versions may affect the header or number formatting. Each failed assertion stops the script. Once the dependencies are installed, the checks need no external solver, data files or network access.
+For all intermediate values and a comparison with the reference run, use
+
+~~~sh
+sh check.sh --verbose > local-checks.txt
+diff -u checks.txt local-checks.txt
+~~~
+
+The reference environment used Python 3.12.16, SymPy 1.14.0 and mpmath 1.3.0. Different versions may affect the header or number formatting. Each failed assertion stops the script. Once the dependencies are installed, the checks need no external solver, data files or network access.
 
 ## Arithmetic
 

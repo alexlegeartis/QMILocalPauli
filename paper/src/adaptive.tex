@@ -4,9 +4,7 @@
 
 
 
-Let $L$ be a fair bit selecting one of two priors, and let
-$\mathcal H_s$ contain the private randomness and the first $s$
-records. Write $u_s=\PP(L=1\mid\mathcal H_s)$, and $p_{i,s}$ for
+Let $L$ be a fair bit selecting one of the priors. The history $\mathcal H_s$ consists of the first $s$ records and the private randomness of the protocol. The latter has the same law under both priors. Thus a uniform bound on the total variation distance between transcript laws conditional on the randomness also bounds the distance between history laws, by averaging. Write $u_s=\PP(L=1\mid\mathcal H_s)$, and $p_{i,s}$ for
 the predictive distribution of the next string at the chosen setting
 under label $i$. Use $\bar p_s=(1-u_s)p_{0,s}+u_s p_{1,s}$.
 Define the accumulated information
@@ -23,7 +21,7 @@ orthogonality and Bayes' rule give
  2\EE|u_N-1/2|=\TV(\mathbb P_1,\mathbb P_0),\qquad
  4\mathcal I_N\le\TV(\mathbb P_1,\mathbb P_0)\le2\sqrt{\mathcal I_N}
 \end{equation}
-for the two transcript laws. In particular every term uses the
+for the two laws of $\mathcal H_N$. In particular every term uses the
 predictive difference after marginalizing any common nuisance.
 
 \Needspace{7\baselineskip}
@@ -61,7 +59,7 @@ at intermediate parameters where positivity of a state has not
 been imposed.
 
 \begin{lemma}[Total variation bound for adaptive protocols]\label{lem:lik23}
-For $N\ge D$, the two endpoint transcript laws of this extended
+For $N\ge D$, the two endpoint laws of $\mathcal H_N$ in this extended
 experiment satisfy, uniformly over adaptive protocols,
 \[
  \TV(\mathbb P_1,\mathbb P_0)
@@ -181,9 +179,7 @@ The scalar Bernstein inequality for independent centered
 exponentials after diagonalization gives a failure probability
 $e^{-\omega(m)}$ even after a union bound over $6^m$ records.
 The two parameters in Bernstein's inequality, $d(t r/\tau_k)^2/d_0^2$ and $t r/(\tau_k d_0)$, are
-exponentially small by $h_r+2h_{\rm st}+0.00012<\log2$. This estimate
-is uniform in the path parameter and does not require simultaneous
-validity along a sample path.
+exponentially small by $h_r+2h_{\rm st}+0.00012<\log2$. We apply the bound pointwise in the path integral, so no union bound over $s\in[0,1]$ is needed.
 
 Apply Lemma~\ref{lem:lik23} before conditioning. Since
 $d d_0\le4^m$, the transcript distance is $o(1)$.

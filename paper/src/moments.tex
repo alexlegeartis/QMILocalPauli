@@ -321,17 +321,17 @@ Condition on the history at $t_0$ so that $U,V$ are fixed. Write
 \[
  \operatorname{dil}(R)=\begin{pmatrix}0&R\\R^\top&0\end{pmatrix},\qquad
  f(x)=(\omega+|x|)\log(1+|x|/\omega)-|x|,\qquad
- \Phi(Y)=\Tr f(Y).
+ \Phi(M)=\Tr f(M).
 \]
-For a real symmetric $Y$ with eigenvalues $x_i$ and a symmetric direction $H$ written in an eigenbasis of $Y$, the second derivative is
+For a real symmetric $M$ with eigenvalues $x_i$ and a symmetric direction $H$ written in an eigenbasis of $M$, the second derivative is
 \[
- \left.\frac{\dd^2}{\dd s^2}\Phi(Y+sH)\right|_{s=0}
+ \left.\frac{\dd^2}{\dd s^2}\Phi(M+sH)\right|_{s=0}
    =\sum_{i,j}|H_{ij}|^2
        \int_0^1 f''((1-u)x_i+ux_j)\,\dd u .
 \]
-For a polynomial, differentiate $\Tr f'(Y+sH)H$ term by term. Each monomial $x^r$ of $f'$ contributes $\sum_{a=0}^{r-1}x_i^a x_j^{r-1-a}$, the divided difference at $x_i,x_j$, with the derivative on the diagonal. For $f$ above, approximate the continuous function $f''$ uniformly on a compact interval containing the spectrum, and integrate the approximants twice with the values of $f,f'$ fixed at zero. The functions and their first two trace derivatives then converge uniformly on bounded sets in fixed dimension.
+For a polynomial, differentiate $\Tr f'(M+sH)H$ term by term. Each monomial $x^r$ of $f'$ contributes $\sum_{a=0}^{r-1}x_i^a x_j^{r-1-a}$, the divided difference at $x_i,x_j$, with the derivative on the diagonal. For $f$ above, approximate the continuous function $f''$ uniformly on a compact interval containing the spectrum, and integrate the approximants twice with the values of $f,f'$ fixed at zero. The functions and their first two trace derivatives then converge uniformly on bounded sets in fixed dimension.
 
-Since $f''(x)=(\omega+|x|)^{-1}$, the integral is at least $(\omega+|x_i|+|x_j|)^{-1}$. For $Y=\operatorname{dil}(R)$ the absolute value is $\diag(P,Q)$. Thus the lower bound for the Hessian is the quadratic form of the inverse of $H\mapsto\omega H+|Y|H+H|Y|$. At $H=\operatorname{dil}(H_l)$ its two off-diagonal blocks contribute equally. The factor $1/2$ in It\^o's formula therefore leaves at least $\Tr[H_l^\top\mathcal D^{-1}(H_l)]$.
+Since $f''(x)=(\omega+|x|)^{-1}$, the integral is at least $(\omega+|x_i|+|x_j|)^{-1}$. For $M=\operatorname{dil}(R)$ the absolute value is $\diag(P,Q)$. Thus the lower bound for the Hessian is the quadratic form of the inverse of $H\mapsto\omega H+|M|H+H|M|$. At $H=\operatorname{dil}(H_l)$ its two off-diagonal blocks contribute equally. The factor $1/2$ in It\^o's formula therefore leaves at least $\Tr[H_l^\top\mathcal D^{-1}(H_l)]$.
 
 Apply It\^o's formula to $\Phi(\operatorname{dil}(R))$ and average over the initial history. By \eqref{eq:process},
 \[
@@ -448,7 +448,7 @@ At one site, with $\pmat=\EE R_0$ as before, concavity gives
  (\Id-M/3)b/\sqrt3&bb^\top/3-M/3+M^2/9
  \end{pmatrix}.
 \]
-Here $T=\EE x'b_a R_0$. The displayed expectation follows by summing the two signs.
+Here $T=\EE[z'b_a R_0]$. Sum over $z'=\pm1$ and average over the three axes to obtain the displayed matrix.
 Replace $\pmat+\kappa T$ by the majorant
 \[
  \pmat'=\begin{pmatrix}
@@ -533,8 +533,7 @@ symmetric before antisymmetric. Their diagonal entries lie in
  (0.2146,0.2148).
 \]
 The only off-diagonal coupling in each block is between entries
-one and four, with square below $0.00276$. These bounds give the
-two positive determinant tests. The entries follow by computing
+one and four, with square below $0.00276$. For either sign, the diagonal product in the coupled $2\times2$ block of $L\pm T$ exceeds $0.00276$, so the block is positive definite. The entries follow by computing
 $U_{ad,a'd'}=\sum_{bc}\psi_{abcd}\overline{\psi_{a'bcd'}}$.
 The factor $\phi$ must be retained in that sum.
 
@@ -561,10 +560,10 @@ $L_i t_r/0.228$, with $t_4=0.295$ and $t_6=0.1665$. At one site allow
 arbitrary ancillary matrices $A_i$ in place of scalar coefficients.
 Put $a_0=\|A_0\|_{S_r}$ and $b_0^2=\sum_{i>0}\|A_i\|_{S_r}^2$.
 Write the output as $A_{\rm c}+H'$ with constant part $A_{\rm c}=\mu^{1/r}\otimes A_0$. Normalize the $4\times4$ matrix of block norms $(\|(H')_{uv}\|_{S_r})_{uv}$ by $\sqrt{t_r}\mu_1^{1/r-1/2}b_0$ (the case $b_0=0$ is immediate). Denote the off-diagonal and diagonal parts of
-the result by $N,D$. Let $d^2$ be the fraction of $b_0^2$ due to
+the result by $N,M_{\mathrm{diag}}$. Let $d^2$ be the fraction of $b_0^2$ due to
 the three centered diagonal inputs. Then
 \[
- \fr N^2\le q_0=1-d^2,\quad \fr D^2\le 0.42d^2,\quad \on D\le 0.374d .
+ \fr N^2\le q_0=1-d^2,\quad \fr{M_{\mathrm{diag}}}^2\le 0.42d^2,\quad \on{M_{\mathrm{diag}}}\le 0.374d .
 \]
 To verify the three estimates, observe that each off-diagonal block uses one ordered unit, with relative squared weight at most one since
 $(0.16/0.228)(0.289/0.135)^{1/3}<1$. For the diagonal Frobenius bound apply Cauchy--Schwarz to the three centered inputs, costing at most $3(0.019/0.228)(0.289/0.135)^{2/3}<0.42$. In the last inequality use
@@ -574,7 +573,7 @@ $\sqrt{0.019/0.228}(0.289/0.135)^{1/3}$.
 
 
 \stephead{4}{Expansion of the endpoint moments}
-Expand $\Tr[((A_{\rm c}+H')^\dagger(A_{\rm c}+H'))^{r/2}]$. The linear terms vanish because $\Tr\sqrt\mu D_i=0$ for $i>0$. Apply Schatten H\"older to each ancillary trace along a cycle of block indices. Each constant step costs at most $\mu_1^{1/r}a_0$. Summing the remaining cycle gives a trace of a product of $N+D$ and its transpose, times the normalization to power $j$ if there are $j$ nonconstant steps. With the refinement below for $j=2$, the total is at most
+Expand $\Tr[((A_{\rm c}+H')^\dagger(A_{\rm c}+H'))^{r/2}]$. The linear terms vanish because $\Tr\sqrt\mu D_i=0$ for $i>0$. Apply Schatten H\"older to each ancillary trace along a cycle of block indices. Each constant step costs at most $\mu_1^{1/r}a_0$. Summing the remaining cycle gives a trace of a product of $N+M_{\mathrm{diag}}$ and its transpose, times the normalization to power $j$ if there are $j$ nonconstant steps. With the refinement below for $j=2$, the total is at most
 \[
  a_0^r+\sum_{j=2}^r\binom rj (0.288)^{1-j/2}t_r^{j/2}
                        a_0^{r-j}b_0^j c_j ,
@@ -603,8 +602,8 @@ For the mixed trace write $N=H_0+K_0$ with symmetric and skew parts.
 It is $\Tr H_0^3-\Tr H_0 K_0^2$. Use
 $\on{H_0}\le\sqrt{3/4}\fr{H_0}$ by tracelessness, followed by
 $(u+v)^{3/2}\ge u^{3/2}+\tfrac32 u^{1/2}v$ for the squared norms.
-A single diagonal factor costs at most $\on D\fr N^2$, two give
-zero and three cost at most $\on D\fr D^2$. This gives $c_3$.
+A single diagonal factor costs at most $\on{M_{\mathrm{diag}}}\fr N^2$, two give
+zero and three cost at most $\on{M_{\mathrm{diag}}}\fr{M_{\mathrm{diag}}}^2$. This gives $c_3$.
 
 \stephead{6}{Polynomial bounds and interpolation}
 For completeness put
@@ -612,11 +611,11 @@ For completeness put
  P_j=\mathbf1_{2\mid j}\binom{r/2}{j/2}
         -\binom rj(0.288)^{1-j/2}t_r^{j/2}c_j
 \]
-with a zero first term at odd $j$. For $r=4$ set $P_5=0,P_6=1$.
+with a zero first term at odd $j$. For $r=4$ use $P_5=0$ and the auxiliary value $P_6=1$ only in the following inequalities.
 One has $P_2,P_6>0$ and
 $P_4-P_3^2/(4P_2)-P_5^2/(4P_6)>0.001$.
 To obtain the last inequality, divide the range of $d$ into $1000$ equal intervals and bound $q_0$ and $1-0.58d^2$ at the left endpoint and
-positive powers of $d$ in $c_3$ at the right. For $a_0=1$ divide the difference from $(1+b_0^2)^{r/2}$ by $b_0^2$ and complete the squares with coefficients $P_2$ and $P_6$. For $r=4$ the auxiliary $P_6$ is used only in the displayed test, where $P_5=0$. Homogeneity and continuity supply the boundary cases. The one-site estimate is valid with arbitrary ancillary inputs. Iterating it over sites proves the endpoint contractions. 
+positive powers of $d$ in $c_3$ at the right. For $a_0=1$ divide the difference from $(1+b_0^2)^{r/2}$ by $b_0^2$ and complete the square with coefficient $P_2$ and, when $r=6$, the square with coefficient $P_6$. Homogeneity and continuity supply the boundary cases. The one-site estimate is valid with arbitrary ancillary inputs. Iterating it over sites proves the endpoint contractions. 
 
 For the interpolation between the two synthesis maps use
 $1/r(z)=(1-z)/4+z/6$ and $t(z)=t_4^{1-z}t_6^z$ on the complex
@@ -710,7 +709,7 @@ By construction, $F\Gamma F\preceq2e^{md}\omega_x G_j$, and $\pi_q$ on the shell
 \]
 Parameters $q,r$ may depend on the shell, as specified below.
 
-We claim $R_F=\EE\hs{F\Delta_{t_0}}^2\lesssim_* e^{m(\beta+\nu)}$. Let $E_i$ be the spectral projections of $C$ on dyadic intervals with lower endpoints $u_i\ge1$, and put $u=\min(u_i,u_j)$ for a pair. Set $\Delta=\Delta_{t_0}$, $H'=F\Delta$ and $V'=\tau e^{m(d-d_q(x)+\log\Xi)}$. Weighted least squares and Hermiticity give
+We claim $R_F=\EE\hs{F\Delta_{t_0}}^2\lesssim_* e^{m(\beta+\nu)}$. Let $E_i$ be the spectral projections of $C$ on dyadic intervals with lower endpoints $u_i\ge1$. At most $O(m)$ intervals meet the spectrum since $\on C\le D\tr C\le C_0 2^m$. For a pair put $u=\min(u_i,u_j)$. Set $\Delta=\Delta_{t_0}$, $H'=F\Delta$ and $V'=\tau e^{m(d-d_q(x)+\log\Xi)}$. Weighted least squares and Hermiticity give
 \[
  \EE\hs{E_i\Delta E_j}^2\le2u\risk,\qquad
  \EE\hs{E_i H' E_j}^2\lesssim_*\min(R_F,V'u^{-2/r}).
@@ -761,7 +760,7 @@ The other estimate is Lemma~\ref{l:gpower} applied directly in \eqref{eq:three}.
  D_i(x,d)=d_p(x)+u_+ +\max\left\{\kappa d,
                (\mathcal L+u_-/v)/K_*-d\right\}.
 \end{equation}
-Here $e^{-m d_p(x)}$ removes the tilt in the covariance $FK_iF$. We may weaken the first term in the maximum to zero.
+On this shell $O=e^{m d_p(x)}\omega_x\Id$, so $e^{-m d_p(x)}O^{1/2}JO^{1/2}=FK_iF$. We may weaken the first term in the maximum to zero.
 
 \begin{lemma}[Uniform lower bound on the exponent]\label{l:margin}
 There are shell choices $q,r$ for which, uniformly over $i,x,d$, with $\lambda_*=10^{-9}$,
@@ -833,10 +832,7 @@ The last comparison uses the risk bound on $R\Delta_{t_0}$ \emph{before}
 applying $D'_i$. The actual output is the sum of
 $\sqrt\tau D'_i J_iU_i^\top z_t$ over the bands.
 
-For a triple of bands take $i,j$ to have the two largest starting
-points and call the last one $\ell$. Cyclically order the first
-two as needed after taking a polar contraction for the trace
-norm. With $P=|U_j^\top C_t U_i|$, $Q=|U_i^\top C_t U_j|$,
+Label each triple of bands so that $\lambda_i,\lambda_j\ge\lambda_\ell$. After choosing a polar contraction for the trace norm, order $i,j$ cyclically as needed. With $P=|U_j^\top C_t U_i|$, $Q=|U_i^\top C_t U_j|$,
 $\omega=e^{-m^2}$ and $\mathcal D(Z)=\omega Z+PZ+ZQ$, the
 rectangular estimate of Section~\ref{d:process} gives, for
 $H_l=U_i^\top K_{t,l} U_j$,

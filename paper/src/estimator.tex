@@ -99,7 +99,7 @@ On a fresh interval of length $h=e^{-\lambda m}$ after $t$, take $j$ disjoint eq
  \poly(m)\frac{w_s^{j-1}}{\gamma+s}
    \exp\{m[\log(0.4)+j(\delta+\lambda)]/2\}\qquad(2\le j\le k).
 \end{equation}
-Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. 
+Expand about $T$. In each error term condition on $T,\Ft$ and all but one Gaussian increment. By cyclicity put the remaining $G$ first in the trace and apply $\EE|\tr(G A)|^2\le(0.4)^m\hs A^2$ from \eqref{eq:guidemom}. The adjacent inverse square roots contribute at most $(\gamma+s)^{-1}$. By \eqref{eq:op} the other factors have operator norm at most $\poly(m)w_s\sqrt{\tau/h}$ in fixed $L^b$. Apply H\"older and sum over terms. 
 For $2\le j<k$, let $\widehat r_j(s)$ be the same trace estimate using the first $j$ of $k$ equal increments on $[3/4,1]$, each divided by its length. These increments are reused for every $s$. Now \eqref{eq:traceerror} holds with $\lambda=0$, since each increment has fixed length $1/(4k)$. By \eqref{eq:mom} we take
 \[
  \widehat M_j=(j-1)\int_0^\infty \widehat r_j(s)\,\dd s,\qquad
@@ -158,7 +158,7 @@ For $k=3$ and $\eps\ge0.1$ one may use $\gamma_0=10^{-5}$, $a_0=0.066$, since th
 \begin{equation}\label{eq:estimate}
  \widehat A_0-p_0 M_0-\sum_{j=2}^{k-1}p_j\widehat M_j+b_{\gamma_0}/2 .
 \end{equation}
-The first moment vanishes. Equations \eqref{eq:regular}, \eqref{eq:absolute} and \eqref{eq:approx} imply expected loss $o(1)$ for $\ell(v,s)=(|v-s|-a_0)_+$ with $s=\sN(\rho)$. The bound transfers to the actual records by Lemma~\ref{lem:gaussguide} and the restriction argument there, since the loss is bounded by $m$. This construction has used a prior.
+The first moment vanishes. Equations \eqref{eq:regular}, \eqref{eq:absolute} and \eqref{eq:approx} imply expected loss $o(1)$ for $\ell(v,s)=(|v-s|-a_0)_+$ with $s=\sN(\rho)$. The bound transfers to the actual records by Lemma~\ref{lem:gaussguide} and the restriction argument there, since the loss is bounded by $m$. So far the estimator depends on the chosen prior.
 Take $M=7^m+2N$ independent records with uniform settings, including the preliminary sample. Their distribution given a state is independent of the prior. Average out all auxiliary randomness given the full list and then average over permutations of that list. Convexity ensures no increase in risk. The resulting rule depends only on the vector of counts of the $6^m$ possible records. A prior is unnecessary in the following algorithm.
 
 \begin{enumerate}

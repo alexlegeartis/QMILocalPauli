@@ -25,7 +25,7 @@ To see this, reserve $\matchdeg-1$ groups of $\lfloor d A^{-3/2}\rfloor$ entries
 The first right side is zero. The others and their derivatives are $O_{\matchdeg,B_*}(A^{-1/2})$ for large $d$. The Jacobian at the starting vector is an invertible Vandermonde matrix with rescaled rows. Its local smooth inverse gives a positive path for the reserved variables. The common mean is $1+O_\matchdeg(A^{-1/2})$. Divide all weights by this constant. The reserved contribution to the entropy average is $O_\matchdeg(A^{-1/2}\log A)$ and rounding errors vanish for fixed $A$. Choosing $A$ large proves the claims. We denote the final common bound by $A_0$.
 
 \Needspace{7\baselineskip}
-\subsection{One-sided approximation by a Pauli multiplier}
+\subsection{One-sided approximation by a Pauli multiplier}\label{b:multiplier}
 Set
 \[
  \begin{gathered}
@@ -158,7 +158,7 @@ converges to
 \[
  \frac{a(y+u)-a(x+y)+[a(x)-a(u)]/2}{x-u}.
 \]
-It is the trailing average of
+This is the integral average over $[u,x]$ of
 $\log((v+y)/(3(1-v-y)))+\tfrac12\log(3(1-v)/v)$.
 The integrand decreases on $(0,x]$ since
 $2x<y(1-x-y)$. The average is below $0.081$ at zero and below
@@ -194,7 +194,7 @@ below $0.692$.
 \subsection{Uniform setting bounds for a stabilizer code}
 A syndrome $\sigma(Q)$ lists commutation bits against an ordered basis of the stabilizer.
 Identify words with $\mathbb F_2^{2m}$ and let
-$q(a,b')=a\cdot b'$ count the parity of the number of $\pauliy$ letters.
+$q(a,b)=a\cdot b$ count the parity of the number of $\pauliy$ letters.
 Its polar form $[\cdot,\cdot]$ is the commutation form.
 Take a uniform ordered independent totally singular frame of
 length $s=\log_2 \nst $ and let $S$ be its span. Choose consistent
@@ -406,7 +406,7 @@ At fixed $m,t$ the summand-dependent terms in the corollary vanish as $L\to\inft
  \Prb\{\on G>2\sigma+C(m^{3/4}\sqrt{\sigma v}+v\sqrt t)\}
        \le4D^4e^{-t}\qquad(t\ge0).
 \]
-Put $t=\log(4D^4)+u$. Since $\sqrt t\le\sqrt{\log(4D^4)}+\sqrt u$, the positive excess over the threshold at $u=0$ is stochastically dominated by $Cv\sqrt Y$ for a mean-one exponential variable $Y$. Its $L^{m^2}$ norm is bounded by $Cv\,\Gamma(1+m^2/2)^{1/m^2}=O(mv)$, as required.
+Put $t=\log(4D^4)+u$. Since $\sqrt t\le\sqrt{\log(4D^4)}+\sqrt u$, the positive excess over the threshold at $u=0$ is stochastically dominated by $Cv\sqrt{E_0}$ for a mean-one exponential variable $E_0$. Its $L^{m^2}$ norm is bounded by $Cv\,\Gamma(1+m^2/2)^{1/m^2}=O(mv)$, as required.
 
 \para{Application to the centered series}
 For centered quadratic expressions subtract an independent copy,
@@ -560,11 +560,10 @@ For the other summand the symmetries imply
 Conditional on an output weight, the squared coefficient
 mass induces a uniform output word by site permutations
 and independent relabelings of the three axes at each site, applied simultaneously to the two words.
-Recall that the hash has not yet been fixed. Even before conditioning
-on the code events, Jensen's inequality twice gives
+Before conditioning on the code events, average over the random stabilizer $S$. Two applications of Jensen's inequality and \eqref{eq:collision} give
 \[
- \EE_{\rm hash}\langle\psi(\nst p_{\cdot,J})\rangle
- \le \EE_{\rm hash}\log(1+\nst \sum_s p_{s,J}^2)
+ \EE_S\langle\psi(\nst p_{\cdot,J})\rangle
+ \le \EE_S\log(1+\nst \sum_s p_{s,J}^2)
  \le\log(2+o(1)+\nst /r_J)\le C[1+(h+k-J)_+].
 \]
 The last comparison follows from bounded adjacent ratios down to

@@ -27,16 +27,14 @@ and define
 \]
 A word of weight $j$ occurs under uniform axes with probability $3^{-j}$.
 It follows that $\E_\theta q_\theta=L$, $q_\theta\le3^m L$ and
-$\E_\theta h_\theta(\omega)^2=\pnorm{\omega}^2$. For two independent records at
-one setting and from one state $\omega$,
+$\E_\theta h_\theta(\omega)^2=\pnorm{\omega}^2$. For fixed $\theta$, introducing an independent copy $z'$ of $z$ with law $p_\omega(\cdot\mid\theta)$ gives
 \begin{equation}
  \norm{\E_{\omega,\theta}\phi\phi^\top}_F^2
  =\E_{\omega,\theta}\prod_i(1+3z_i z_i')^2=10^m h_\theta(\omega)^2.
  \label{a:eq2}
 \end{equation}
 The last equality expands $(1+3s)^2=10+6s$ for $s=\pm1$.
-If a random subset $J$ includes each site independently with probability $1/5$,
-Pauli orthogonality also gives
+Include each site in $J$ independently with probability $1/5$ and put $\omega_J=\Tr_{J^c}\omega$. Pauli orthogonality gives
 \[
  \pnorm{\omega}^2=\E_J 2^{|J|}\Tr\omega_J^2\le(6/5)^m .
 \]
@@ -66,7 +64,7 @@ Assume that the preliminary estimates satisfy the simultaneous error bound above
 Then $w_\theta\ge1$ and $w_\theta\ge h_\theta(\rho)+h_\theta(\sigma)$
 for large $m$. Reject immediately if $W>4K_0$. Under the null
 $W\le1+2K_0+o(1)$, so an erroneous rejection at this step requires a failure of the preliminary estimates.
-Enumerating the settings for this calculation is allowed.
+We compute $W$ by summing over all $3^m$ settings, since classical computation is unrestricted.
 
 Draw subsequent settings from $\lambda_\theta=3^{-m}w_\theta/W$.
 The score $u_\theta=Wq_\theta/w_\theta$ has mean $L$ under $\lambda$
@@ -318,9 +316,9 @@ $C\Tr(M_\theta V_t M_a V_t)\le C\gamma^2$ in expectation.
 
 \para{Uniform bound over the settings}
 For $\lambda=1/(C\sqrt\gamma)$ small enough that $\lambda$ times each
-jump norm is at most one, the Hessian norm of $f(y)=\cosh(\lambda\norm y)$
-is at most $\lambda^2 f(y)$. Along one jump $f$ grows by at most a factor
-$e$. Taylor's formula gives $\E f(J_t)\le e^{C't\gamma}$.
+jump norm is at most one, the Hessian norm of $\psi(y)=\cosh(\lambda\norm y)$
+is at most $\lambda^2\psi(y)$. Along one jump $\psi$ grows by at most a factor
+$e$. Taylor's formula gives $\E\psi(J_t)\le e^{C't\gamma}$.
 For $t\gamma\le1$ integrate the union tail
 $\min(1,2\cdot3^m e^{C'-\lambda s})$ to obtain
 $\E\max_\theta u_t^\top M_\theta u_t\le C''m^2\gamma$.
@@ -457,7 +455,7 @@ from $b$. There are two useful equalities in \eqref{a:eq6}.
 Take $\tau=\Id/2$ and the matrices $(\Id,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
 Then $S^2=10 \Id$, $\mu=10$ and the exponential base is $10$.
 The upper bound follows from \eqref{a:eq4}. Since $\pnorm{\omega}\ge1$ with equality
-only at maximal mixing, this proves Theorem~\ref{th:marg} at $K=1$.
+only for the maximally mixed state, this proves Theorem~\ref{th:marg} at $K=1$.
 
 \para{Two sites}
 Use $\tau=(\Id\Id+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
@@ -483,13 +481,11 @@ $\Id\Id,a\Id,\Id b,ab$, the coefficient matrix is
 Use $v_a^2+w_a^2=v_b^2+w_b^2=2/3$ to obtain the stated Gram matrix.
 Hence $\mu=\Tr(D_w P D_w P)=104$,
 $\pnorm{\tau}^2=104/100$ and the exponential base is $\sqrt{104}$.
-The product null uses a vanishing weight of this $\tau$ on many blocks.
-Its trace distance to maximal mixing tends to zero. A promise of
-convergence in trace norm therefore does not imply the base $10$.
+In \eqref{a:eq7} the weight of $\tau^{\otimes l}$ tends to zero, so each marginal converges in trace distance to the maximally mixed state. Even with this convergence the testing base can exceed $10$.
 
 \para{Interpolation by tensor products}
-Fix $K\in[1,\sqrt{104}/10]$ and let
-$\beta=\log K/\log(\sqrt{104}/10)$. Reserve $r=\lceil5\log_2 n\rceil$
+Fix $K\in[1,\sqrt{1.04}]$ and let
+$\beta=\log K/\log(\sqrt{1.04})$. Reserve $r=\lceil5\log_2 n\rceil$
 qubits and a flag on each side as above. Write $N_0=n-r-1$ and use
 $l_2=\lfloor\beta N_0/2\rfloor$ two-site blocks and $l_1=N_0-2l_2$
 one-site blocks per register. In \eqref{a:eq7} replace the two tensor powers by
@@ -530,8 +526,7 @@ probability bounded below. In fact sign pairing gives
 \]
 For fixed supports the average commutation sign is $(-1/3)^u$
 where $u\ge 2j-m$ is the overlap size. Apply Markov's inequality.
-Both signs of a retained perturbation give positive states
-bounded by $1.84\Id$ in $T$ units. The marginals are maximally
+For every retained $x$ both signs satisfy $0\preceq T_{\pm x}\preceq1.84\Id$. The marginals are maximally
 mixed since every word meets both sides.
 Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I(T_x/D)\le\alpha^2\le R$. The scalar bound used in this average is
 
@@ -579,7 +574,7 @@ $\Omega(r)$ nats for success $2/3$. Thus
 \[
                 s=\Omega(r3^j)=\Omega(100^n/\sqrt n).
 \]
-For the upper bound each shadow in $T$ units has the form
+For the upper bound the rescaled shadow estimator of $T=D\rho$ is
 \[
      Y=\bigotimes_i(\Id+3z_i\theta_i),\qquad \hs{Y}^2=10^m.
 \]
