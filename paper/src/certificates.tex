@@ -46,19 +46,24 @@ with respect to that noise is $r(\tau\Gamma)^{-1}$. These cancel.
 No derivative acts on a different noise or on the other true slots
 since we condition on $T,\Ft$. Compact support and positive definite
 $\Gamma$ justify these identities at each finite $m$. Contract the
-tensor with the original ordered product, multiplying each of its $q+1$ coordinates by $\alpha$ and sandwiching with $S$.
+tensor with the original ordered product, applying the map $H\mapsto\alpha SHS$ to each of its $q+1$ coordinates.
 
 \stephead{3}{Reduction to a lower odd degree}
-Now condition at $v$. In the $j-1-q$ remaining true slots write
-$X_t=X_v+SD_tS$. Expand the cumulant into partitions of its $q+1$
-coordinates, with coefficient $(-1)^{b-1}(b-1)!$ for $b$ blocks.
-We may center each coordinate because the order is at least two,
-so only blocks of size at least two occur. Each block uses one
-independent posterior draw of $T'-P_v$ given the history at $v$.
-Terms containing $SD_tS$ cost $\lesssim_*\sqrt h$ by Cauchy--Schwarz and \eqref{eq:fdrift}. All other factors have polynomial operator-norm moments by \eqref{eq:op} after scaling, also for conditional replicas since their marginal law is unchanged.
-In the terms left over the $j-1-q$ true slots form a nonempty group conditionally independent of the cumulant draws. The group sizes sum to the odd number $j$. Some group has odd size $j'<j$. By conditional exchangeability use it as the true state at $v$, and simulate the others from independent seeds given the history at $v$. Repeated positions in a group use the same draw. Truncate the simulated factors at a polynomial threshold, absorbing them into adapted contractions after rescaling. The discarded contribution is superexponentially small by the $m^2$ moment bound and H\"older. The induction hypothesis on the shifted time interval gives the asserted estimate.
+Condition on $\mathcal F_v$. In the $j-1-q$ remaining positions of the product write $X_t=X_v+SD_tS$. For Pauli coordinates $a_1,\ldots,a_{q+1}$ let $Y=T-P_v$. Since $q+1\ge2$, translating by the posterior mean leaves the cumulant unchanged. Its expansion is
+\[
+ \big[\operatorname{Cum}_{q+1,v}(T)\big]_{a_1,\ldots,a_{q+1}}
+ =\sum_{\pi\in\mathcal P_{\ge2}([q+1])}
+    (-1)^{|\pi|-1}(|\pi|-1)!
+    \prod_{B\in\pi}\EE_v\!\left[\prod_{i\in B}Y_{a_i}\right].
+\]
+Here $\mathcal P_{\ge2}$ denotes partitions with no singleton blocks, since $\EE_vY=0$. Represent each block by a fresh posterior draw of $T'-P_v$, using the same draw at every position in that block. The draws are conditionally independent across blocks.
 
-\stephead{4}{The product of all $j-1$ noises} Move the two exterior copies of $S$ in $SD_tS$ onto the neighboring factors. Let $W$ be the remaining product, so the expression to bound is the average of $\tr(D_t W)$. At weight $l=mx$ use Cauchy--Schwarz and \eqref{eq:fdrift}. For the other factor condition on $T,\Ft$ and all but two noises. Each scaled noise $\alpha N_i$ has covariance at most $C_k h^{-1}\Gamma$. Apply \eqref{eq:guidedouble} to the selected two, pulling out operator norms of the other sandwiched noises. Since $r_l\le 4^m e^{-m d(x)}$ with $d(x)=D_{\rm b}(x\Vert 0.75)$, this gives
+Terms containing $SD_tS$ cost $\lesssim_*\sqrt h$ by Cauchy--Schwarz and \eqref{eq:fdrift}. All other factors have polynomial operator-norm moments by \eqref{eq:op} after scaling, also for conditional replicas since their marginal law is unchanged.
+In the remaining terms the $j-1-q$ original positions form one more group. Its size is positive and the partition has at least one block. The sizes sum to $j$, so one group has odd size $j'<j$. Conditional on $\mathcal F_v$, the true state and the posterior draws are exchangeable. Assign the true state to this odd group and generate the other groups from the posterior using independent auxiliary randomness. In the ordered product the $j'$ factors from the selected group are now copies of $X_v$.
+
+Truncate the simulated factors at a polynomial threshold and absorb the products between successive copies of $X_v$ into adapted contractions after rescaling. The discarded contribution is superexponentially small by the $m^2$ moment bound and H\"older. The induction hypothesis on the shifted interval now applies at degree $j'$.
+
+\stephead{4}{The product of all $j-1$ noises} Move the two exterior copies of $S$ in $SD_tS$ onto the neighboring factors. Let $W$ be the remaining product, so the expression to bound is the average of $\tr(D_t W)$. At weight $l=mx$ use Cauchy--Schwarz and \eqref{eq:fdrift}. For the other factor condition on $T,\Ft$ and all but two noises. Each scaled noise $\alpha N_i$ has covariance at most $C_k h^{-1}\Gamma$. Apply \eqref{eq:guidedouble} to the selected two, bounding each remaining factor $\alpha S N_i S$ by its operator norm. Since $r_l\le 4^m e^{-m d(x)}$ with $d(x)=D_{\rm b}(x\Vert 0.75)$, this gives
 \[
  \av{\hs{G_lW}^2}\lesssim_* h^{-(j-1)}
             e^{m(\log(1.0048)-d(x))/2}.
@@ -90,7 +95,7 @@ On $[-1,3]$ this truncates the Chebyshev series of $\phi$. To obtain the coeffic
 by splitting the sum at $k/2$.
 
 
-Choose any fixed odd $k\ge5$ with $a<\eps\log2$. Appendix~\ref{app:est} then supplies the positive regularization and the count program. Since $7<10e^{-\delta}$, the resulting upper base is at most $100\exp(-0.002/k^2)<100$. This choice proves strictness for every fixed accuracy, including arbitrarily small constants. The quantifiers do not give a single exponent uniformly below $100$ as $\eps$ decreases to zero.
+Choose any fixed odd $k\ge5$ with $a<\eps\log2$. Appendix~\ref{app:est} then supplies the regularization and the linear program for the estimator. Since $7<10e^{-\delta}$, the resulting upper base is at most $100\exp(-0.002/k^2)<100$. This choice proves strictness for every fixed accuracy, including arbitrarily small constants. The quantifiers do not give a single exponent uniformly below $100$ as $\eps$ decreases to zero.
 
 \Needspace{7\baselineskip}
 \subsection{Coefficients of the one-site polynomial}\label{f:poly}

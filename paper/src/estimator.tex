@@ -1,10 +1,10 @@
 \Needspace{10\baselineskip}
 \section{Entropy estimation and minimax risk}\label{app:est}
-\proofintro{Given the Gaussian observations and the posterior bounds from Appendix~\ref{app:moments} or Section~\ref{f:odd}, we express the entropy remainder as a scalar integral and estimate its moments. A finite minimax argument converts the resulting prior-dependent risk bounds to a count rule valid for every state. This proves the estimation upper bound of Theorem~\ref{th:main}.}
+\proofintro{Given the Gaussian observations and the posterior bounds from Appendix~\ref{app:moments} or Section~\ref{f:odd}, we express the entropy remainder as a scalar integral and estimate its moments. A finite minimax argument converts the resulting prior-dependent risk bounds to an estimator based on the record counts that works for every state. This proves the estimation upper bound of Theorem~\ref{th:main}.}
 
 \Needspace{7\baselineskip}
 \subsection{Integral representation of relative entropy}\label{e:measure}
-We work in nats until the final conversion. All stages use one path $Z$ on $[0,1]$ from \eqref{eq:exp}. Lemma~\ref{lem:gaussguide} with $L=1$ supplies this path from $2N$ fresh records after the $7^m$ preliminary records used to fit the guide.
+We work in nats until the final conversion. All stages use one path $Z$ on $[0,1]$ from \eqref{eq:exp}. Lemma~\ref{lem:gaussguide} with $L=1$ supplies this path from $2N$ fresh records after the $7^m$ preliminary records used to fit the reference state $B/D$.
 
 In the cubic case, the iteration in Section~\ref{d:iteration} constructs $U$ on $[1/16,3/16]$. For higher odd degrees we take $U=\Id+V$. In either case, draw $t$ uniformly on $[1/4,1/2]$ independently of the path. We use the posterior at $t$ and reserve the increments on $[3/4,1]$ for the estimates. The short interval $[t,t+h]\subset[1/4,3/4]$ for large $m$ enters only in the analysis of the highest moment in Section~\ref{e:transfer}.
 
@@ -12,7 +12,7 @@ By time $t$ the matrix $U$ is known and satisfies $U\succeq\Id+V$, $\tr U\le C_0
 
 We use a scalar measure to avoid a direct polynomial approximation in the full spectral range of the state. This is the trace-positive-part representation of relative entropy, closely related to the integral formulas of \cite{frenkel}. We prove the identity needed here.
 
-For the pilot of length $t$ let
+At time $t$ define
 \[
  R_1=\gamma U,\quad C=P_t+R_1,\quad \Delta=\Delta_t,\quad
  K_s=(C+s\Id)^{-1/2}\Delta(C+s\Id)^{-1/2},\qquad s\ge0 .
@@ -80,7 +80,7 @@ In \eqref{eq:exp} use the indicated $\delta$. We claim
  \qquad A_0(T),M_2,\ldots,M_{k-1}
  \ \text{admit estimates with mean absolute error }o(1).
 \end{equation}
-The expectations include all data, the state under the prior and the uniform time. All errors are uniform in the restricted prior and guide.
+The expectations include all data, the state under the prior and the uniform time. All errors are uniform in the restricted prior and the reference state.
 
 For each $s\ge0$ put $S_s=(1+s)^{1/4}(\Id+V+s\Id)^{-1/2}$,
 $H_s=(C+s\Id)^{-1/2}$, $B_s=H_sS_s^{-1}$, and $x_u=S_s\Delta_u S_s$. Then $\on{B_s}^2\le w_s=\gamma^{-1}(1+s)^{-1/2}$ by inverse order. For $u\in[1/4,1]$ and any fixed $b\ge1$,
@@ -120,7 +120,7 @@ For $k=3$ write $Q=H_s^2$ and $L=U^{-1/2}$. The remaining trace equals that of
   (\Delta_u L)(L^{-1}QL^{-1})(L\Delta_u)(Q L^{-1})(L\Delta_u)Q .
 \]
 The three intervening operator norms are at most $\gamma^{-1}$,
-$\gamma^{-1/2}(\gamma+s)^{-1/2}$ and $(\gamma+s)^{-1}$ by $Q\preceq\gamma^{-1}U^{-1}$. By Section~\ref{d:iteration}, the pilot $U$ satisfies the risk bound with $\beta=0$. For large $m$ the shifted interval $[1/4+h,1/2+h]$ lies in $[1/4,3/4]$. On the shifted interval use $C=P_{u-h}+\gamma U$ and divide the two inner factors by their norm bounds. Extend these contractions by zero outside that interval. Taking the square root in Proposition~\ref{p:cubic} and using the norm bound on the final $Q$ gives
+$\gamma^{-1/2}(\gamma+s)^{-1/2}$ and $(\gamma+s)^{-1}$ by $Q\preceq\gamma^{-1}U^{-1}$. By Section~\ref{d:iteration}, the matrix $U$ satisfies the risk bound with $\beta=0$. For large $m$ the shifted interval $[1/4+h,1/2+h]$ lies in $[1/4,3/4]$. On the shifted interval use $C=P_{u-h}+\gamma U$ and divide the two inner factors by their norm bounds. Extend these contractions by zero outside that interval. Taking the square root in Proposition~\ref{p:cubic} and using the norm bound on the final $Q$ gives
 \[
  \EE\left|\EE\left[\tr\big((\Delta_u Q)^3\big)\mid\mathcal F_u\right]\right|
  \le \poly(m)e^{-m\lambda_*/2}\gamma^{-3/2}(\gamma+s)^{-3/2}.
@@ -149,7 +149,7 @@ is the interpolant at $-1$ and the double node $1/q-1$. Since $\phi'''(y)<0$, it
 
 
 \Needspace{7\baselineskip}
-\subsection{Minimax estimator on the count space}\label{e:lp}
+\subsection{Minimax estimation from the empirical counts}\label{e:lp}
 For the chosen certificate pick a small fixed $\gamma_0$ and a rational $a_0$ such that
 \[
   (1+2\gamma_0)a+b_{\gamma_0}/2<a_0<\eps\log2.
@@ -159,7 +159,7 @@ For $k=3$ and $\eps\ge0.1$ one may use $\gamma_0=10^{-5}$, $a_0=0.066$, since th
  \widehat A_0-p_0 M_0-\sum_{j=2}^{k-1}p_j\widehat M_j+b_{\gamma_0}/2 .
 \end{equation}
 The first moment vanishes. Equations \eqref{eq:regular}, \eqref{eq:absolute} and \eqref{eq:approx} imply expected loss $o(1)$ for $\ell(v,s)=(|v-s|-a_0)_+$ with $s=\sN(\rho)$. The bound transfers to the actual records by Lemma~\ref{lem:gaussguide} and the restriction argument there, since the loss is bounded by $m$. This construction has used a prior.
-Take $M=7^m+2N$ independent uniform records, including the pilot. Their distribution given a state is independent of the prior. Average out all auxiliary randomness given the full list and then average over permutations of that list. Convexity ensures no increase in risk. The resulting rule depends only on the vector of counts of the $6^m$ possible records. A prior is unnecessary in the following algorithm.
+Take $M=7^m+2N$ independent records with uniform settings, including the preliminary sample. Their distribution given a state is independent of the prior. Average out all auxiliary randomness given the full list and then average over permutations of that list. Convexity ensures no increase in risk. The resulting rule depends only on the vector of counts of the $6^m$ possible records. A prior is unnecessary in the following algorithm.
 
 \begin{enumerate}
 \item Choose a finite trace-distance net of radius $M^{-3}$ for all density matrices. For example, round each real and imaginary entry of a matrix $A$ of Frobenius norm one on a mesh of width $1/(10D M^3)$ in $[-1,1]$. Enumerate these rational matrices $B'\ne0$ and use $B'B'^\dagger/\Tr(B'B'^\dagger)$. Taking $A=\sqrt\rho$, normalizing the rounded matrix costs at most twice the Frobenius error. Trace distance is at most this normalized error by the two-factor Schatten inequality.
@@ -173,7 +173,7 @@ Take $M=7^m+2N$ independent uniform records, including the pilot. Their distribu
 Use any optimal solution and return $v_{\mathbf c}$ on the observed count vector. Here the two signs give two inequalities, and the same output vector is used for every net state. The loose rational bound $m\ge\log D$ avoids an irrational constraint.
 \end{enumerate}
 
-To verify the quantifiers, every probability vector on the finite net is a prior handled above. Against each such vector, some count rule has loss $o(1)$ with a common bound. Approximation of entropies adds at most $M^{-1}$. Finite convex minimax \cite{sion} on the count-rule cube and the probability simplex therefore bounds the displayed minimum by the same quantity. For an arbitrary true state, the net approximation changes the count law in total variation by at most $M\cdot M^{-3}$ by tensor telescoping and measurement contraction. The loss is at most $m+1$ and is Lipschitz in its entropy argument. Entropy continuity bounds the change in nats by $M^{-3}\log D+h_e(M^{-3})$ where $h_e$ is binary entropy in nats. Consequently
+Each probability vector on the finite net defines a prior. The preceding construction gives an estimator for each such prior with expected loss bounded by a common $o(1)$ term. Approximation of entropies adds at most $M^{-1}$. Finite convex minimax \cite{sion} on the cube of possible outputs $(v_{\mathbf c})_{\mathbf c}$ and the probability simplex therefore bounds the displayed minimum by the same quantity. For an arbitrary true state, the net approximation changes the count law in total variation by at most $M\cdot M^{-3}$ by tensor telescoping and measurement contraction. The loss is at most $m+1$ and is Lipschitz in its entropy argument. Entropy continuity bounds the change in nats by $M^{-3}\log D+h_e(M^{-3})$ where $h_e$ is binary entropy in nats. Consequently
 \[
      \sup_{\rho}\EE_\rho\ell(v_{\mathbf c},\sN(\rho))=o(1).
 \]

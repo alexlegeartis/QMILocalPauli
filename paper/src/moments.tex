@@ -1,13 +1,13 @@
 \Needspace{10\baselineskip}
 \section{Posterior moments and spectral inequalities}\label{app:moments}
-\proofintro{Uniform records give a Gaussian observation process with a fitted covariance. Its spectral estimates control the third posterior moment in Proposition~\ref{p:cubic}, which supplies the numerical bound at $0.1$ bit in Appendix~\ref{app:est}. The initial reduction and the weaker product estimate also supply the inputs for arbitrary fixed precision in Appendix~\ref{app:cert}.}
+\proofintro{Measurements in independent uniform settings give a Gaussian observation process with a fitted covariance. Its spectral estimates control the third posterior moment in Proposition~\ref{p:cubic}, which supplies the numerical bound at $0.1$ bit in Appendix~\ref{app:est}. The initial reduction and the weaker product estimate also supply the inputs for arbitrary fixed precision in Appendix~\ref{app:cert}.}
 
-Throughout Appendices~\ref{app:moments}--\ref{app:cert} write $\lesssim_*$ for an inequality up to a polynomial in $1+m$, uniform in the prior and in the fitted guide. Constants may depend on fixed degrees, time intervals and scalar accuracy parameters. The Hilbert space of Hermitian matrices is real. Its complexification has the same orthonormal Pauli basis. For a random matrix $Z$ write $\Sigma_Z=\EE|Z)(Z|$ for its uncentered second moment with respect to $(A|B)=\tr(A^\dagger B)$. We write $\|A\|_{r,\tr}=(\tr|A|^r)^{1/r}$ on physical matrices, and $S_r$ for unnormalized Schatten norms on coefficient space.
+Throughout Appendices~\ref{app:moments}--\ref{app:cert} write $\lesssim_*$ for an inequality up to a polynomial in $1+m$, uniform in the prior and in the fitted reference state. Constants may depend on fixed degrees, time intervals and scalar accuracy parameters. We identify Hermitian matrices acting on $\mathbb C^D$ with their real coefficient vectors in the Pauli basis, orthonormal for $(A|B)=\tr(AB)$. The complexification $\mathcal H$ has the same orthonormal Pauli basis and inner product $(A|B)=\tr(A^\dagger B)$. We call $\mathcal H$ the coefficient space and write $\Sigma_Z=\EE|Z)(Z|$ for the uncentered second moment of a random matrix $Z$. We use $\|A\|_{r,\tr}$ for normalized Schatten norms on $\mathbb C^D$ and $S_r$ for unnormalized Schatten norms on coefficient space.
 
 \Needspace{7\baselineskip}
 \subsection{Local Pauli shadows with a fitted control variate}\label{sec:guide}
 
-Let $\mathcal H$ be the complex matrix space. Write $\Tr_{\mathcal H}$ for the ordinary trace on this space. For $T\succeq 0$ with $\tr T=1$, let $p_T$ be the joint law of a uniform product setting $\theta\in\{1,2,3\}^m$ and the outcomes $z\in\{\pm1\}^m$ on $T/D$. The three letters specify $\sigma=(X,\pauliy,Z)$. The uniform law on records is $p_{\Id}=6^{-m}$.
+Write $\Tr_{\mathcal H}$ for the ordinary trace on $\mathcal H$. For $T\succeq 0$ with $\tr T=1$, let $p_T$ be the joint law of a uniform product setting $\theta\in\{1,2,3\}^m$ and the outcomes $z\in\{\pm1\}^m$ on $T/D$. The three letters specify $\sigma=(X,\pauliy,Z)$. The uniform law on records is $p_{\Id}=6^{-m}$.
 
 \begin{lemma}[Moments of the fitted local shadow]\label{lem:guide}
 From $7^m$ preliminary records one can choose $B\succeq \Id/4$, $\tr B=1$, so that
@@ -16,7 +16,7 @@ From $7^m$ preliminary records one can choose $B\succeq \Id/4$, $\tr B=1$, so th
 \end{equation}
 pointwise except on an event of probability at most $\exp(-\exp(c m))$ for some constant $c>0$ and all sufficiently large $m$.
 
-For any such guide $B$ and a fresh record, write $r_i\in\mathbb R^3$ for the Bloch vector of site $i$ under $B/D$ conditioned on the settings and outcomes at sites $1,\ldots,i-1$. Define
+For any such $B$ and a fresh record, write $r_i\in\mathbb R^3$ for the Bloch vector of site $i$ under $B/D$ conditioned on the settings and outcomes at sites $1,\ldots,i-1$. Define
 \begin{equation}\label{eq:guideY}
  y_i=\Id_2+r_i\cdot\sigma+
            3(z_i-r_{i,\theta_i})\sigma_{\theta_i},
@@ -53,10 +53,10 @@ Write $\wh p$ for the empirical frequencies. By Bernstein's inequality and a uni
 except with probability at most $2\cdot6^m\exp[-c_1(7/6)^m]$ for an absolute $c_1>0$. Fit any $B_0\succeq0$, $\tr B_0=1$, satisfying the same inequalities in place of $T$, using $\Id$ if the feasible set is empty. On the displayed event, the true $T$ is feasible and $9p_T\le11p_{B_0}+2p_{\Id}$. Hence $B=(3B_0+\Id)/4$ satisfies \eqref{eq:guidefit}.
 
 \stephead{2}{Centering without bias}
-The ordinary local shadow is $\Id_2+3z_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $z_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $z_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ distinct from the guide. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
+The ordinary local shadow is $\Id_2+3z_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $z_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $z_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ different from $B/D$. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
 
 \stephead{3}{Bounds on the coefficient covariance}
-Condition on a prefix under the guide, put $r=r_i$, $s=|r|^2\le1$, and write $y_i=\Id_2+v\cdot\sigma$. The current axis is uniform and $\EE_B[z_i\mid\theta_i,\text{prefix}]=r_{\theta_i}$. Thus
+Condition on a prefix under $p_B$, put $r=r_i$, $s=|r|^2\le1$, and write $y_i=\Id_2+v\cdot\sigma$. The current axis is uniform and $\EE_B[z_i\mid\theta_i,\text{prefix}]=r_{\theta_i}$. Thus
 \[
  \EE v=r,\qquad \EE vv^\top=rr^\top+3(\Id_3-D_r),
  \qquad D_r=\operatorname{diag}(r_1^2,r_2^2,r_3^2).
@@ -70,10 +70,10 @@ because $rr^\top\preceq3D_r$, and the off-diagonal part has norm at most one. It
 \begin{equation}\label{eq:floor}
  \Gamma_B\succeq\frac{\diag_P(3^{w(P)})}{4\cdot10^m}.
 \end{equation}
-The floor $B\succeq\Id/4$ implies $p_B\ge p_{\Id}/4$. Under the uniform record law the local vector $v$ has conditional mean zero and second moment $3\Id+3D_r-rr^\top\succeq3\Id$. Iterating this lower bound from site $m$ back to site one and then applying the probability comparison gives \eqref{eq:floor}.
+The lower bound $B\succeq\Id/4$ implies $p_B\ge p_{\Id}/4$. Under the uniform record law the local vector $v$ has conditional mean zero and second moment $3\Id+3D_r-rr^\top\succeq3\Id$. Iterating this lower bound from site $m$ back to site one and then applying the probability comparison gives \eqref{eq:floor}.
 
-\stephead{4}{Moments of the physical matrix and conjugation map}
-To bound $\tr(V^2)$ put $L_r=\EE[y_i^2]/10=(1-s/5)\Id_2+r\cdot\sigma/5$ under the same conditioning. Then $\tr_2(L_r^2)=(1-s/5)^2+s/25\le1$. For two independent guide records, $\tr(V^2)$ is the expectation of the product over sites of $\tr_2(y_i^2(y_i')^2)/100$. Each factor is nonnegative, and given the two prefixes its conditional mean is $\tr_2(L_r L_{r'})\le 1$ by Cauchy--Schwarz. Iterating proves the bound.
+\stephead{4}{Moments of the shadow and its conjugation map}
+To bound $\tr(V^2)$ put $L_r=\EE[y_i^2]/10=(1-s/5)\Id_2+r\cdot\sigma/5$ under the same conditioning. Then $\tr_2(L_r^2)=(1-s/5)^2+s/25\le1$. For two independent records drawn from $p_B$, $\tr(V^2)$ is the expectation of the product over sites of $\tr_2(y_i^2(y_i')^2)/100$. Each factor is nonnegative, and given the two prefixes its conditional mean is $\tr_2(L_r L_{r'})\le 1$ by Cauchy--Schwarz. Iterating proves the bound.
 
 In the normalized Pauli basis the conditional map $U\mapsto\EE[y_i U y_i]/10$ is represented by
 \[
@@ -99,7 +99,7 @@ For four independent records under $p_B$ use $y_{ij}$ for the factor at site $i$
 Condition on the four prefixes through site $m-1$. The last factor has conditional mean $\Tr(E_{r_{m1}}E_{r_{m2}}E_{r_{m3}}E_{r_{m4}})$, at most $1.0048$ by Schatten H\"older and the single-site estimate. Every preceding factor is nonnegative, so iteration proves the last claim in \eqref{eq:guidemom}.
 
 \stephead{5}{Projection of a product of independent noises}
-The left side of \eqref{eq:guidedouble} is positive and linear in each second moment matrix when the other is fixed. We may therefore take two independent copies of $Z$ under $p_B$ and multiply the bound by four. Put $L=AZ_1 M Z_2 C$, $\Sigma=\EE|L)(L|$ for these guide copies, and $\mathcal L(U)=\EE[L U L^\dagger]$. With Frobenius norms of superoperators in an orthonormal basis of $\mathcal H$,
+The left side of \eqref{eq:guidedouble} is positive and linear in each second moment matrix when the other is fixed. We may therefore take two independent copies of $Z$ under $p_B$ and multiply the bound by four. Put $L=AZ_1 M Z_2 C$, $\Sigma=\EE|L)(L|$ for these two copies, and $\mathcal L(U)=\EE[L U L^\dagger]$. With Frobenius norms of superoperators in an orthonormal basis of $\mathcal H$,
 \[
  \EE\hs{\Pi(L)}^2=\Tr_{\mathcal H}(\Pi\Sigma)
        \le\sqrt r\,\fr{\Sigma}
@@ -114,7 +114,7 @@ The three deterministic conjugations are contractions on $\mathcal H$. Schatten 
 $\fr{\mathcal L}\le(\Tr_{\mathcal H}\mathcal E_B^4)^{1/2}$, proving \eqref{eq:guidedouble}. Finally \eqref{eq:guidefit} dominates the second moment matrix under $p_T$ by $2\Gamma_B$, and centering can only decrease this matrix. Independent centered sums with the indicated normalization preserve the bound.
 \end{proof}
 \Needspace{10\baselineskip}
-\subsection{Gaussian observations from uniform Pauli records}\label{sec:poisson}
+\subsection{Gaussian observations from random Pauli settings}\label{sec:poisson}
 
 \begin{lemma}[Gaussian approximation from a Poisson count]\label{lem:reverse}
 For every $\lambda\ge1$ there is a Markov kernel, independent of $\mu$,
@@ -181,17 +181,17 @@ absolute mass, since the original signed density has integral one.
 Averaging and using the pointwise identity proves the claim.
 \end{proof}
 
-\begin{lemma}[Simulation with a fitted guide]\label{lem:gaussguide}
+\begin{lemma}[Gaussian simulation with a fitted reference state]\label{lem:gaussguide}
 Fix $0<\delta<\log(5/3)$ and set $N=\lceil 10^m e^{-\delta m}\rceil$.
-Use $7^m$ preliminary uniform Pauli records to fit $B$ as in
+Use $7^m$ preliminary records with uniform settings to fit $B$ as in
 Lemma~\ref{lem:guide}. Write $p_T(u)$ for the joint probability of the
 setting and signs in record $u$ under $T/D$, and let $Y_u$ be its
-guided shadow. On the real Hilbert space of Hermitian matrices with
+shadow with the control variate in \eqref{eq:guideY}. On the real Hilbert space of Hermitian matrices with
 $(A|M)=\tr(AM)$ put
 \[
  \Gamma_B=10^{-m}\sum_u p_B(u)|Y_u)(Y_u|.
 \]
-For every fixed $L>0$, from $2\lceil LN\rceil$ fresh uniform records
+For every fixed $L>0$, from $2\lceil LN\rceil$ fresh records with uniform settings
 one can simulate the path
 \begin{equation}\label{eq:gaussguide}
  X_t=tT+\sqrt{128\cdot10^m}\,\Gamma_B^{1/2}W_t,
@@ -222,7 +222,7 @@ settings and signs of $u=(\theta,z)$, then
              3(z_i-r_{i,\theta_i})\sigma_{\theta_i}\right),
  \qquad \sigma=(X,\pauliy,Z).
 \]
-For each fixed guide the same lemma gives $\sum_u p_T(u)Y_u=T$
+For each fixed $B$ the same lemma gives $\sum_u p_T(u)Y_u=T$
 for every state. In particular these shadows span the Hermitian
 space, so $\Gamma_B$ is positive definite.
 
@@ -283,22 +283,27 @@ experiment, with the final bounded loss or success event transferred
 by joint total variation. This argument makes no pointwise comparison
 of posteriors given a simulated path.
 
-\Needspace{7\baselineskip}
-\subsection{Posterior equation and rectangular estimates}\label{d:process}
+\para{Rescaled observations}
 Use $L=1$ in Lemma~\ref{lem:gaussguide}. Rescale time to $[0,1]$ and divide the process by $N$ to obtain
 \begin{equation}\label{eq:exp}
  Z_t=tT+\sqrt{\tau}\Gamma^{1/2}W_t,\quad
  \Gamma=\Gamma_B,\quad \tau=128\cdot10^m/N,\quad
  N=\lceil 10^m e^{-\delta m}\rceil.
 \end{equation}
-In this appendix $\delta=0.027559407$ for the cubic estimate. The simulation and elementary posterior identities also apply for the smaller positive $\delta$ used in Appendix~\ref{app:cert}. Condition on a fitted guide throughout. Let $\Ft$ include the path through time $t$ and independent seeds. Put $X=\tau^{-1/2}\Gamma^{-1/2}T$, $\widetilde Z_t=\tau^{-1/2}\Gamma^{-1/2}Z_t$, $P_t=\Et T$, $\Delta_t=T-P_t$, $z_t=X-\Et X$, $C_t=\Et z_t z_t^\top$ and $K_{t,l}=\Et[z_tz_t^\top(z_t)_l]$. Then
+Condition on the preliminary data and the fitted reference state $B/D$. Let $\Ft$ be generated by the observation path through time $t$ and independent auxiliary randomness. Write $\Et$ for conditional expectation, $P_t=\Et T$ and $\Delta_t=T-P_t$. We use $G_j$ for the orthogonal projection onto Pauli weight $j$. For a fixed interval $0<t_0<t_1\le1$, set $\av{f_t}=(t_1-t_0)^{-1}\int_{t_0}^{t_1}\EE f_t\,\dd t$.
+
+For the bound at arbitrary fixed precision, Appendix~\ref{app:est} and Section~\ref{f:odd} use this experiment with $\delta=0.001/k^2$, $k\ge5$ odd. The rest of this appendix treats the cubic bound with $\delta=0.027559407$.
+
+\Needspace{7\baselineskip}
+\subsection{Posterior equation and rectangular estimates}\label{d:process}
+Put $X=\tau^{-1/2}\Gamma^{-1/2}T$, $\widetilde Z_t=\tau^{-1/2}\Gamma^{-1/2}Z_t$, $z_t=X-\Et X$, $C_t=\Et z_t z_t^\top$ and $K_{t,l}=\Et[z_tz_t^\top(z_t)_l]$. Then
 \begin{equation}\label{eq:process}
  \dd C_t=\sum_l K_{t,l}\,\dd\mathcal B_{t,l}-C_t^2\,\dd t,\qquad
  \mathcal B_t=\widetilde Z_t-\int_0^t\EE_s X\,\dd s .
 \end{equation}
 The innovation is a continuous martingale with standard quadratic variation, hence Brownian. The posterior density relative to the prior is proportional to $\exp(X^\top \widetilde Z_t-t\|X\|^2/2)$. The It\^o quotient rule gives $\dd \Et f=\Et[fz_t^\top]\,\dd\mathcal B_t$ for bounded $f(X)$. Apply it to first and second moments. All differentiations are legitimate since $X$ is bounded by $e^{O(m)}$ by \eqref{eq:floor}.
 
-On a fixed interval $0<t_0<t_1\le1$ put $\av{f_t}=(t_1-t_0)^{-1}\int_{t_0}^{t_1}\EE f_t\,\dd t$. Fix real isometries $U,V$ into whitened space, measurable at $t_0$, with possibly random domain dimensions including zero. Write $\omega=e^{-m^2}$ and
+On the interval $[t_0,t_1]$ fix real isometries $U,V$ into whitened space, measurable at $t_0$, with possibly random domain dimensions including zero. Write $\omega=e^{-m^2}$ and
 \[
  e_U=\EE\Tr U^\top C_{t_0}U+\omega(1+4^m),\qquad
  e_V=\EE\Tr V^\top C_{t_0}V+\omega(1+4^m).
@@ -312,21 +317,28 @@ $\mathcal D(Z)=\omega Z+PZ+ZQ$. We claim
  \av{\Tr P}\le\sqrt{e_Ue_V},\qquad
  \av{\Tr P^2}\lesssim_*e_U .
 \]
-These bounds apply with unconditional $e_U,e_V$. To see this,
-condition at $t_0$ when applying the stochastic differential to
-the trace potential on the symmetric dilation of $R$, with
-$f(x)=(\omega+|x|)\log(1+|x|/\omega)-|x|$. Its half Hessian
-dominates the displayed quadratic weight by divided differences
-and $|f'|$ is polynomial in $1+m$ on the relevant spectrum.
-The posterior equation controls the terminal covariance and integrated drift by
+Condition on the history at $t_0$ so that $U,V$ are fixed. Write
+\[
+ \operatorname{dil}(R)=\begin{pmatrix}0&R\\R^\top&0\end{pmatrix},\qquad
+ f(x)=(\omega+|x|)\log(1+|x|/\omega)-|x|,\qquad
+ \Phi(Y)=\Tr f(Y).
+\]
+For a real symmetric $Y$ with eigenvalues $x_i$ and a symmetric direction $H$ written in an eigenbasis of $Y$, the second derivative is
+\[
+ \left.\frac{\dd^2}{\dd s^2}\Phi(Y+sH)\right|_{s=0}
+   =\sum_{i,j}|H_{ij}|^2
+       \int_0^1 f''((1-u)x_i+ux_j)\,\dd u .
+\]
+For a polynomial, differentiate $\Tr f'(Y+sH)H$ term by term. Each monomial $x^r$ of $f'$ contributes $\sum_{a=0}^{r-1}x_i^a x_j^{r-1-a}$, the divided difference at $x_i,x_j$, with the derivative on the diagonal. For $f$ above, approximate the continuous function $f''$ uniformly on a compact interval containing the spectrum, and integrate the approximants twice with the values of $f,f'$ fixed at zero. The functions and their first two trace derivatives then converge uniformly on bounded sets in fixed dimension.
+
+Since $f''(x)=(\omega+|x|)^{-1}$, the integral is at least $(\omega+|x_i|+|x_j|)^{-1}$. For $Y=\operatorname{dil}(R)$ the absolute value is $\diag(P,Q)$. Thus the lower bound for the Hessian is the quadratic form of the inverse of $H\mapsto\omega H+|Y|H+H|Y|$. At $H=\operatorname{dil}(H_l)$ its two off-diagonal blocks contribute equally. The factor $1/2$ in It\^o's formula therefore leaves at least $\Tr[H_l^\top\mathcal D^{-1}(H_l)]$.
+
+Apply It\^o's formula to $\Phi(\operatorname{dil}(R))$ and average over the initial history. By \eqref{eq:process},
 \[
  \EE\Tr U^\top C_t U\le e_U,\qquad
  \int_{t_0}^{t_1}\EE\Tr U^\top C_t^2 U\,\dd t\le e_U .
 \]
-Applying the same bounds to $V$ and using Cauchy--Schwarz after averaging over the initial history controls both cross terms. This also proves the
-two trace bounds using positive factorization and
-$P^2\preceq U^\top C_t^2 U$.
-In detail, at eigenvalues $x,y$ of the dilation the divided difference of $f'$ is at least $(\omega+|x|+|y|)^{-1}$. Absolute value of the dilation is block diagonal with blocks $P,Q$. The factor two from the off-diagonal blocks cancels the half in It\^o's formula. The trace Hessian formula follows for polynomials by differentiating twice and then for $f$ by approximating $f''$ uniformly on the bounded spectral interval. The terminal trace potential is at most a polynomial times $\Tr P$, the initial potential nonnegative, and the expected integrated drift costs at most a polynomial times $\sqrt{e_U e_V}$ since $\|U^\top C_t^2 V\|_{S_1}\le\fr{C_t U}\fr{C_t V}$. The inequalities are vacuous on empty blocks.
+The same estimates hold for $V$. Factoring $R=(C_t^{1/2}U)^\top C_t^{1/2}V$ and using Cauchy--Schwarz gives $\EE\Tr P\le\sqrt{e_Ue_V}$. Also $P^2\preceq U^\top C_t^2 U$, giving the other trace bound. On the relevant spectrum $|f'|\le\poly(m)$, since $\omega=e^{-m^2}$ and $X$ is bounded exponentially. The terminal potential is at most $\poly(m)\Tr P$ and the initial potential is nonnegative. The integrated drift is bounded in expectation by $\poly(m)\sqrt{e_Ue_V}$ using $\|U^\top C_t^2 V\|_{S_1}\le\fr{C_tU}\fr{C_tV}$. The stochastic integral has mean zero by boundedness at fixed $m$. This proves the quadratic estimate, including the trivial case of empty blocks.
 
 For $k=8$, $a=1-1/k$, $k'=k/(k-1)$ interpolate without a rank factor,
 \[
@@ -337,7 +349,7 @@ H\"older over time and the full history gives
  \av{\|\omega \Id+P\|_{S_{k'}}}
        \lesssim_* e_U^{1/2} e_V^{a-1/2}.
 \]
-For the contribution of the floor use $\omega (4^m)^a\le(\omega(1+4^m))^a$.
+For the term $\omega\Id$ use $\omega (4^m)^a\le(\omega(1+4^m))^a$.
 There is an identical bound for $Q$ after exchanging $U,V$.
 
 
@@ -351,7 +363,7 @@ Use the constants
  C_p=\frac{(1+3b_p^2)^8+3(1-b_p^2)^8}4,\quad b_p=4p/3-1.
 \end{gathered}
 \end{equation}
-Write $G_j$ for projection onto Pauli weight $j$, $x=j/m$, $\omega_x=3^j/10^m$, $G=G_j\Gamma G_j/\omega_x$. On coefficient space let $O$ denote the diagonal product distribution with one-site weights $o=(1-p,p/3,p/3,p/3)$. It equals $e^{m d_p(x)}\omega_x \Id$ on this shell. Define
+For the weight projection $G_j$ write $x=j/m$, $\omega_x=3^j/10^m$, $G=G_j\Gamma G_j/\omega_x$. On coefficient space let $O$ denote the diagonal product distribution with one-site weights $o=(1-p,p/3,p/3,p/3)$. It equals $e^{m d_p(x)}\omega_x \Id$ on this shell. Define
 \[
  M_8=(C_p/4^7)^{m/8},\qquad
  \mathfrak n(H)=\left(\|\Sigma_{XX'^\dagger}\|_{S_8}/M_8\right)^{1/2},
@@ -385,7 +397,7 @@ To see this apply Araki--Lieb--Thirring \cite{araki} to the block row with entri
 $A_i^{1/2}\otimes\Id$ and the block diagonal with entries
 $\Id\otimes B_i$. The resulting upper bound is
 $\sum_i\Tr[A_i(\sum_j A_j)^7]\Tr(B_i^8)$.
-Thus $\mathfrak n$ is increasing and positively homogeneous. The cyclic bound on cross terms and the triangle inequality give subadditivity. In particular it controls products with an arbitrary contraction on the physical space between the factors when the two input covariances are real. The tensor bound iterates backwards for two record prefixes, because the earlier product factors are fixed when the last pair of sites is integrated out.
+Thus $\mathfrak n$ is increasing and positively homogeneous. The cyclic bound on cross terms and the triangle inequality give subadditivity. In particular it controls products with an arbitrary contraction on $\mathbb C^D$ between the factors when the two input covariances are real. The tensor bound iterates backwards for two record prefixes, because the earlier product factors are fixed when the last pair of sites is integrated out.
 
 \begin{lemma}[Spectral tail of the fitted covariance]\label{l:gpower}
 For every $d\ge0$ and $\kappa=0.0024$,
@@ -404,8 +416,8 @@ Its tensor product over all sites, compressed to weight $j$, has second moment $
 \[
   w=\frac1{(1+z'b_a)(1+2u/3)},\qquad R_0=rr^\top.
 \]
-Ignore zero probability records. Under conditional guide probability
-$(1+z'b_a)/6$ we have $\EE wR_0\preceq \Id$. Under uniform
+Ignore zero probability records. Under $p_B$ the conditional probability is
+$(1+z'b_a)/6$, so $\EE wR_0\preceq \Id$. Under uniform
 records the two diagonal blocks are $1,\Id+M/3$ and the cross term
 vanishes, with $0\preceq M\preceq2u\Id$. Omitted terms are positive.
 
@@ -646,7 +658,7 @@ eigenvalue at most $1/r_j$, and $0\preceq K^{2s}\preceq K^2$.
 Take sixteenth roots.\end{proof}
 
 \Needspace{7\baselineskip}
-\subsection{Physical compression and a joint quadratic form}\label{d:physical}
+\subsection{Spectral projections and a joint quadratic form}\label{d:physical}
 Fix an early time $t_*$ and a matrix $C\succeq\Id$ known at that time, with $\tr C\le C_0$ almost surely for a fixed constant $C_0$. The early time may be drawn independently in an earlier interval. Let $t_0$ follow it by a fixed positive gap, and assume
 \[
  \risk=\EE\tr\Delta_{t_*} C^{-1}\Delta_{t_*}\lesssim_* e^{m\beta},\qquad \beta\ge0.
@@ -687,7 +699,7 @@ In particular, with $\mathcal C(X)=C^{1/2}XC^{1/2}$ and $T_0=v(\mathcal I_q+\log
 \end{equation}
 The left side averages $\tr(C^{1/r}PC^{1/r}P)$ on the shell. Condition $\pi_q$ on weight $j$, an event of probability at least $e^{-m\mathcal I_q}/(m+1)$, and use nonnegativity and $\tr C\le C_0$.
 
-Split $G_j\Gamma G_j/\omega_x$ into dyadic spectral intervals $[e^{md},2e^{md})$, joining $[1/4,2)$ as the first interval at $d=0$. Write $F=F_{x,d}$ for the associated projections. By \eqref{eq:floor} there are only polynomially many. For a Hermitian Gaussian $Z$ of covariance $F\Gamma F$ and any physical projections $E,E'$ of normalized ranks $f,f'$,
+Split $G_j\Gamma G_j/\omega_x$ into dyadic spectral intervals $[e^{md},2e^{md})$, joining $[1/4,2)$ as the first interval at $d=0$. Write $F=F_{x,d}$ for the associated projections. By \eqref{eq:floor} there are only polynomially many. For a Hermitian Gaussian $Z$ of covariance $F\Gamma F$ and projections $E,E'$ on $\mathbb C^D$ of normalized ranks $f,f'$,
 \[
  \EE\hs{EZE'}^2\le 2e^{m(d-d_q(x)+\log\Xi)}(ff')^{1/r}.
 \]
@@ -698,12 +710,12 @@ By construction, $F\Gamma F\preceq2e^{md}\omega_x G_j$, and $\pi_q$ on the shell
 \]
 Parameters $q,r$ may depend on the shell, as specified below.
 
-We claim $R_F=\EE\hs{F\Delta_{t_0}}^2\lesssim_* e^{m(\beta+\nu)}$. Decompose $C$ into dyadic physical projections $E_i$ with lower endpoints $u_i\ge1$, and put $u=\min(u_i,u_j)$ for a pair. Set $\Delta=\Delta_{t_0}$, $H'=F\Delta$ and $V'=\tau e^{m(d-d_q(x)+\log\Xi)}$. Weighted least squares and Hermiticity give
+We claim $R_F=\EE\hs{F\Delta_{t_0}}^2\lesssim_* e^{m(\beta+\nu)}$. Let $E_i$ be the spectral projections of $C$ on dyadic intervals with lower endpoints $u_i\ge1$, and put $u=\min(u_i,u_j)$ for a pair. Set $\Delta=\Delta_{t_0}$, $H'=F\Delta$ and $V'=\tau e^{m(d-d_q(x)+\log\Xi)}$. Weighted least squares and Hermiticity give
 \[
  \EE\hs{E_i\Delta E_j}^2\le2u\risk,\qquad
  \EE\hs{E_i H' E_j}^2\lesssim_*\min(R_F,V'u^{-2/r}).
 \]
-For the second bound compare to applying $F$ to the fresh increment divided by its duration, then taking this physical block. Both ranks are at most $C_0/u$. Expand $R_F=\EE(\Delta|H')$ over the blocks. Each term is bounded up to polynomial factors by
+For the second bound compare to applying $F$ to the fresh increment divided by its duration, then taking the $(i,j)$ block. Both ranks are at most $C_0/u$. Expand $R_F=\EE(\Delta|H')$ over the blocks. Each term is bounded up to polynomial factors by
 \[
  \sqrt{u\risk}\min(R_F,V'u^{-2/r})^{1/2}
     \le \sqrt{\risk}\,R_F^{1/2-r/4}(V')^{r/4}.
@@ -795,10 +807,10 @@ with independent auxiliary matrices having second moments $D'_i\Gamma_i'(D'_i)^*
  \tau^{2-a}\lambda_i^{-a} B_{ij}\lesssim_* e^{-m\lambda_*}
  \quad (\lambda_i\ge\lambda_j).
 \]
-The ordering of the bands gives $a t_i\ge a(t_i+t_j)/2$, and the powers of $4^m$ cancel. The estimates are deterministic for each pilot.
+The ordering of the bands gives $a t_i\ge a(t_i+t_j)/2$, and the powers of $4^m$ cancel. These bounds hold for every realization of $B$ and $C$.
 
 \begin{prop}[Contraction of the third posterior moment]\label{p:cubic}
-Under the early risk assumption in Section~\ref{d:physical}, let $D_{l,t}$ be either $L\Delta_t$ or $\Delta_t L$ with fixed orientations for $l=1,2,3$. For any jointly measurable adapted physical contractions $A_t,B_t$,
+Under the early risk assumption in Section~\ref{d:physical}, let $D_{l,t}$ be either $L\Delta_t$ or $\Delta_t L$ with fixed orientations for $l=1,2,3$. For any jointly measurable adapted contractions $A_t,B_t$ on $\mathbb C^D$,
 \begin{equation}\label{eq:joint13}
  \av{\tn{\Et[D_{1,t}A_t D_{2,t}B_t D_{3,t}]}}^2
        \lesssim_* \exp\big(m((1+a)\beta-\lambda_*)\big).
@@ -868,7 +880,7 @@ Since $\lambda_i,\lambda_j\ge\lambda_\ell$, both contributions have the asserted
 \subsection{Iteration of the weighted risk bound}\label{d:iteration}
 Start at $t_*=1/16$ with $C=\Id+V+P_{t_*}$ and $\beta_0=\delta$.
 The unweighted risk is at most $\tau\tr V/t_*$ by comparison with
-the Gaussian observation. Given an earlier pilot $C$ and a fresh
+the Gaussian observation. Given the current matrix $C$ and a fresh
 interval as in Proposition~\ref{p:cubic}, draw $t$ uniformly from
 that interval. Put $C'=C+P_t$, $Q=(C')^{-1}$ and $L=C^{-1/2}$.
 For $\risk'=\EE\tr\Delta_t Q\Delta_t$, centering followed by
@@ -891,7 +903,7 @@ By Proposition~\ref{p:cubic} the new exponent can therefore be taken as
 It reaches zero after a finite number $J$ of steps for each fixed
 $\lambda_*>0$. Divide $[1/16,3/16]$ into $J$ equal intervals,
 using the first half of each for the required gap and the second
-for the uniform time. Only one path is used. The final pilot $U$
+for the uniform time. Only one path is used. The final matrix $U$
 has normalized trace at most $J+3$ and dominates $\Id+V$. Apply
 Proposition~\ref{p:cubic} again on $[1/4,3/4]$ with $L=U^{-1/2}$
 and $\beta=0$.

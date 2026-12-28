@@ -135,7 +135,7 @@ $(1+l)^2(0.994/0.997)^{2l}$ give \eqref{eq:secapprox}.
 Finally, approximating $\varphi$ uniformly by polynomials of degree $q$
 has error $O_{A'}((1+q)^{-A'})$ for every $A'$, by the smooth cosine
 series of $\varphi((1+\cos\theta)/2)$. Each shift changes $h+j-J$ by at
-most two and $w$ by at most one. All seeds have zero defect $h+j-J$.
+most two and $w$ by at most one. Each initial term $E_{k+l}$ has zero defect $h+j-J$.
 Thus the squared mass of $a/(t\sqrt r)$ at defect above $2q$ decays
 faster than any inverse power of $q$, uniformly in $m$. The mass at
 positive defect tends to zero by \eqref{eq:secapprox}. Summing the
@@ -346,7 +346,7 @@ endpoints for a common fixed $A$ (we use $A=A_0$). Here $\log^+ z=\max(0,\log z)
 and the value of $z\log^+z$ at zero is zero.
 \end{lemma}
 \begin{proof}
-We use the transpose on the physical matrix space to bound both orderings of the Gaussian indices.
+We use transposition of $D\times D$ matrices to bound both orderings of the Gaussian indices.
 
 \stephead{1}{Transpose and sparse support decomposition}
 Let $\epsilon_P=(-1)^{\#\pauliy(P)}$, and
@@ -363,11 +363,10 @@ $Z_U$ conjugated. Translation by $\pauliy_*$ permutes the syndromes by $\sigma(\
 $(\mathcal T a)_{\pauliy_*+Q}^{UV}$ have the same symmetries as $a_Q^{UV}$
 since $\epsilon_{\pauliy_*+P}=(-1)^m(-1)^{w(P)}$.
 
-Flatness of $\mathcal T$ gives
+Since $|\mathcal T_{PQ}|=D^{-1}$ for all $P,Q$, we have
 $\|b_N\|_2\le(N_0/D)\|a_N\|_2+\|a_F\|_2
 =o(t\sqrt r\,m^{-A'})$ for every fixed $A'$.
-For each pair the folded square is the squared norm of the multiplier restricted to a syndrome, with the same normalization on both sides. Transposition multiplies each value by a sign, so the folded square is invariant under $\mathcal T$. The translated
-near words are in distinct cosets. Hence
+For each pair the folded square is the squared norm of the multiplier restricted to a syndrome, with the same normalization on both sides. Transposition multiplies each value by a sign, so the folded square is invariant under $\mathcal T$. The words in $\pauliy_*+\mathcal N$ are in distinct cosets. Hence
 \begin{equation}\label{eq:secfar}
  \mathcal E(c)=o(rt^2m^{-20}),\qquad
  L(c)+L(\mathcal T c)\le e^{-\Omega(m)}
@@ -377,40 +376,39 @@ To verify the second bound write $b_F=\mathcal T a-b_N$. For $z=a_F$ or $b_F$, t
 \[
  L(z)\le C_\vartheta\sqrt r(2^{40}3^{-0.016m/2}+\nst 3^{-0.41m/2}).
 \]
-The transformed near terms have $L\le C_\vartheta \nst \sqrt{N_0r}/D$ by flatness of $\mathcal T$ and Cauchy--Schwarz for each $U,V$. Since $\mathcal Tc=b_F-\mathcal T a_N$, the result follows from $h_r<0.016\log3$, $2h_{\rm st}+h_r<0.41\log3$ and $h_{\rm st}+(0.100+h_r)/2<\log2$.
+For $\mathcal T a_N$ and $\mathcal T b_N$, the identity $|\mathcal T_{PQ}|=D^{-1}$ and Cauchy--Schwarz for each $U,V$ give $L\le C_\vartheta \nst \sqrt{N_0r}/D$. Since $\mathcal Tc=b_F-\mathcal T a_N$, the result follows from $h_r<0.016\log3$, $2h_{\rm st}+h_r<0.41\log3$ and $h_{\rm st}+(0.100+h_r)/2<\log2$.
 
-\stephead{2}{Centered estimates on the near set}
-For a near array $u$ (or one translated by $\pauliy_*$) set
+\stephead{2}{Centered estimates for low weights and their translates}
+For an array $u$ supported on $\mathcal N=\{Q:w(Q)<0.016m\}$ or on $\pauliy_*+\mathcal N$, set
 $s(Q,U)=\sigma(Q+U)$, $D_Q=(u_Q^{UV}/t)_{U,V}$, and
 \[
  v_s^2(u)=\frac d{d_b}\sum_{Q,U,V:s(Q,U)=s}|(D_Q)_{UV}|^2.
 \]
 We claim $\|\mathcal X^\circ(u)\|_{\op}$ is bounded by $C A$ in
 $L^{m^2}$ if $\max_Q\fr{D_Q}\le1$ and $\max_s v_s^2(u)\le1$.
-This applies after a deterministic sandwich by
-$(\sum_s B_s\Pi_s)^{-1/2}$ by dividing each entry by
-$\sqrt{B_{s(Q,U)}B_{s(Q,V)}}$. We take all $B_s>0$.
+Multiplying on both sides by $(\sum_s B_s\Pi_s)^{-1/2}$, with deterministic $B_s>0$, divides each entry of $D_Q$ by $\sqrt{B_{s(Q,U)}B_{s(Q,V)}}$. The same bound applies if the rescaled entries meet the two conditions.
 
-For clarity, the rectangular Gaussian estimate used twice below
-is \cite[Corollary 2.17]{bvh}.
-For dimensions at most $D^4$, writing $\sigma^2$ for the larger
-operator norm of the left and right variances and $v^2$ for the
-norm of the vectorized covariance, it gives
+\para{A rectangular Gaussian moment bound}
+Let $G=\sum_a g_a H_a$ with independent real standard Gaussians and deterministic complex matrices of dimensions at most $D^4$. This includes circular complex coefficients by expanding their real and imaginary parts. Set
+\[
+ \sigma^2=\max\{\on{\EE GG^\dagger},\on{\EE G^\dagger G}\},
+ \qquad v^2=\on{\EE[\operatorname{vec}(G)\operatorname{vec}(G)^\dagger]}.
+\]
+We use the estimate
 \[
    \big(\EE\on G^{m^2}\big)^{1/m^2}
        \le 2\sigma+C(m^{3/4}\sqrt{\sigma v}+m v).
 \]
-To obtain the Gaussian version of the cited corollary, pad the
-rectangle by zeros and approximate each real Gaussian coefficient
-by a normalized sum of independent signs. This preserves the two
-variances and the vectorized covariance. At fixed dimension the
-largest summand norm tends to zero. Pass to the Gaussian limit with
-a strict tail threshold and then remove the threshold slack. The
-directional standard deviation is at most $v$ by testing the
-vectorized covariance against a unit rank-one matrix. Integrating
-the resulting tail $4D^4e^{-t}$ above the bound
-$2\sigma+C(m^{3/4}\sqrt{\sigma v}+v\sqrt t)$, starting at
-$t=\log(4D^4)$, gives the stated $m^2$ moment estimate.
+To obtain it from \cite[Corollary~2.17]{bvh}, pad by zeros to a square matrix of size $D^4$ and replace $g_a$ by $L^{-1/2}\sum_{b=1}^L\epsilon_{ab}$ for independent uniform signs $\epsilon_{ab}$. The variance matrices and vectorized covariance are unchanged up to zero padding. The largest summand norm is $L^{-1/2}\max_a\on{H_a}$. The directional standard deviation is at most $v$ by testing the covariance against a unit rank-one matrix.
+
+At fixed $m,t$ the summand-dependent terms in the corollary vanish as $L\to\infty$. The matrices converge in distribution by the central limit theorem. Apply the open-set inequality for weak convergence to the event that the norm exceeds the limiting threshold by a fixed positive amount, then let this amount decrease to zero. We get
+\[
+ \Prb\{\on G>2\sigma+C(m^{3/4}\sqrt{\sigma v}+v\sqrt t)\}
+       \le4D^4e^{-t}\qquad(t\ge0).
+\]
+Put $t=\log(4D^4)+u$. Since $\sqrt t\le\sqrt{\log(4D^4)}+\sqrt u$, the positive excess over the threshold at $u=0$ is stochastically dominated by $Cv\sqrt Y$ for a mean-one exponential variable $Y$. Its $L^{m^2}$ norm is bounded by $Cv\,\Gamma(1+m^2/2)^{1/m^2}=O(mv)$, as required.
+
+\para{Application to the centered series}
 For centered quadratic expressions subtract an independent copy,
 rotate the two Gaussian collections by their sum and difference
 divided by $\sqrt2$, and apply Jensen and the triangle inequality.
@@ -422,7 +420,7 @@ Put $L_{QU}=QJ_U$ and let $\mathbf R$ be the horizontal row with blocks
 \]
 The left variance of this row is at most identity by $v_s^2(u)$.
 The right variance is block diagonal in $Q$ since
-$\Tr L_{QV}^\dagger L_{PV}=d_b\mathbf1_{P=Q}$ for near words.
+$\Tr L_{QV}^\dagger L_{PV}=d_b\mathbf1_{P=Q}$ for $P,Q$ in the support of $u$.
 Its norm is at most $\max_Q\on{D_Q}^2\le1$.
 The vectorized covariance has norm at most $N_0/d_b$ by bounding
 the squared linear map on Frobenius inputs by the sum of the
@@ -458,15 +456,14 @@ Diagonalizing the Hermitian real and imaginary parts of the resulting quadratic 
 The remainder tends to zero by $0.200+h_{\rm st}+(h_{\rm st}-h_r)/2<\log2$.
 A second use of the rectangular bound, conditional on $Z'$, proves the claim by H\"older.
 
-\stephead{3}{Centered estimates on the far set}
+\stephead{3}{Centered estimate for the remainder $c$}
 Use the same variance definition with $Q$ replaced by coset
 representatives and $u$ by the signed folds of $c$. This is exact
 because a stabilizer element acts on each initial sector by its
 syndrome sign, up to a common phase that cancels on conjugating.
 Call these variances $v_{s,F}^2$. Their average is $o(m^{-20})$
 by \eqref{eq:secfar}. Set $B_{s,F}=m^{-4}+m^4 v_{s,F}^2$.
-Sandwiching by the corresponding inverse square root bounds both
-variances by one, since one denominator costs at most $m^4$.
+Multiplying on both sides by $(\sum_s B_{s,F}\Pi_s)^{-1/2}$ bounds both variances by one, since $B_{s,F}^{-1}\le m^4$.
 
 Here we may lose a factor $C m^2$ in $L^{m^2}$ norm. To verify this,
 decouple as above, and use the elementary Gaussian series bound
@@ -478,7 +475,7 @@ standard complex Gaussian variables. The four resulting operator norms are those
 $(\sum M_{ij} M_{ij}^\dagger)^{1/2}$,
 $(\sum M_{ij}^\dagger M_{ij})^{1/2}$ and the two block matrices
 $[M_{ij}]_{ij},[M_{ij}]_{ji}$ (interchange only the block indices).
-Before the sandwich the matrix coefficients for column $l$ and input
+Before rescaling, the matrix coefficients for column $l$ and input
 indices $(U,i),(V,j)$ are
 \[
         \frac{y_l}{t d_b}\sum_Q c_Q^{UV} L_{QU} E_{ij} L_{QV}^\dagger .
@@ -487,8 +484,7 @@ Other pairs of columns have zero coefficient. For the square functions
 fold by cosets first. Trace orthogonality for a fixed $V$ across
 different cosets gives exactly the variance bound above up to $A^2$,
 and similarly on the other side. The two block matrices are diagonal
-in $l$. The first block flattening before
-the sandwich has norm at most $A L(c)$, where $A$ bounds the scalar
+in $l$. Before rescaling, the first block flattening has norm at most $A L(c)$, where $A$ bounds the scalar
 amplitudes. For each latent block $U$ the vectors
 $\operatorname{vec}(QJ_U)$ for distinct cosets are orthogonal of
 length $\sqrt{d_b}$. Different latent blocks occupy disjoint coordinates
@@ -500,7 +496,7 @@ on matrix units, apply the full-system transpose identity for Pauli
 conjugation coefficients to $J_U E_{ij}J_V^\dagger$. The transpose
 is $J_V E_{ji}J_U^\dagger$ since the isometries are real, and the
 arrays are symmetric in $U,V$. This gives the bound $A L(\mathcal T c)$.
-Both sandwich costs are at most $m^4$. Apply \eqref{eq:secfar}. Consequently a sufficiently large multiple of $Am^2 B_{s,F}$ suffices
+Rescaling increases either norm by a factor of at most $m^4$. Apply \eqref{eq:secfar}. Consequently a sufficiently large multiple of $Am^2 B_{s,F}$ suffices
 for this term with probability tending to one. Its average and average
 times its positive logarithm vanish, since its maximum is at most
 exponential in $m$ and the average is $O_A(m^{-2})$.
@@ -531,8 +527,7 @@ positive numbers
                              +\frac{v_{s,G}^2}{q_G}\right],
 \]
 where $v_{s,G}^2$ uses only that group of words.
-This choice gives both hypotheses of the centered near estimate
-after sandwiching. Both output syndromes of a nonzero entry lie in
+With these weights the rescaled array satisfies both conditions of Step~2. Both output syndromes of a nonzero entry lie in
 $\mathcal S_G$, and using $q_G$ for one denominator of each entry
 in the variance leaves the other denominator $B_s$ to absorb
 the sum over groups.
@@ -543,7 +538,7 @@ $\langle b\rangle=\nst ^{-1}\sum_s b_s$. For nonnegative components
 $b_i$ and positive weights $w_i$ summing to one, convexity gives
 $\psi(\sum b_i)\le\sum b_i(\log^+ b_i+\log(1/w_i))$.
 Use weights proportional to $2^{-l}$ for groups with $l=k-j>0$,
-and fixed positive fractions for $+$ and the floor term, splitting
+and fixed positive fractions for $+$ and the constant term $m^{-3}$, splitting
 each group into its two summands.
 The part from $M_G+q_G$ has average plus average entropy at most
 $C\vartheta+o(1)$ by \eqref{eq:split15} and \eqref{eq:seclevel}.
@@ -593,12 +588,12 @@ bounds the second sum by
  \left(\sum_G\rho_G\right)^{1/2}
  \left(\sum_{j,J}(h+j-J)^2 e_{j,J}\right)^{1/2}=o(1).
 \]
-The translated near part has the same property by its superpolynomial
+The array $b_N$ has the same property by its superpolynomial
 decay. Markov's inequality at four times the expectation for both
 arrays together leaves positive probability jointly with
 the earlier code conditions. Fix such a code. Large absolute multiples
-of $A B_s$ suffice for the near terms by the centered estimate and
-Markov at moment $m^2$. Summing these and the far correction,
+of $A B_s$ suffice for $a_N-a_c$ and $b_N$ by Step~2 and
+Markov's inequality at moment $m^2$. Adding the correction for $c$ from Step~3,
 using convexity once more for the fixed number of terms, proves
 Lemma~\ref{le:secpos}.
 \end{proof}

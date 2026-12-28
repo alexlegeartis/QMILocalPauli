@@ -1,11 +1,11 @@
 \Needspace{10\baselineskip}
 \section{Adaptive information lower bound}\label{app:adaptive}
-\proofintro{We take the two ensembles of Appendix~\ref{app:priors} and a controller choosing each setting from the preceding records. The goal is a uniform bound on the total variation of the resulting transcript laws. We prove the bound before conditioning on the entropy intervals and then transfer it to the physical states, completing Lemma~\ref{l:pair}.}
+\proofintro{Consider the two ensembles of Appendix~\ref{app:priors} and an adaptive measurement protocol. The goal is a uniform bound on the total variation of the resulting transcript laws. We prove the bound before conditioning on the entropy intervals and then transfer it to the conditioned ensembles, completing Lemma~\ref{l:pair}.}
 
 
 
 Let $L$ be a fair bit selecting one of two priors, and let
-$\mathcal H_s$ contain the protocol randomness and the first $s$
+$\mathcal H_s$ contain the private randomness and the first $s$
 records. Write $u_s=\PP(L=1\mid\mathcal H_s)$, and $p_{i,s}$ for
 the predictive distribution of the next string at the chosen setting
 under label $i$. Use $\bar p_s=(1-u_s)p_{0,s}+u_s p_{1,s}$.
@@ -71,7 +71,7 @@ experiment satisfy, uniformly over adaptive protocols,
 The constant may also depend on the fixed path and amplitude bounds.
 \end{lemma}
 \begin{proof}
-Condition first on all protocol coins. Let $f(h)$ be the expectation
+Condition first on the private randomness of the protocol. Let $f(h)$ be the expectation
 of any fixed transcript test in $[0,1]$. At a good parameter $h$
 every factor in a fixed transcript likelihood is locally affine.
 The chosen setting on this transcript is fixed in taking derivatives.
@@ -123,7 +123,7 @@ $C_\matchdeg(m\sqrt{NV_1})^\matchdeg$.
 At exceptional inputs the contracted derivative is bounded by
 $e^{O_\matchdeg(m)}$. All derivatives of a single normalized factor
 through this fixed order, divided by its probability, obey that
-bound by the smooth extension and floor. There are at most
+bound because the extension is smooth and bounded away from zero. There are at most
 $O_\matchdeg(N^\matchdeg)$ choices of differentiated factors and $4^{m\matchdeg}$ index
 tuples. Sum the remaining likelihood before bounding the test.
 These bounds also justify all differentiations and Gaussian
@@ -148,7 +148,7 @@ Write $w_{lj}$ for coordinate $j$ of column $\mathbf w_l$. To obtain the identit
 \]
 Differentiating $\overline{w}_{li}$ gives the trace term. The chain rule gives $\partial_{\overline{w}_{lj}}h_P=(y_l/d_0)(A_P\mathbf w_l)_j$, which fixes the order $C A_P$. Use $\EE\|\mathbf w_l\|^2=d_0$ on the good contribution
 and Cauchy--Schwarz with $\EE\|\mathbf w_l\|^4=d_0(d_0+1)$ on the exceptional
-one. Integrating, summing over columns and averaging protocol coins
+one. Integrating, summing over columns and averaging over the private randomness
 proves the lemma.
 \end{proof}
 
@@ -187,7 +187,7 @@ validity along a sample path.
 
 Apply Lemma~\ref{lem:lik23} before conditioning. Since
 $d d_0\le4^m$, the transcript distance is $o(1)$.
-Restrict both priors to the physical, gap and good-ratio events.
+Condition each prior on positivity, its prescribed QMI interval and the probability ratio bounds.
 On them the extended law agrees exactly with the Pauli law.
 The uniform distance is now at most $2\zeta+o(1)$.
 First taking $m$ large for each fixed $\zeta$, then choosing a

@@ -2,7 +2,7 @@
 \section{Independence tests and full tomography}\label{app:test}
 \proofintro{Starting from the joint law of the setting and outcome in \eqref{eq:law}, we derive the variance bound for the recombination test. A finite block then determines a family of lower bounds against adaptive protocols. Together these results prove Theorems~\ref{th:test} and~\ref{th:marg}. Section~\ref{a:tomo} proves the tomography assertion of Theorem~\ref{th:main} on the same class of states.}
 
-We use $\Tr$ for ordinary trace and $\tr$ for trace divided by the ambient physical dimension. Norms with no trace subscript are unnormalized.
+We use $\Tr$ for ordinary trace and $\tr$ for trace divided by the dimension of the space in question. Norms with no trace subscript are unnormalized.
 \Needspace{7\baselineskip}
 \subsection{Quadratic statistic for an unknown product state}\label{a:1}
 Write $\sigma=\rho_A\otimes\rho_B$ and $\Delta=\rho-\sigma$. Under
@@ -13,7 +13,7 @@ $I\le g/2+h_2(g/(2m))<g$, with $h_2$ the binary entropy. Thus
  L=\sum_P(\Tr P\Delta)^2=D\Tr\Delta^2\ge g^2/m^2=:a .
  \label{a:eq1}
 \end{equation}
-A sample from the sign law of $\sigma$ is obtained by taking the $A$
+A sample from the outcome distribution of $\sigma$ is obtained by taking the $A$
 signs of one copy and the $B$ signs of another independent copy in the
 same setting. A pair of independent records of $\rho,\sigma$ costs three copies.
 
@@ -44,7 +44,7 @@ This norm is multiplicative on tensor products. In fact the test only
 needs a known $K_0\ge \E_\theta h_\theta(\sigma)$, $1\le K_0\le e^{O(m)}$.
 One can use $K_0=K^n$ in Theorem~\ref{th:marg} and $(6/5)^n$ in Theorem~\ref{th:test}.
 
-\para{Sample size for the pilot estimate}
+\para{Preliminary estimates of the Pauli coefficients}
 Use $M=\lceil m^4(14/5)^m\rceil$ triples with uniform axes. For each
 word of weight $j$ and both laws, estimate its coefficient by the sample
 mean of $3^j$ times the compatible parity, zero if incompatible. Clip to
@@ -58,14 +58,14 @@ compatible parities in one shot. Independence between them is unnecessary.
 
 \Needspace{7\baselineskip}
 \subsection{Allocation of copies across settings}\label{a:2}
-Work on the good pilot event. Define
+Assume that the preliminary estimates satisfy the simultaneous error bound above. Define
 \[
  w_\theta=1+\widehat h_\theta(\rho)+\widehat h_\theta(\sigma),
  \qquad W=\E_{\theta\ {\rm uniform}}w_\theta .
 \]
 Then $w_\theta\ge1$ and $w_\theta\ge h_\theta(\rho)+h_\theta(\sigma)$
 for large $m$. Reject immediately if $W>4K_0$. Under the null
-$W\le1+2K_0+o(1)$, so this costs only the pilot failure probability.
+$W\le1+2K_0+o(1)$, so an erroneous rejection at this step requires a failure of the preliminary estimates.
 Enumerating the settings for this calculation is allowed.
 
 Draw subsequent settings from $\lambda_\theta=3^{-m}w_\theta/W$.
@@ -75,7 +75,7 @@ $W_{\rm diff}=\phi(z)-\phi(z')$ with independent $\rho,\sigma$ outcomes.
 By \eqref{a:eq2} and positive order, the covariance $C_\theta$ of $W_{\rm diff}$ has
 $\norm{C_\theta}_F\le10^{m/2}w_\theta$. Take two independent means of
 $t$ triples and use $\widehat u=(W/w_\theta)\overline W_{{\rm diff},1}^\top\overline W_{{\rm diff},2}$.
-Conditional on the pilot and axes it has mean $u=u_\theta$ and
+Conditional on the preliminary sample and on $\theta$, it has mean $u=u_\theta$ and
 \begin{equation}
  \operatorname{Var}(\widehat u)\le 2uB/t+B^2/t^2,\qquad B=4K_0\,10^{m/2}.
  \label{a:eq3}
@@ -101,14 +101,14 @@ under $u=0$ or $u\ge ra/2$ in the respective directions when $C_2$ is
 large enough. The median bounds all relevant errors simultaneously with
 probability $1-o(1)$ for large enough $C_1$. The informative interval is
 missed with probability at most $e^{-8}$. This proves the success claim.
-The pilot and all ceiling costs fit the budget
+Including the preliminary sample and rounding up all sample sizes gives a total cost of at most
 \begin{equation}
  \operatorname{poly}(m,1/g)\,10^{m/2} K_0
  \label{a:eq4}
 \end{equation}
 since $14/5<\sqrt{10}$ and $3^m\le10^{m/2}$.
 The level search builds on the randomized mixedness test of \cite[Sec.~4.2]{mixed}.
-The pilot and reweighting account for both unknown sign laws.
+The preliminary sample allows us to adapt the allocation to both unknown outcome distributions.
 
 
 \Needspace{7\baselineskip}
@@ -160,7 +160,7 @@ and $r=n-1-kl$. Put $\delta=n^{-2}$. The marginal in each register is
  \label{a:eq7}
 \end{equation}
 Write $\sigma=\omega_n\otimes\omega_n$. The additional qubits are part of the
-$n$ input qubits per side. The controller receives no ancillary system.
+$n$ input qubits per side. The protocol has no access to an ancillary system.
 
 
 \Needspace{7\baselineskip}
@@ -230,7 +230,7 @@ It has trace one, the same two marginals as $\sigma$ and
 $\rho_x\succeq c_\alpha\sigma$ for a fixed positive $c_\alpha$ at large
 $n$. For the last assertion use $|\alpha B G_x|\preceq\alpha(2+\kappa)B$ and
 $B\preceq S_n/(1-\delta)^2$. The alternative with $S_n$ replaced by
-$B$ in \eqref{a:eq9} is also physical, with the corresponding two marginals.
+$B$ in \eqref{a:eq9} is also a state, with the corresponding two marginals.
 The joint trace distance between the two alternatives is at most $2\delta$
 by \eqref{a:eq7}, as is the distance between either pair of marginals. Thus their
 mutual informations differ uniformly by $o(1)$ by \cite{aud}.
@@ -300,7 +300,7 @@ in the normalized state proportional to $B^{1/2} E_{\theta z} B^{1/2}$
 and $\sum B_s^2=\Id$.
 
 \para{Posterior updates}
-Include the policy coins in the history. Under the $\mathcal K$-conditioned
+Include the private randomness of the protocol in the history. Under the $\mathcal K$-conditioned
 prior let $u_t,V_t$ be the posterior mean and covariance of $x$.
 Then $u_0=0$ and $V_t\preceq \Id$. The density is standard Gaussian
 times a log-concave function, the convex indicator times positive affine
@@ -311,7 +311,7 @@ All settings are fixed along the given history.
 
 At the next chosen setting $a$ the predictive probabilities are
 $q_z=p_{az}+\alpha f_{az}^\top u_t\ge c_\alpha p_{az}$. Bayes' rule gives
-$u_{t+1}-u_t=\alpha V_t f_{az}/q_z$. For any \emph{fixed} probe $\theta$,
+$u_{t+1}-u_t=\alpha V_t f_{az}/q_z$. For any \emph{fixed} setting $\theta$,
 $J_t=M_\theta^{1/2}u_t$ is a martingale with jumps bounded by
 $C\sqrt\gamma$ and conditional squared increments at most
 $C\Tr(M_\theta V_t M_a V_t)\le C\gamma^2$ in expectation.
@@ -384,7 +384,7 @@ on the remaining site, once with weight $s$ and $U$ there.
 On all three sites use each of the three complementary pairs of
 nonconstant strings once, with weight $t/3$.
 
-\para{Physical variance}
+\para{Spectrum of the sum of squares}
 The sum of squares for one flip pair is $2^{q-1}v$ times the
 projection onto its two strings. Hence $\sum A_i^2$ has eigenvalue
 $v_+=a+6b+9c+3e+6f+6\ell_0+h=1457536$ on constant strings and
@@ -396,7 +396,7 @@ $Z=(\sqrt{v_+}+3\sqrt{v_-})/4$.
 \Needspace{7\baselineskip}
 \subsection{Verification of the three-qubit block}\label{a:8}
 Index subsets by three-bit masks $0,\ldots,7$. Let $F_{z,J}=\chi_J(z)$,
-$D_w=\diag_J 3^{|J|}$ and $p$ be the diagonal sign law of $\tau$.
+$D_w=\diag_J 3^{|J|}$ and $p$ be the diagonal matrix of outcome probabilities for $\tau$.
 Then $P=F^\top p F$ has unit diagonal, $1/3$ when the masks differ
 in two positions and zero elsewhere. Define a real $8\times 8$ matrix
 $C$ by inserting the two Gram matrices of Section~\ref{a:7} on the even and odd
@@ -406,7 +406,7 @@ on the weight-three diagonal. For every choice of axes,
  RR^\top=\frac{1}{64} F D_w^{-1/2} C D_w^{-1/2} F^\top .
 \]
 For each diagonal basis element we have $\Tr(E_z U_J)=3^{-|J|/2}\chi_J(z)$.
-For a single sign projector the squared modulus of its off-diagonal
+For a single-qubit Pauli eigenprojector the squared modulus of its off-diagonal
 entry in the $U$ basis is $(1-1/3)/4=1/6$, and the entry changes sign
 with the outcome. For $q$ flips the real and imaginary quadratures
 therefore contribute $2^q v(1/6)^q=v3^{-q}$ times the
@@ -455,7 +455,7 @@ from $b$. There are two useful equalities in \eqref{a:eq6}.
 
 \para{One site}
 Take $\tau=\Id/2$ and the matrices $(\Id,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
-Then $S^2=10 \Id$, $\mu=10$ and the copy base is $10$.
+Then $S^2=10 \Id$, $\mu=10$ and the exponential base is $10$.
 The upper bound follows from \eqref{a:eq4}. Since $\pnorm{\omega}\ge1$ with equality
 only at maximal mixing, this proves Theorem~\ref{th:marg} at $K=1$.
 
@@ -466,7 +466,7 @@ Juxtaposition denotes tensor product. Take
  \sqrt2(\Id\Id+5UU),\quad\sqrt8(U\Id+\Id U),\quad\sqrt2(U\Id-\Id U),
  \quad\sqrt8(VV+WW),\quad\sqrt8(VW-WV).
 \]
-Their squares sum to $104\Id$. In all nine settings the sign law is
+Their squares sum to $104\Id$. In all nine settings the outcome distribution is
 $p_{xy}=(1+xy/3)/4$. With the two-site versions of $F,P,D_w$ in
 Section~\ref{a:8}, the Pauli coefficient matrix on compatible words has row
 Gram matrix $P D_w P$. To compute this matrix, for axes $a,b$ write
@@ -482,7 +482,7 @@ $\Id\Id,a\Id,\Id b,ab$, the coefficient matrix is
 \]
 Use $v_a^2+w_a^2=v_b^2+w_b^2=2/3$ to obtain the stated Gram matrix.
 Hence $\mu=\Tr(D_w P D_w P)=104$,
-$\pnorm{\tau}^2=104/100$ and the copy base is $\sqrt{104}$.
+$\pnorm{\tau}^2=104/100$ and the exponential base is $\sqrt{104}$.
 The product null uses a vanishing weight of this $\tau$ on many blocks.
 Its trace distance to maximal mixing tends to zero. A promise of
 convergence in trace norm therefore does not imply the base $10$.
@@ -497,7 +497,7 @@ the respective products over these blocks. The proof of the block lemma
 uses only multiplicativity of the block contractions, so \eqref{a:eq11} gives
 a lower cost up to polynomial factors of
 $10^{l_1}104^{l_2}=(10K)^{n-O(\log n)}$.
-The marginal states can be disclosed to the controller in advance.
+The protocol may be given both marginal states in advance.
 
 By the triangle inequality and multiplicativity,
 $\pnorm{\omega_n}^2\le(104/100)^{l_2}\le K^n$. Thus the hard inputs satisfy the constraint of Theorem~\ref{th:marg}. Bound \eqref{a:eq4} applies to that whole class,
@@ -567,11 +567,11 @@ $\PP(A)\le e^{-\Omega(r)}$ on the cube, hence also under the
 conditioned prior.
 
 For each setting and each retained sign vector the chi-squared
-divergence of the sign law from uniform is
+divergence of the outcome distribution from the uniform distribution is
 $\alpha^2\binom mj/r=\alpha^2\,3^{-j}$ by parity orthogonality.
-The chain rule relative to the same controller with uniform signs
-bounds the mutual information between the latent signs and
-an $s$-shot transcript by $s\cdot\alpha^2\,3^{-j}$ in nats.
+Compare with the same protocol receiving independent uniform outcomes.
+The chain rule for relative entropy bounds the mutual information
+between the latent signs and the history of $s$ shots by $s\cdot\alpha^2\,3^{-j}$ in nats.
 Under the product of the two marginals of this joint law, the
 success event has probability at most $e^{-\Omega(r)}$ by the
 preceding ball estimate. Binary data processing therefore requires
