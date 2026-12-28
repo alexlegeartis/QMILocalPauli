@@ -7,7 +7,7 @@ Alexey Kravatskiy
 
 How many copies of a bipartite quantum state are needed to test independence, estimate mutual information or reconstruct the full state? The paper compares all three tasks on two registers of $n$ qubits each. Each copy is measured in single-qubit Pauli bases chosen using previous records.
 
-Figure 1 and Table 1 summarize the exponential bounds and their parameter ranges. Figure 2 shows how the proofs fit together. The bounds concern the number of copies with unrestricted classical computation.
+Figure 1 and Table 2 summarize the exponential bounds and their parameter ranges. Figure 2 shows how the proofs fit together. The bounds concern the number of copies with unrestricted classical computation.
 
 ## Repository
 

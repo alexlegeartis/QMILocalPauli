@@ -64,9 +64,7 @@
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\TV}{\operatorname{TV}}
 \newcommand{\KL}{\operatorname{KL}}
-\newcommand{\id}{\mathbf 1}
-\newcommand{\Id}{\mathbf 1}
-\newcommand{\1}{\mathbf 1}
+\newcommand{\Id}{\mathbb{I}}
 \newcommand{\op}{\mathrm{op}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\on}[1]{\norm{#1}_{\op}}
@@ -127,22 +125,22 @@ with Local Pauli Measurements\par}
 {\small\itshape assisted by Astra 6.3\par}
 \end{center}
 \begin{abstract}
-Estimating quantum mutual information $I$ from local Pauli measurements takes exponentially fewer copies than full tomography and exponentially more than testing exact independence. For two $n$-qubit registers with $I\le R$, we bound the $n$th root of the minimax copy cost. For fixed $0<g<R$, testing $I=0$ against $I\ge g$ has upper base at most $12$. For $g<5/(6\log 2)-1$ bits, the lower base exceeds $10.217762$. In this range, bounding the product of the marginal weighted Pauli norms by $K^n$ gives exact base $10K$ for $1\le K\le\sqrt{104}/10$.
+Estimating quantum mutual information $I$ from local Pauli measurements requires exponentially fewer copies than full tomography and exponentially more than testing exact independence. We consider two $n$-qubit registers with $I\le R$ for fixed $R>0$. The lower and upper bases are the liminf and limsup of the $n$th root of the minimax copy count.
 
-For every fixed $0<2\eps<R$, estimation to $\eps$ bits has lower base above $85.72044$ and upper base below $100$, the exact base for tomography at sufficiently small fixed trace distance. At $\eps=0.1$ bit the upper base is below $94.63727$. Replacing $I=0$ by $I\le\eta$ for any fixed $0<\eta<g$ raises the testing lower base above $85.72044$.
+Testing $I=0$ against $I\ge g$ has upper base at most $12$ for fixed $0<g<R$. When $0<g<\min\{R,g_*\}$, with $g_*=(5/6)\log_2 e-1\approx0.20225$ bits, the lower base exceeds $10.217762$. A bound of $K^n$ on the product of the marginal weighted Pauli norms then gives exact base $10K$ for $1\le K\le\sqrt{1.04}$.
 
-The estimation lower bound compares adaptive transcripts for ensembles with matching moments of column weights and a cutoff in Pauli weight. For the upper bound, we use independent uniform settings and unrestricted classical computation. A Gaussian model for sums of local shadows yields posterior moment bounds for polynomial entropy approximation.
+For fixed $0<\eps<R/2$, the estimation bases lie strictly between $85.72044$ and $100$. At $\eps=0.1$ bit and $R>0.2$, the upper base is below $94.63727$. Tomography at sufficiently small fixed trace distance has exact base $100$. Allowing any fixed $0<\eta<g$ in the null $I\le\eta$ raises the testing lower base above $85.72044$.
+
+All lower bounds allow adaptive choices between copies. For estimation, the lower bound combines moment matching with Pauli weight filtering. The upper bound uses independent uniform settings and controls posterior moments through a Gaussian approximation to sums of local shadows.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-Quantum mutual information (QMI) measures the correlations between two registers. It vanishes precisely when the joint state is the product of its marginals. This identity suggests a test that needs no estimate of either marginal. Measure two copies in the same setting and pair the first register of one record with the second register of the other. The resulting record has the product law, which under independence coincides with the original law.
+A local Pauli measurement returns one sign per qubit. The choice of an $X$, $\pauliy$ or $Z$ axis for each qubit defines a setting. A single record contains the setting and all the signs, so it gives the parity on every subset of qubits. The next setting can depend on earlier records. This design requires no quantum memory across copies.
 
-Estimating the amount of correlation requires access to the joint entropy. Even with known marginals, states with different joint spectra can produce nearly identical data. Tomography also requires the eigenvectors. We compare the copy costs of all three tasks when each measurement returns one sign per qubit and the settings can depend on earlier records.
-
-\subsection{Main findings}
-Each register has $n$ qubits. We allow arbitrary mixed and entangled states with $I\le R$ for fixed $R>0$. Figure~\ref{fig:bases} bounds the liminf and limsup of the $n$th root of each copy cost.
+For two $n$-qubit registers, the quantum mutual information (QMI) $I(\rho)=\vN(\rho_A)+\vN(\rho_B)-\vN(\rho)$ measures their total correlation. An estimate accurate to less than $g/2$ can test independence against $I\ge g$. In turn, tomography to trace distance $o(1/n)$ gives vanishing QMI error by entropy continuity. Figure~\ref{fig:bases} compares the costs of solving each task directly on the class $I\le R$.
 
 \begin{center}
+\begin{minipage}{\linewidth}\centering
 \refstepcounter{figure}\label{fig:bases}
 \begin{tikzpicture}[x=4.4pt,y=1pt,font=\footnotesize,>=Stealth]
   \draw[black!70] (10,0)--(100,0);
@@ -164,24 +162,31 @@ Each register has $n$ qubits. We allow arbitrary mixed and entangled states with
   \draw[rust,fill=white] (100,35) circle(1.7pt);
   \node[left,rust] at (85,35) {Positive tolerance or $0<2\eps<R$};
 \end{tikzpicture}\par
-\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Copy bases per $n$-qubit register for $R>0.2$ and $0<g<\min\{R,g_*\}$, $g_*\approx 0.20225$. Interval endpoints are rounded outwards. The point $10$ refers to exact testing with maximally mixed marginals. The open endpoint at $100$ denotes a strict bound for each fixed choice of parameters. See Table~\ref{tab:bases} for the inequalities.}
+\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Copy bases per $n$-qubit register for $R>0.2$ and $0<g<\min\{R,g_*\}$, $g_*\approx 0.20225$. The solid bars show exact testing and estimation to $0.1$ bit. The dashed interval covers tolerant testing and estimation to any fixed $0<\eps<R/2$, with $100$ excluded. The point $10$ assumes maximally mixed marginals. Endpoints are rounded outwards (Table~\ref{tab:bases}).}
+\end{minipage}
 \end{center}
 
-A quadratic test comparing the original and recombined records has upper base at most $12$ under an exact null. If the null allows even a small fixed positive QMI, the reference distribution can already differ from the input. The resulting lower base exceeds $85.72044$, the same lower bound as for estimation at every nontrivial fixed accuracy. At $0.1$ bit, estimation has upper base below $94.63727$, compared with $100$ for reconstruction to sufficiently small fixed trace distance.
+\subsection{Main findings}
+At $I=0$ the joint state is $\rho_A\otimes\rho_B$. Pairing the $A$ outcomes of one copy with the $B$ outcomes of an independent copy measured in the same setting samples the product of the two marginals. Under independence this preserves the joint law. The variance of the comparison depends on the marginals, and even known nonuniform marginals can raise the testing cost.
 
-The estimation bound is information-theoretic. The measurements are independent and uniform, but the classical decision rule may require a linear program of doubly exponential size. The lower bound allows the most general adaptive choice of settings between copies. The source and numerical scripts are available at \codesource.
+A positive tolerance changes what a test must accept. The original and recombined laws may now differ under either hypothesis. A lower bound comes from two ensembles whose joint entropies differ while their adaptive measurement records have nearly identical laws. The same ensembles bound the accuracy of any QMI estimator.
+
+The joint entropy depends only on the spectrum. We estimate it through a few moments of a scalar measure constructed from the state and a preliminary estimate. The measurements use independent uniform settings. The classical decision rule can require a linear program with doubly exponentially many variables. The source is at \codesource.
 
 \subsection{Related work}
+Table~\ref{tab:related} gives earlier copy bounds for two $n$-qubit registers.
+
 \para{Pauli tomography and mixedness}
-The local shadow of \citet{hkp} reconstructs every compatible parity from one record. For $m$ qubits the tomography bounds of \citet{paulitomo,tomo} give a copy cost of $10^m$ up to polynomial factors, with a lower bound covering single-qubit measurements. With $m=2n$, the base per register is $100$. We prove a matching lower bound on the smaller class with bounded QMI and maximally mixed marginals. Testing the maximally mixed state using local Pauli measurements has cost $10^{m/2}$ up to polynomial factors \cite{mixed}. A two-outcome measurement of a Pauli word, as in \citet{yu}, returns a single parity.
+The local shadow of \citet{hkp} uses all compatible parities in a record. A Pauli word measurement as in \citet{yu} returns one parity. For full records, \citet{paulitomo,tomo} give bounds for tomography and \citet{mixed} for mixedness testing. We show that the tomography lower bound persists under the QMI cap even with known maximally mixed marginals.
 
 \para{Independence and mutual information}
-Recombination of outcomes appears in the trace-distance test of \citet[Algorithm~5]{yuind}. \citet{fidelity} study adaptive tests with a fidelity gap and general single-copy measurements. For a QMI gap, \citet{fla} use collective measurements and quantum $\chi^2$ tomography. In that setting \citet{svet} obtains nearly matching bounds. Here the unknown product law affects the variance of each parity statistic. We estimate this variance before allocating copies and show that nonuniform marginals can raise the testing base even when disclosed in advance.
+\citet[Algorithm~5]{yuind} uses recombination for a trace-distance test. \citet{fidelity} study a fidelity gap with general single-copy measurements. For QMI testing with collective measurements, \citet{fla} use quantum $\chi^2$ tomography and \citet{svet} obtains nearly matching bounds.
 
 \para{Entropy estimation}
-Under collective access, \citet{wang} combines moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies a fixed rank-one measurement repeated independently. In our experiment the controller can change settings as it learns about the state. We therefore bound the information in an entire adaptive transcript. For the upper bound we exploit the covariance of the local Pauli measurement to estimate a small number of spectral moments.
+Under collective access, \citet{wang} combines moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies repetitions of a fixed rank-one measurement. Here the choice of setting can change after every copy, so the lower bound must control the entire adaptive transcript.
 
 \begin{center}\small
+\refstepcounter{table}\label{tab:related}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 Problem & Measurement model & Copies for two $n$-qubit registers\\
@@ -193,8 +198,11 @@ Entropy estimation \cite{wang,cgw} & Collective & $\Theta(16^n/n^4)$\\
 \bottomrule
 \end{tabular*}\par
 \smallskip
-\parbox{0.98\linewidth}{\footnotesize The first three rows omit polynomial factors in $n$. Collective QMI testing assumes a sufficiently small fixed gap. The entropy bound is for fixed error in dimension $D=4^n$, with $D^2/\log^4 D=\Theta(16^n/n^4)$.}
+\parbox{0.98\linewidth}{\footnotesize\textbf{Table \thetable.} Prior copy bounds by measurement model. The first three rows omit polynomial factors in $n$. The collective QMI rate assumes a sufficiently small fixed gap. The entropy bound is for fixed error in dimension $4^n$.}
 \end{center}
+
+\para{Organization}
+Sections~\ref{sec:model} and~\ref{sec:results} define the experiment and state the results. Figure~\ref{fig:proofs} maps the proofs. Sections~\ref{sec:hard} and~\ref{sec:easier} outline the estimation bounds. Section~\ref{sec:disc} gives open problems, and Appendices~\ref{app:test}--\ref{app:cert} contain the proofs.
 
 \section{Problem formulation}\label{sec:model}
 Let $\rho=\rho_{AB}$ be a density matrix on $(\mathbb C^2)^{\otimes n}\otimes(\mathbb C^2)^{\otimes n}$, with $m=2n$ and $D=2^m$. We impose no assumptions on rank, the marginals, separability or the preparation of $\rho$.
@@ -207,7 +215,7 @@ Write $\vN(\rho)=-\Tr\rho\log_2\rho$, with $0\log_2 0=0$. The mutual information
 For a fixed finite $R>0$, the parameter class is $\mathcal D_n(R)=\{\rho:I(\rho)\le R\}$.
 \end{definition}
 
-Entropies and accuracy parameters are in bits unless specified otherwise. We write $\log$ for the natural logarithm.
+Entropies and accuracy parameters are in bits unless specified otherwise. We use $\log$ for the natural logarithm, $\Id$ for the identity and $\mathbf1_E$ for the indicator of $E$.
 
 \begin{definition}[Adaptive local Pauli measurements]\label{def:experiment}
 A \emph{copy} is an independent preparation of $\rho$. A \emph{shot} measures one copy. Given the previous records and private randomness, the controller chooses a \emph{setting} $\theta\in\{X,\pauliy,Z\}^{m}$ and receives an \emph{outcome} $z\in\{-1,1\}^m$ with law
@@ -248,6 +256,7 @@ Notation & Convention throughout the paper\\
 \midrule
 $n,\ m=2n,\ D=2^m$ & Qubits per register, total qubits and joint dimension\\
 $T=D\rho,\ \tr=\Tr/D$ & Rescaled state and normalized trace on the joint space\\
+$\|A\|_{r,\tr}=(\tr|A|^r)^{1/r},\ \on A$ & Normalized Schatten $r$-norm and operator norm\\
 $\vN,\ \sN=(\log 2)\vN$ & Von Neumann entropy in bits and in nats, respectively\\
 $R,\ g,\ \eta,\ \eps,\ \xi$ & QMI cap, alternative threshold, tolerance, error, trace radius\\
 $\theta,\ z,\ (\theta,z)$ & Setting, outcome and record of one shot\\
@@ -276,8 +285,8 @@ The estimation and tomography lower bounds hold for adaptive settings even when 
 
 The lower bound $\rate$ is common to all fixed $0<\eps<R/2$. The upper bound depends on $\eps$. For any odd $k\ge5$ satisfying
 \begin{equation}\label{eq:kbound}
- \frac{2}{(k-1)k}+\tfrac12 3^{2-k}+3^{1-k}
-   +\sum_{j=2}^{k-1}\frac{4\,3^{j-k}}{j(j^2-1)}<\eps\log2 ,
+ \frac{2}{(k-1)k}+\tfrac12\cdot3^{2-k}+3^{1-k}
+   +\sum_{j=2}^{k-1}\frac{4\cdot3^{j-k}}{j(j^2-1)}<\eps\log2 ,
 \end{equation}
 one can take the upper base $100\exp(-0.002/k^2)$. Such a $k$ always exists. The bound at $0.1$ bit follows from an estimate of the third posterior moment.
 
@@ -354,7 +363,7 @@ Threshold an estimate at $(g+\eta)/2$. Any error strictly below $(g-\eta)/2$ suf
 For $R=0.3$ and $g=0.25$ bit, Theorem~\ref{th:test} gives upper base $12$ at $\eta=0$. With the same alternative and $\eta=0.001$ bit, Corollary~\ref{cor:tol} gives lower base above $85.72044$.
 
 \subsection{Proof structure}
-Figure~\ref{fig:proofs} traces the dependencies of the two estimation bounds. The degree of the entropy approximation determines which posterior moment is needed.
+The top row of Figure~\ref{fig:proofs} gives the estimation lower bound. The middle row uses the third posterior moment at $0.1$ bit and higher odd moments for arbitrary fixed accuracy. The bottom row combines the minimax estimate of the joint entropy with the two marginal entropies obtained by tomography.
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
@@ -368,14 +377,14 @@ Figure~\ref{fig:proofs} traces the dependencies of the two estimation bounds. Th
 \node[box] (k) at (153,-55) {Cubic estimate\\Sections~\ref{d:process}--\ref{d:iteration}};
 \node[box] (f) at (153,-101) {Higher odd moments\\Section~\ref{f:odd}};
 \node[box] (e) at (306,-78) {Entropy approximation\\Sections~\ref{e:measure}--\ref{e:poly}};
-\node[box] (a) at (0,-154) {Tomography\\Section~\ref{a:tomo}};
-\node[box] (m) at (153,-154) {Marginal entropies\\Section~\ref{e:qmi}};
-\node[box,draw=teal] (u) at (306,-154) {QMI upper bound\\Sections~\ref{e:lp}--\ref{e:qmi}};
+\node[box] (a) at (0,-154) {Shadow tomography\\Section~\ref{a:tomo}};
+\node[box,draw=teal] (u) at (153,-154) {QMI upper bound\\Section~\ref{e:qmi}};
+\node[box] (m) at (306,-154) {Minimax estimator\\Section~\ref{e:lp}};
 \draw[arr] (d.east)--(k.west);\draw[arr] (d.east)--(f.west);
 \draw[arr] (k.east)--(e.west);\draw[arr] (f.east)--(e.west);
-\draw[arr] (e)--(u);\draw[arr] (a)--(m);\draw[arr] (m)--(u);
+\draw[arr] (e)--(m);\draw[arr] (a)--(u);\draw[arr] (m)--(u);
 \end{tikzpicture}\par\vspace{5pt}
-\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Dependencies for Theorem~\ref{th:main}. The cubic route gives the bound at $0.1$ bit. Exact testing uses Sections~\ref{a:1}--\ref{a:9}.}
+\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Proof of Theorem~\ref{th:main} for QMI estimation. Sections~\ref{a:1}--\ref{a:9} cover exact testing.}
 \end{minipage}
 \end{center}
 
@@ -408,7 +417,7 @@ To remove that signal, we allow a small number of additional entries at much lar
 \]
 The endpoint deficits still differ by $\log_2 B_*+O(1)$. Section~\ref{b:path} constructs the path by inverting a Vandermonde matrix. Here $\matchdeg$ is a fixed moment order chosen for the copy budget in Lemma~\ref{l:pair}.
 
-If the matrix were diagonal in a known product Pauli basis, one setting would sample its diagonal directly. We embed them in an ensemble of positive matrices, using Gaussian columns that are reused across many Pauli translates. For a translate $Q$ write $W_Q$ for the matrix of translated columns. The resulting sum
+If the matrix were diagonal in a known product Pauli basis, one setting would sample its diagonal directly. We embed these weights in an ensemble of positive matrices, using Gaussian columns that are reused across many Pauli translates. For a translate $Q$ write $W_Q$ for the matrix of translated columns. The resulting sum
 \[
              Z_c=\sum_{Q} W_Q\,\wtmat\, W_Q^\dagger,
              \qquad \wtmat=\diag(y_1,\ldots,y_d)
@@ -546,17 +555,22 @@ On a fine finite net of states, every prior admits a count rule with vanishing e
 Combining the joint estimate with the two marginal entropies completes Theorem~\ref{th:main}. The total budget is $7^m+2\lceil10^m e^{-\delta m}\rceil$, whose base per register is $100e^{-2\delta}$. The cubic and higher-degree bounds provide different positive choices of $\delta$.
 
 \section{Discussion and open problems}\label{sec:disc}
+The cost of learning correlations depends on which features of the state the data must resolve. Exact independence gives a product law that can be sampled directly. Even a small fixed tolerance admits pairs of ensembles whose entropy gap is difficult to detect. Yet enough spectral information to estimate QMI is available before the records suffice for full tomography.
+
 \para{Exponential base for QMI estimation}
-At $0.1$ bit, the lower and upper bounds on the base are $85.72044$ and $94.63727$. Existence of a limiting base remains open. In the lower bound the spectral cutoff, the number of initial labels and the number of syndrome spaces are linked. A higher cutoff reduces the information available in each setting but can increase the entropy cost of the positive correction. The upper bound treats the product of two noise matrices and the posterior covariance through individual estimates. A joint estimate could improve the exponent. It is also open whether independent uniform settings are optimal for estimation.
+At $0.1$ bit and $R>0.2$, the bounds leave an interval from $85.72044$ to $94.63727$. Even the existence of a limiting base remains open. Raising the Pauli weight cutoff hides more information in each setting but can increase the entropy cost of restoring positivity. The upper bound estimates the product of two noise matrices and the posterior covariance in successive steps. A joint estimate could narrow the interval. It is also open whether adaptation between copies can improve on independent uniform settings.
 
 \para{Dependence on the marginals}
-The norm $\pnorm{\cdot}$ controls the second moment of the quadratic statistic. For $0<g<\min\{R,g_*\}$ the exact base is $10K$ when $1\le K\le\sqrt{104}/10$. In this range of $g$ the unrestricted bounds are $10.217762$ and $12$. For the three-qubit block the inequality \eqref{a:eq6} is strict. Possible improvements include optimizing larger blocks and refining the allocation of settings for nonuniform products. A lower bound of comparable strength for $g\ge g_*$ would require an entropy gap beyond the range of the present construction.
+For $0<g<\min\{R,g_*\}$, the exact testing base grows as $10K$ on $1\le K\le\sqrt{104}/10$. With unrestricted marginals the bounds are $10.217762$ and $12$. The three-qubit block leaves slack in \eqref{a:eq6}. Larger blocks might improve the lower bound, while a finer allocation of copies among settings might reduce the upper bound. Extending the lower bound to $g\ge g_*$ would require a larger entropy gap than the present construction permits.
 
-\para{Vanishing errors and tolerances}
-The jump in the bounds between $\eta=0$ and fixed $\eta>0$ leaves open the transition scale for $\eta_n\downarrow0$. The proof chooses the column amplitudes and the error of the spectral approximation at fixed tolerance. The resulting constants can grow rapidly as the tolerance decreases. A related problem is the cost of vanishing additive error, for which the degree in \eqref{eq:kbound} would have to grow with $n$.
+\para{Vanishing tolerances and errors}
+The transition between exact and tolerant testing remains open when $\eta_n\downarrow0$. For estimation, the degree required by \eqref{eq:kbound} grows as $\eps$ decreases, so the resulting upper bound approaches $100$. It is unknown whether one base strictly below $100$ suffices for every fixed positive accuracy, or how the cost grows for $\eps_n\downarrow0$.
 
-\para{Computational complexity}
-The minimax estimator is specified by a finite linear program whose size can be doubly exponential in the number of qubits. It remains open whether the same copy bound can be achieved with processing time polynomial in the number of records. The bounds here concern protocols that retain the full sign string and adapt the settings between copies. The effect of adaptive axis selection within a copy on the cost of estimation remains to be quantified.
+\para{Classical computation}
+The minimax linear program can be doubly exponential in $n$. Can an estimator retain an exponential saving over tomography with processing time polynomial in the number of records?
+
+\para{Within-copy adaptivity}
+Our controller fixes all axes before observing the first sign on a copy. A sequential controller could use the signs already observed on that copy to choose the remaining axes. The effect of this additional information on the testing and estimation bases is open.
 
 \para{Acknowledgment}
 Astra 6.3 assisted with the mathematical derivations, numerical calculations and preparation of the manuscript.
@@ -679,8 +693,7 @@ The pilot and reweighting account for both unknown sign laws.
 
 \Needspace{7\baselineskip}
 \subsection{Adaptive testing bound from a finite block}\label{a:3}
-Use $\Tr$ for the ordinary trace and $\tr$ for trace divided by the
-dimension on the space in question. Take $k$ qubits, $d=2^k$, a density
+Take $k$ qubits, $d=2^k$, a density
 matrix $\tau$ with positive outcome probabilities in all Pauli settings,
 and a finite real-indexed family of Hermitian matrices $A_i$. Suppose
 \begin{equation}
@@ -699,7 +712,7 @@ For each setting $\theta$ with rank-one outcome projectors $E_z$ put
 If $b>1$ and $0<g<\min(R_{\rm cap},g_*)$, then there are fixed, known
 marginals for which testing needs at least $b^n/\poly(n)$ copies.
 \end{auxframe}
-Here $R_{\rm cap}$ is the information cap and $R$ is the response matrix.
+Here $R_{\rm cap}$ denotes the QMI cap $R$ of Definition~\ref{def:info}. Within the block calculation we use $R$ for the response matrix.
 Blocks lie entirely within one register. The state $\tau$ need not commute
 with the matrices $A_i$ or their variance.
 
@@ -718,12 +731,12 @@ the matrix Cauchy--Schwarz step for every setting.
 
 \para{Product null for the block construction}
 Define $C_i=S^{-1}A_i$, $D_0=S/Z$ and $\omega=D_0/d$.
-Then $\sum C_i^2=\id$. Reserve one flag qubit and $r$ further qubits
+Then $\sum C_i^2=\Id$. Reserve one flag qubit and $r$ further qubits
 in each register. Set $l=\lfloor(n-1-\lceil5\log_2 n\rceil)/k\rfloor$
 and $r=n-1-kl$. Put $\delta=n^{-2}$. The marginal in each register is
 \begin{equation}
  \omega_n=\big[(1-\delta)\omega^{\otimes l}
-                  +\delta\tau^{\otimes l}\big]\otimes\id_{2^{r+1}}/2^{r+1}.
+                  +\delta\tau^{\otimes l}\big]\otimes\Id_{2^{r+1}}/2^{r+1}.
  \label{a:eq7}
 \end{equation}
 Write $\sigma=\omega_n\otimes\omega_n$. The additional qubits are part of the
@@ -740,14 +753,14 @@ put
  B_s=C_{i_1}\otimes\cdots\otimes C_{i_{2l}}\otimes F_j\otimes X\otimes X,
  \qquad G_x=\sum_s x_s B_s .
 \]
-Thus $\sum_s B_s^2=\id$. Put $B=D_0^{\otimes 2l}\otimes\id$ and
+Thus $\sum_s B_s^2=\Id$. Put $B=D_0^{\otimes 2l}\otimes\Id$ and
 $S_n=D\sigma$. We have $[B,G_x]=0$ by \eqref{a:eq5} and $S_n\succeq(1-\delta)^2 B$ by \eqref{a:eq7}.
 The argument also applies when $S_n$ and $G_x$ fail to commute. The two flags give
 zero partial traces for $BG_x$.
 
 \para{Moment comparison}
 For a centered Gaussian series with Hermitian coefficients $C_s$ and
-$\sum C_s^2=\id$, the matrix of any one Wick pairing has norm at most
+$\sum C_s^2=\Id$, the matrix of any one Wick pairing has norm at most
 one. To see this, read the product from right to left. At the first
 occurrence of a pair apply the isometry $v\mapsto\sum_s C_s v\otimes e_s$.
 At its second occurrence move the corresponding index next to the matrix
@@ -820,7 +833,7 @@ For every unit vector $v$ on the whole space,
 For each product $C$ of the block and flag factors, completeness gives
 \[
  \sum_j |v^\dagger(C\otimes F_j)v|^2
- =L_c^{-1}\norm{\Tr_{\rm other}[(C\otimes I)vv^\dagger]}_F^2 .
+ =L_c^{-1}\norm{\Tr_{\rm other}[(C\otimes \Id)vv^\dagger]}_F^2 .
 \]
 Writing $v$ as a matrix $V$ of Frobenius norm one, the last squared
 norm is $\norm{V^\dagger C V}_F^2\le\Tr(V^\dagger C^2 V)$, up to a
@@ -864,16 +877,16 @@ at most one each, as follows also by bounding their positive matrices
 by their traces. For every outcome $\norm{f_{\theta z}}\le
 \Tr(BE_{\theta z})/D\le p_{\theta z}/(1-\delta)^2$ by Cauchy--Schwarz
 in the normalized state proportional to $B^{1/2} E_{\theta z} B^{1/2}$
-and $\sum B_s^2=\id$.
+and $\sum B_s^2=\Id$.
 
 \para{Posterior updates}
 Include the policy coins in the history. Under the $\mathcal K$-conditioned
 prior let $u_t,V_t$ be the posterior mean and covariance of $x$.
-Then $u_0=0$ and $V_t\preceq I$. The density is standard Gaussian
+Then $u_0=0$ and $V_t\preceq \Id$. The density is standard Gaussian
 times a log-concave function, the convex indicator times positive affine
 likelihoods on its support. The log partition function of a linear tilt
 minus half the squared tilt norm is concave by completing the square and
-applying Pr\'ekopa's theorem \cite{prek}. Its Hessian is $V_t-I$ at zero.
+applying Pr\'ekopa's theorem \cite{prek}. Its Hessian is $V_t-\Id$ at zero.
 All settings are fixed along the given history.
 
 At the next chosen setting $a$ the predictive probabilities are
@@ -897,8 +910,11 @@ For $N=\lfloor1/(m^3\gamma)\rfloor$ this vanishes. Pinsker and the final
 conditioning from Section~\ref{a:5} give total variation $o(1)$. The
 discarded prior mass under $\mathcal K$ tends to zero, and generating the
 transcript contracts total variation. Uniform success requires total
-variation at least $1/3$. Finally $\gamma^{-1}=\delta^2 b^{kl}$ and
-$kl=n-O(\log n)$, proving the block lemma.
+variation at least $1/3$. By \eqref{a:eq11}, $\gamma^{-1}=\delta^2 b^{kl}$.
+The number of reserved qubits per register is $n-kl=O(\log n)$.
+Since $b>1$ is fixed, $b^{n-kl}$ is at most polynomial in $n$.
+Together with $\delta=n^{-2}$ and $m=2n$, this gives
+$N\ge b^n/\poly(n)$ and proves the block lemma.
 
 
 \Needspace{7\baselineskip}
@@ -913,12 +929,12 @@ matrices through real Gram factors. All families in the list are concatenated.
 \para{Diagonal matrices}
 Write $U_J$ for $U$ on $J$ and identity elsewhere, and $U_{123}$ for
 the full product. Use two lists of matrices expanded on the ordered
-families $(I,U_{12},U_{13},U_{23})$ and $(U_1,U_2,U_3,U_{123})$.
+families $(\Id,U_{12},U_{13},U_{23})$ and $(U_1,U_2,U_3,U_{123})$.
 The respective coefficient matrices $L$ must satisfy $LL^\top$ equal to
 \[
  \begin{pmatrix}a&b\mathbf e^\top\\ b\mathbf e&c\mathbf e\mathbf e^\top\end{pmatrix},
  \qquad
- \begin{pmatrix}(e-f)I_3+f\mathbf e\mathbf e^\top&\ell_0\mathbf e\\
+ \begin{pmatrix}(e-f)\Id_3+f\mathbf e\mathbf e^\top&\ell_0\mathbf e\\
                        \ell_0\mathbf e^\top&h\end{pmatrix},
  \qquad \mathbf e=(1,1,1)^\top.
 \]
@@ -936,12 +952,12 @@ These matrices are positive semidefinite since $ac-b^2=49772$,
 $e>f>0$ and $(e+2f)h-3\ell_0^2=814452$.
 
 \para{Flip matrices}
-On $\ell$ selected sites, let $x,\bar x$ be opposite $U$ eigenstrings.
+On $q\in\{2,3\}$ selected sites, let $x,\bar x$ be opposite $U$ eigenstrings.
 For weight $v>0$ include both Hermitian matrices
 \[
- \sqrt{2^{\ell-2}v}\,(|x\rangle\langle\bar x|+|\bar x\rangle\langle x|),
+ \sqrt{2^{q-2}v}\,(|x\rangle\langle\bar x|+|\bar x\rangle\langle x|),
  \qquad
- i\sqrt{2^{\ell-2}v}\,(|x\rangle\langle\bar x|-|\bar x\rangle\langle x|).
+ i\sqrt{2^{q-2}v}\,(|x\rangle\langle\bar x|-|\bar x\rangle\langle x|).
 \]
 For each pair of sites take $x=+-$, once with weight $r$ and identity
 on the remaining site, once with weight $s$ and $U$ there.
@@ -949,7 +965,7 @@ On all three sites use each of the three complementary pairs of
 nonconstant strings once, with weight $t/3$.
 
 \para{Physical variance}
-The sum of squares for one flip pair is $2^{\ell-1}v$ times the
+The sum of squares for one flip pair is $2^{q-1}v$ times the
 projection onto its two strings. Hence $\sum A_i^2$ has eigenvalue
 $v_+=a+6b+9c+3e+6f+6\ell_0+h=1457536$ on constant strings and
 $v_-=a-2b+c+3e-2f-2\ell_0+h+4(r+s)+4t/3=847496$ on the others.
@@ -972,13 +988,13 @@ on the weight-three diagonal. For every choice of axes,
 For each diagonal basis element we have $\Tr(E_z U_J)=3^{-|J|/2}\chi_J(z)$.
 For a single sign projector the squared modulus of its off-diagonal
 entry in the $U$ basis is $(1-1/3)/4=1/6$, and the entry changes sign
-with the outcome. For $\ell$ flips the real and imaginary quadratures
-therefore contribute $2^\ell v(1/6)^\ell=v3^{-\ell}$ times the
+with the outcome. For $q$ flips the real and imaginary quadratures
+therefore contribute $2^q v(1/6)^q=v3^{-q}$ times the
 outer product of the corresponding parity vector, before division
 by $64$. A remaining factor $U$ adds its sign and a factor $1/\sqrt3$
 on each side. All phase dependence has disappeared.
 
-Using $F^\top F=8I$ in the Fisher matrix calculation gives
+Using $F^\top F=8\Id$ in the Fisher matrix calculation gives
 \[
  L=D_w^{-1/2}P^{-1}D_w^{-1/2},\qquad
  \mu=\Tr(CLCL)=7270060757/8 .
@@ -1018,24 +1034,24 @@ is maximally mixed. The scaling of each whole block family cancels
 from $b$. There are two useful equalities in \eqref{a:eq6}.
 
 \para{One site}
-Take $\tau=I/2$ and the matrices $(I,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
-Then $S^2=10 I$, $\mu=10$ and the copy base is $10$.
+Take $\tau=\Id/2$ and the matrices $(\Id,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
+Then $S^2=10 \Id$, $\mu=10$ and the copy base is $10$.
 The upper bound follows from \eqref{a:eq4}. Since $\pnorm{\omega}\ge1$ with equality
 only at maximal mixing, this proves Theorem~\ref{th:marg} at $K=1$.
 
 \para{Two sites}
-Use $\tau=(II+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
+Use $\tau=(\Id\Id+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
 Juxtaposition denotes tensor product. Take
 \[
- \sqrt2(II+5UU),\quad\sqrt8(UI+IU),\quad\sqrt2(UI-IU),
+ \sqrt2(\Id\Id+5UU),\quad\sqrt8(U\Id+\Id U),\quad\sqrt2(U\Id-\Id U),
  \quad\sqrt8(VV+WW),\quad\sqrt8(VW-WV).
 \]
-Their squares sum to $104I$. In all nine settings the sign law is
+Their squares sum to $104\Id$. In all nine settings the sign law is
 $p_{xy}=(1+xy/3)/4$. With the two-site versions of $F,P,D_w$ in
 Section~\ref{a:8}, the Pauli coefficient matrix on compatible words has row
 Gram matrix $P D_w P$. To compute this matrix, for axes $a,b$ write
 $a=U/\sqrt3+v_a V+w_a W$ and similarly for $b$. With rows ordered as
-$II,aI,Ib,ab$, the coefficient matrix is
+$\Id\Id,a\Id,\Id b,ab$, the coefficient matrix is
 \[
  \begin{pmatrix}
  \sqrt2&0&0&0&0\\
@@ -1078,7 +1094,7 @@ $r=\binom mj3^j$ and choose independent fair signs $x_P$ on
 this shell. Let
 \[
        G_x=r^{-1/2}\sum_{w(P)=j}x_PP,\qquad
-       T_x=I+\alpha G_x .
+       T_x=\Id+\alpha G_x .
 \]
 Then $\hs{G_x}^2=1$ and $\on{G_x}\le2.1$ with probability
 $1-o(1)$. For the latter use \cite[Corollary 2.17]{bvh} at
@@ -1095,26 +1111,35 @@ probability bounded below. In fact sign pairing gives
 For fixed supports the average commutation sign is $(-1/3)^u$
 where $u\ge 2j-m$ is the overlap size. Apply Markov's inequality.
 Both signs of a retained perturbation give positive states
-bounded by $1.84I$ in $T$ units. The marginals are maximally
+bounded by $1.84\Id$ in $T$ units. The marginals are maximally
 mixed since every word meets both sides.
-Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I\le\alpha^2\le R$. The scalar bound used in this average is
+Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I(T_x/D)\le\alpha^2\le R$. The scalar bound used in this average is
 
 \[
  \tfrac12[(1+y)\log_2(1+y)+(1-y)\log_2(1-y)]\le y^2
                  \qquad(|y|\le1),
 \]
 by the positive even series whose coefficients sum to one.
-Restrict the uniform cube to the retained signs with $I\le R$.
+Restrict the uniform cube to the retained signs with $I(T_x/D)\le R$.
 Its mass before conditioning is bounded below.
 
-For any proposed reconstruction, let $A$ be the set of allowed
-signs it estimates within trace distance $\xi$. The Hamming
-distance between $A$ and $-A$ exceeds $r/2500$ when $A$ is
-nonempty. In fact the trace distance between the states at $x$
-and $-x$ is at least $\alpha/\sqrt{5/2}$ since
-$\tn{G_x}\ge(\tr G_x^2)^{3/2}/(\tr G_x^4)^{1/2}$ by H\"older. Moving $r/2500$ signs costs at
-most $\alpha/50$ in trace distance by normalized Hilbert--Schmidt
-domination. The difference exceeds $2\xi$. One of the distances
+For any proposed reconstruction, let $A$ be the set of allowed signs
+within trace distance $\xi$ of that reconstruction. Suppose $A$ is nonempty.
+For $x'\in -A$ the vector $-x'$ belongs to $A$. The two norm cutoffs
+are invariant under sign reversal, so $x'$ is retained even if its state
+has QMI above $R$. By H\"older,
+\[
+ \tfrac12\tn{T_{x'}-T_{-x'}}=\alpha\tn{G_{x'}}
+ \ge \alpha\,\frac{(\tr G_{x'}^2)^{3/2}}{(\tr G_{x'}^4)^{1/2}}
+ \ge \frac{\alpha}{\sqrt{5/2}}.
+\]
+If $x\in A$ differs from $x'$ in at most $r/2500$ signs, Pauli orthogonality
+gives $\tfrac12\tn{T_x-T_{x'}}\le\tfrac{\alpha}{2}\hs{G_x-G_{x'}}\le\alpha/50$.
+The states at $x$ and $-x'$ would then be more than $2\xi$ apart,
+although both are within $\xi$ of the same reconstruction. Thus the Hamming
+distance between $A$ and $-A$ exceeds $r/2500$.
+
+One of the distances
 of a uniform cube point to $A$ and $-A$ is at least $r/5000$,
 and their expectations are equal. The bounded differences
 inequality for Hamming distance to $A$ gives
@@ -1311,7 +1336,7 @@ uses $(x+y)/(3(1-x-y))<0.02$.
 
 To offset the second line of \eqref{eq:split15}, let $\mathcal J$
 now act on the coefficient arrays in the conjugation variable $Q$,
-as $3I/4$ minus the sum of all single-site letter shifts divided
+as $3\Id/4$ minus the sum of all single-site letter shifts divided
 by $4m$. Under the character transform it is multiplication by
 $w(P)/m$. Both $a$ and the translate by $\pauliy_* = \pauliy^{\otimes m}$ of
 $\mathcal T a$ lie in its spectral subspace $[p_*,1]$.
@@ -1321,7 +1346,7 @@ Write $P_{\rm low}$ for projection onto $w(Q)\le 0.16k$.
 With $q_0=\lfloor k/4\rfloor$,
 \begin{equation}\label{eq:low15}
  \|P_{\rm low}\mathbf1_{[p_*,1]}(\mathcal J)\|
- \le\frac{\|(\mathcal J-3I/4)^{q_0}P_{\rm low}\|}
+ \le\frac{\|(\mathcal J-3\Id/4)^{q_0}P_{\rm low}\|}
              {(p_*-3/4)^{q_0}}\le 0.692^{q_0}.
 \end{equation}
 Use adjoints and the spectral theorem for the first step. At each
@@ -1416,7 +1441,7 @@ For clarity, fix $U,V$ and $j=k+O(1)$ and sum $\chi(P,Q)$
 over the $n_{UV,j}$ words of weight $j$ disjoint from both labels.
 Draw $P$ by retaining each setting letter independently with
 probability $3/4$. The squared sum has expectation $n_{UV,j}$.
-The letter sum $3-4\mathbf1_{\{P_i\ne I\}}$ has mean
+The letter sum $3-4\mathbf1_{\{P_i\ne \Id\}}$ has mean
 zero and second moment three. Insert
 $\mathbf1_{\{\sigma(P)=\sigma(U+V)\}}$ by averaging characters of
 $S$. Each character in $S_\theta$ costs at most $n_{UV,j}$.
@@ -1558,7 +1583,7 @@ rotate the two Gaussian collections by their sum and difference
 divided by $\sqrt2$, and apply Jensen and the triangle inequality.
 This costs two and leaves the decoupled sum with an independent
 $Z'_V$ in place of each right $Z_V$. Divide $\wtmat$ by $A$ for the estimate.
-Put $L_{QU}=QJ_U$ and let $\mathcal R$ be the horizontal row with blocks
+Put $L_{QU}=QJ_U$ and let $\mathbf R$ be the horizontal row with blocks
 \[
        R_{QU}=\sum_V \overline{(D_Q)_{UV}} L_{QV} Z'_V(\wtmat/A).
 \]
@@ -1568,14 +1593,14 @@ $\Tr L_{QV}^\dagger L_{PV}=d_b\mathbf1_{P=Q}$ for near words.
 Its norm is at most $\max_Q\on{D_Q}^2\le1$.
 The vectorized covariance has norm at most $N_0/d_b$ by bounding
 the squared linear map on Frobenius inputs by the sum of the
-$\fr{D_Q}^2/d_b$. Thus $\on{\mathcal R}$ has bounded $L^{m^2}$ norm.
+$\fr{D_Q}^2/d_b$. Thus $\on{\mathbf R}$ has bounded $L^{m^2}$ norm.
 
 Condition on $Z'$ in $\sum_{Q,U}L_{QU} Z_U R_{QU}^\dagger$.
-Its right variance is $\mathcal R\mathcal R^\dagger$ by the same
+Its right variance is $\mathbf R\mathbf R^\dagger$ by the same
 trace orthogonality, and the vectorized covariance has norm at most
-$N_0\on{\mathcal R}^2/d_b$. The corresponding linear map
+$N_0\on{\mathbf R}^2/d_b$. The corresponding linear map
 takes Frobenius inputs $X_U$ to
-$d_b^{-1/2}[L_{QU}X_U]_{Q,U}\mathcal R^\dagger$, and the squared
+$d_b^{-1/2}[L_{QU}X_U]_{Q,U}\mathbf R^\dagger$, and the squared
 Frobenius norm of the horizontal row is at most
 $N_0\sum_U\fr{X_U}^2$.
 The left variance is
@@ -1613,8 +1638,10 @@ variances by one, since one denominator costs at most $m^4$.
 Here we may lose a factor $C m^2$ in $L^{m^2}$ norm. To verify this,
 decouple as above, and use the elementary Gaussian series bound
 $C m\sigma$ twice, first conditionally and then on the resulting
-block row and column. The four resulting norms for a series
-$\sum_{ij}\gamma_i \gamma_j' M_{ij}$ are those of
+block row and column. Write the decoupled series as
+$\sum_{ij}\gamma_i\gamma'_j M_{ij}$, where the two families
+$(\gamma_i)_i$ and $(\gamma'_j)_j$ consist of mutually independent
+standard complex Gaussian variables. The four resulting operator norms are those of
 $(\sum M_{ij} M_{ij}^\dagger)^{1/2}$,
 $(\sum M_{ij}^\dagger M_{ij})^{1/2}$ and the two block matrices
 $[M_{ij}]_{ij},[M_{ij}]_{ji}$ (interchange only the block indices).
@@ -1838,7 +1865,7 @@ dimension $d_0\le D$ and fixed Hermitian matrices $A_P$. Set
  h_P=\sum_{l=1}^d y_l \mathbf w_l^\dagger A_P \mathbf w_l/d_0,\qquad
  V_1=D^{-2}\max_\theta\on{\sum_{P\sim\theta} A_P^2}.
 \]
-Take $d\le D$ and $A_I=0$. Along a piecewise smooth path on $[0,1]$
+Take $d\le D$ and $A_{\Id}=0$. Along a piecewise smooth path on $[0,1]$
 let the $y_l$ and their derivatives be bounded by a fixed constant
 and the power sums through degree $\matchdeg-1$ be constant, $\matchdeg\ge2$ fixed.
 For a setting $\theta$ suppose the putative probabilities are
@@ -1888,14 +1915,14 @@ Conditionally on the past, Walsh orthogonality gives
  \EE_{s-1} B_s^2
   =\frac{\gamma^2}{D^4}\sum_z
    \frac{(\sum_{P\sim\theta_s}\chi_z(P) A_P)^2}{p_{\theta_s,z}(h)}
- \preceq C V_1 I,\qquad
+ \preceq C V_1 \Id,\qquad
  \on{B_s}\le C\sqrt{D V_1}.
 \]
 The norm bound uses Cauchy--Schwarz on the at most $D$ terms
 applied to a unit vector. The variance uses a sum of squares in
 matrix order, preserving cancellations in every latent direction.
 
-The contracted derivative
+At a good parameter $h$, the contracted derivative
 $\sum_{P_1,\ldots,P_\matchdeg}(\partial_{P_1}\cdots\partial_{P_\matchdeg} f)
   A_{P_1}\cdots A_{P_\matchdeg}$
 is the expectation of the test times
@@ -1913,13 +1940,13 @@ with probability $\matchdeg^{-\matchdeg}$.
 For fixed colors, each sum has operator norm bounded by
 $C_\matchdeg m\sqrt{NV_1}$ in $L^\matchdeg$. When $V_1=0$ the increments vanish. Otherwise take
 $\lambda=c_0/\sqrt{NV_1}$ for small fixed $c_0>0$.
-Then $\|\lambda B_s\|_{\op}\le1$, and the scalar bound
+Since $N\ge D$, the increment bound gives $\|\lambda B_s\|_{\op}\le Cc_0\sqrt{D/N}\le1$. The scalar bound
 $e^x\le1+x+x^2$ on $[-1,1]$ implies a conditional matrix
-exponential bound $e^{C\lambda^2 V_1}I$ for either sign.
+exponential bound $e^{C\lambda^2 V_1}\Id$ for either sign.
 Golden--Thompson and conditioning at each step give the tail
 $2d_0 e^{C N\lambda^2 V_1-\lambda u}$ above $u$.
 Integrate from $u=\lambda^{-1}(\log(2d_0)+C N\lambda^2V_1)$
-and use $\log d_0=O(m)$. The zero-variance case is immediate.
+and use $\log d_0=O(m)$.
 H\"older now bounds the contracted derivative by
 $C_\matchdeg(m\sqrt{NV_1})^\matchdeg$.
 
@@ -2006,7 +2033,7 @@ Throughout Appendices~\ref{app:moments}--\ref{app:cert} write $\lesssim_*$ for a
 \Needspace{7\baselineskip}
 \subsection{Local Pauli shadows with a fitted control variate}\label{sec:guide}
 
-Let $\mathcal H$ be the complex matrix space. Write $\Tr_{\mathcal H}$ for the ordinary trace on this space. For $T\succeq 0$ with $\tr T=1$, let $p_T$ be the joint law of a uniform product setting $\theta\in\{1,2,3\}^m$ and the outcomes $x\in\{\pm1\}^m$ on $T/D$. The three letters specify $\sigma=(X,\pauliy,Z)$. The uniform law on records is $p_{\Id}=6^{-m}$.
+Let $\mathcal H$ be the complex matrix space. Write $\Tr_{\mathcal H}$ for the ordinary trace on this space. For $T\succeq 0$ with $\tr T=1$, let $p_T$ be the joint law of a uniform product setting $\theta\in\{1,2,3\}^m$ and the outcomes $z\in\{\pm1\}^m$ on $T/D$. The three letters specify $\sigma=(X,\pauliy,Z)$. The uniform law on records is $p_{\Id}=6^{-m}$.
 
 \begin{lemma}[Moments of the fitted local shadow]\label{lem:guide}
 From $7^m$ preliminary records one can choose $B\succeq \Id/4$, $\tr B=1$, so that
@@ -2018,7 +2045,7 @@ pointwise except on an event of probability at most $\exp(-\exp(c m))$ for some 
 For any such guide $B$ and a fresh record, write $r_i\in\mathbb R^3$ for the Bloch vector of site $i$ under $B/D$ conditioned on the settings and outcomes at sites $1,\ldots,i-1$. Define
 \begin{equation}\label{eq:guideY}
  y_i=\Id_2+r_i\cdot\sigma+
-           3(x_i-r_{i,\theta_i})\sigma_{\theta_i},
+           3(z_i-r_{i,\theta_i})\sigma_{\theta_i},
  \qquad Y=\bigotimes_{i=1}^m y_i,\qquad Z=10^{-m/2}Y .
 \end{equation}
 The estimator satisfies $\EE_T Y=T$ for every $T$ and $\on{Y}\le 6^m$. Define
@@ -2035,9 +2062,9 @@ Then
 Here the operator norm of $\Gamma_B$ is for $\mathcal H$.
 
 Suppose $Z_1,Z_2$ are independent random matrices with
-$\EE |Z_j)(Z_j|\preceq 2\Gamma_B$ for both $j$. For any orthogonal projection $G$ on $\mathcal H$ of rank $r$ and deterministic contractions $A,M,C$,
+$\EE |Z_j)(Z_j|\preceq 2\Gamma_B$ for both $j$. For any orthogonal projection $\Pi$ on $\mathcal H$ of rank $r$ and deterministic contractions $A,M,C$,
 \begin{equation}\label{eq:guidedouble}
-      \EE\hs{G(AZ_1 M Z_2 C)}^2
+      \EE\hs{\Pi(AZ_1 M Z_2 C)}^2
         \le 4\sqrt r\, (1.0048/4)^{m/2}.
 \end{equation}
 This applies under \eqref{eq:guidefit} to $Z$ from a fresh record, to its centered version, and to sums of independent centered versions divided by the square root of the number of terms.
@@ -2052,24 +2079,24 @@ Write $\wh p$ for the empirical frequencies. By Bernstein's inequality and a uni
 except with probability at most $2\cdot6^m\exp[-c_1(7/6)^m]$ for an absolute $c_1>0$. Fit any $B_0\succeq0$, $\tr B_0=1$, satisfying the same inequalities in place of $T$, using $\Id$ if the feasible set is empty. On the displayed event, the true $T$ is feasible and $9p_T\le11p_{B_0}+2p_{\Id}$. Hence $B=(3B_0+\Id)/4$ satisfies \eqref{eq:guidefit}.
 
 \stephead{2}{Centering without bias}
-The ordinary local shadow is $\Id_2+3x_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $x_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $x_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ distinct from the guide. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
+The ordinary local shadow is $\Id_2+3z_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $z_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $z_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ distinct from the guide. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
 
 \stephead{3}{Bounds on the coefficient covariance}
-Condition on a prefix under the guide, put $r=r_i$, $s=|r|^2\le1$, and write $y_i=\Id_2+v\cdot\sigma$. The current axis is uniform and $\EE_B[x_i\mid\theta_i,\text{prefix}]=r_{\theta_i}$. Thus
+Condition on a prefix under the guide, put $r=r_i$, $s=|r|^2\le1$, and write $y_i=\Id_2+v\cdot\sigma$. The current axis is uniform and $\EE_B[z_i\mid\theta_i,\text{prefix}]=r_{\theta_i}$. Thus
 \[
- \EE v=r,\qquad \EE vv^\top=rr^\top+3(I_3-D_r),
+ \EE v=r,\qquad \EE vv^\top=rr^\top+3(\Id_3-D_r),
  \qquad D_r=\operatorname{diag}(r_1^2,r_2^2,r_3^2).
 \]
 In particular $\EE\tr_2(y_i^2)=10-2s$ for $\tr_2=\Tr/2$. The conditional second moment matrix of the coefficient vector $(1,v)$ is
 \[
- \begin{pmatrix}1&r^\top\\r&3I_3+rr^\top-3D_r\end{pmatrix}
- \preceq 4I_4,
+ \begin{pmatrix}1&r^\top\\r&3\Id_3+rr^\top-3D_r\end{pmatrix}
+ \preceq 4\Id_4,
 \]
 because $rr^\top\preceq3D_r$, and the off-diagonal part has norm at most one. Iterating these two bounds from the last site to the first, using positivity of the preceding tensor factors, gives the bounds on $\tr V$ and $\on{\Gamma_B}$ in \eqref{eq:guidemom}. We will also use
 \begin{equation}\label{eq:floor}
  \Gamma_B\succeq\frac{\diag_P(3^{w(P)})}{4\cdot10^m}.
 \end{equation}
-The floor $B\succeq\Id/4$ implies $p_B\ge p_{\Id}/4$. Under the uniform record law the local vector $v$ has conditional mean zero and second moment $3I+3D_r-rr^\top\succeq3I$. Iterating this lower bound from site $m$ back to site one and then applying the probability comparison gives \eqref{eq:floor}.
+The floor $B\succeq\Id/4$ implies $p_B\ge p_{\Id}/4$. Under the uniform record law the local vector $v$ has conditional mean zero and second moment $3\Id+3D_r-rr^\top\succeq3\Id$. Iterating this lower bound from site $m$ back to site one and then applying the probability comparison gives \eqref{eq:floor}.
 
 \stephead{4}{Moments of the physical matrix and conjugation map}
 To bound $\tr(V^2)$ put $L_r=\EE[y_i^2]/10=(1-s/5)\Id_2+r\cdot\sigma/5$ under the same conditioning. Then $\tr_2(L_r^2)=(1-s/5)^2+s/25\le1$. For two independent guide records, $\tr(V^2)$ is the expectation of the product over sites of $\tr_2(y_i^2(y_i')^2)/100$. Each factor is nonnegative, and given the two prefixes its conditional mean is $\tr_2(L_r L_{r'})\le 1$ by Cauchy--Schwarz. Iterating proves the bound.
@@ -2078,12 +2105,12 @@ In the normalized Pauli basis the conditional map $U\mapsto\EE[y_i U y_i]/10$ is
 \[
  E_r=\begin{pmatrix}a&u^\top\\u&J\end{pmatrix},
  \qquad a=1-s/5,\quad u=r/5,\quad
- J=-\big((1-s)I_3+3D_r-rr^\top\big)/5.
+ J=-\big((1-s)\Id_3+3D_r-rr^\top\big)/5.
 \]
-The positive matrix $3D_r-rr^\top$ has trace $2s$, so $-(1+s)I_3/5\preceq J\preceq0$. Direct multiplication gives
+The positive matrix $3D_r-rr^\top$ has trace $2s$, so $-(1+s)\Id_3/5\preceq J\preceq0$. Direct multiplication gives
 \begin{align*}
  \Tr E_r^4
- &=a^4+4a^2|u|^2+2|u|^4+4u^\top J(a I_3+J)u+\Tr J^4\\
+ &=a^4+4a^2|u|^2+2|u|^4+4u^\top J(a \Id_3+J)u+\Tr J^4\\
  &\le (1-s/5)^4+4s/25+2s^2/625+3(1+s)^4/625
  \le 1.0048 .
 \end{align*}
@@ -2100,7 +2127,7 @@ Condition on the four prefixes through site $m-1$. The last factor has condition
 \stephead{5}{Projection of a product of independent noises}
 The left side of \eqref{eq:guidedouble} is positive and linear in each second moment matrix when the other is fixed. We may therefore take two independent copies of $Z$ under $p_B$ and multiply the bound by four. Put $L=AZ_1 M Z_2 C$, $\Sigma=\EE|L)(L|$ for these guide copies, and $\mathcal L(U)=\EE[L U L^\dagger]$. With Frobenius norms of superoperators in an orthonormal basis of $\mathcal H$,
 \[
- \EE\hs{G(L)}^2=\Tr_{\mathcal H}(G\Sigma)
+ \EE\hs{\Pi(L)}^2=\Tr_{\mathcal H}(\Pi\Sigma)
        \le\sqrt r\,\fr{\Sigma}
        =\frac{\sqrt r}{D}\fr{\mathcal L}.
 \]
@@ -2162,7 +2189,7 @@ For any $s\ge1$, absolute expansion of the generating function yields
 \]
 At $s=2$, using $|1+z/a|\le1+|z|/a$ and integrating gives
 \[
- \EE_\mu\left[\Id_{\{J>8\lambda\}}\int_{\mathbb R}|k_J(z)|\,\dd z\right]
+ \EE_\mu\left[\mathbf1_{\{J>8\lambda\}}\int_{\mathbb R}|k_J(z)|\,\dd z\right]
  \le 2\exp\{\lambda(\mu+4\mu^2/a-8\log2)\}.
 \]
 At $s=1$, use $|1+z/a|\le1-z/a$ on $z<-a/2$ and complete the square.
@@ -2205,7 +2232,7 @@ violating this condition obeys the same bound uniformly in $T$.
 In particular, $L=1$ gives from $2N$ fresh records an approximation to
 \[
  \frac{X_N}{N}=T+\sqrt{\frac{128\cdot10^m}{N}}\,\Gamma_B^{1/2}\mathbf w
- \quad\text{in law},\qquad \mathbf w\sim\mathcal N(0,I).
+ \quad\text{in law},\qquad \mathbf w\sim\mathcal N(0,\Id).
 \]
 \end{lemma}
 
@@ -2214,11 +2241,11 @@ The fit in Lemma~\ref{lem:guide} gives the stated failure probability
 and always has $B\succeq\Id/4$, hence $p_B(u)\ge1/(4\cdot6^m)$
 for every one of the $6^m$ records. For clarity, if $r_i$ is the
 Bloch vector of site $i$ under $B/D$ conditioned on the earlier
-settings and signs of $u=(\theta,x)$, then
+settings and signs of $u=(\theta,z)$, then
 \[
  Y_u=\bigotimes_{i=1}^m
  \left(\Id_2+r_i\cdot\sigma+
-             3(x_i-r_{i,\theta_i})\sigma_{\theta_i}\right),
+             3(z_i-r_{i,\theta_i})\sigma_{\theta_i}\right),
  \qquad \sigma=(X,\pauliy,Z).
 \]
 For each fixed guide the same lemma gives $\sum_u p_T(u)Y_u=T$
@@ -2333,7 +2360,7 @@ For $k=8$, $a=1-1/k$, $k'=k/(k-1)$ interpolate without a rank factor,
 \]
 H\"older over time and the full history gives
 \[
- \av{\|\omega I+P\|_{S_{k'}}}
+ \av{\|\omega \Id+P\|_{S_{k'}}}
        \lesssim_* e_U^{1/2} e_V^{a-1/2}.
 \]
 For the contribution of the floor use $\omega (4^m)^a\le(\omega(1+4^m))^a$.
@@ -2350,7 +2377,7 @@ Use the constants
  C_p=\frac{(1+3b_p^2)^8+3(1-b_p^2)^8}4,\quad b_p=4p/3-1.
 \end{gathered}
 \end{equation}
-Write $G_j$ for projection onto Pauli weight $j$, $x=j/m$, $\omega_x=3^j/10^m$, $G=G_j\Gamma G_j/\omega_x$. On coefficient space let $O$ denote the diagonal product distribution with one-site weights $o=(1-p,p/3,p/3,p/3)$. It equals $e^{m d_p(x)}\omega_x I$ on this shell. Define
+Write $G_j$ for projection onto Pauli weight $j$, $x=j/m$, $\omega_x=3^j/10^m$, $G=G_j\Gamma G_j/\omega_x$. On coefficient space let $O$ denote the diagonal product distribution with one-site weights $o=(1-p,p/3,p/3,p/3)$. It equals $e^{m d_p(x)}\omega_x \Id$ on this shell. Define
 \[
  M_8=(C_p/4^7)^{m/8},\qquad
  \mathfrak n(H)=\left(\|\Sigma_{XX'^\dagger}\|_{S_8}/M_8\right)^{1/2},
@@ -2395,31 +2422,31 @@ For every $d\ge0$ and $\kappa=0.0024$,
 \end{lemma}
 \begin{proof}
 \stephead{1}{Normalization of a single record}
-At a prefix let $b$ denote the conditional Bloch vector and put $v=b+3(x'-b_a)e_a$ for current axis $a$ and sign $x'$. With $u=|b|^2$ write $M=3\diag(b_i^2)-bb^\top$, so $0\preceq M\preceq2u I$ and $\Tr M=2u$. The normalized coefficient vector $r=(1,v/\sqrt3)$ has second moment
+At a prefix let $b$ denote the conditional Bloch vector and put $v=b+3(z'-b_a)e_a$ for current axis $a$ and sign $z'$. With $u=|b|^2$ write $M=3\diag(b_i^2)-bb^\top$, so $0\preceq M\preceq2u \Id$ and $\Tr M=2u$. The normalized coefficient vector $r=(1,v/\sqrt3)$ has second moment
 \[
- \pmat=\begin{pmatrix}1&b^\top/\sqrt3\\ b/\sqrt3&I-M/3\end{pmatrix}.
+ \pmat=\begin{pmatrix}1&b^\top/\sqrt3\\ b/\sqrt3&\Id-M/3\end{pmatrix}.
 \]
 Its tensor product over all sites, compressed to weight $j$, has second moment $G$ by \eqref{eq:guideY}. Put
 \[
-  w=\frac1{(1+x'b_a)(1+2u/3)},\qquad R_0=rr^\top.
+  w=\frac1{(1+z'b_a)(1+2u/3)},\qquad R_0=rr^\top.
 \]
 Ignore zero probability records. Under conditional guide probability
-$(1+x'b_a)/6$ we have $\EE wR_0\preceq I$. Under uniform
-records the two diagonal blocks are $1,I+M/3$ and the cross term
-vanishes, with $0\preceq M\preceq2uI$. Omitted terms are positive.
+$(1+z'b_a)/6$ we have $\EE wR_0\preceq \Id$. Under uniform
+records the two diagonal blocks are $1,\Id+M/3$ and the cross term
+vanishes, with $0\preceq M\preceq2u\Id$. Omitted terms are positive.
 
 \stephead{2}{Compression of the spectral tail}
 Let $V$ have columns the product record vectors compressed to the
 shell and multiplied by the square root of the record probability
 times the square root of the product of the $w$'s. Write $D_0$ for the
 diagonal of reciprocal product weights. Backwards conditioning gives
-$VV^\dagger\preceq I$, and $G=VD_0V^\dagger$. Consequently
+$VV^\dagger\preceq \Id$, and $G=VD_0V^\dagger$. Consequently
 \begin{equation}\label{eq:jensen}
  G\mathbf1_{\{G\ge e^{md}\}}\preceq e^{-\kappa md}G^{1+\kappa}
  \preceq e^{-\kappa md}VD_0^{1+\kappa}V^\dagger .
 \end{equation}
 The second inequality is operator Jensen for a contraction
-\cite{jensen20}. To apply it, adjoin $(I-VV^\dagger)^{1/2}$ to $V$ and a zero block to $D_0$ to obtain a coisometry and integrate the compression inequality for
+\cite{jensen20}. To apply it, adjoin $(\Id-VV^\dagger)^{1/2}$ to $V$ and a zero block to $D_0$ to obtain a coisometry and integrate the compression inequality for
 $t^2/(t+s)=t-s+s^2/(t+s)$ against a positive multiple of
 $s^{\kappa-1}\,\dd s$.
 
@@ -2431,8 +2458,8 @@ At one site, with $\pmat=\EE R_0$ as before, concavity gives
  \preceq(1+2u/3)^\kappa(\pmat+\kappa T),\quad
  T=
  \begin{pmatrix}
- u/3 & b^\top(I-M/3)/\sqrt3\\
- (I-M/3)b/\sqrt3&bb^\top/3-M/3+M^2/9
+ u/3 & b^\top(\Id-M/3)/\sqrt3\\
+ (\Id-M/3)b/\sqrt3&bb^\top/3-M/3+M^2/9
  \end{pmatrix}.
 \]
 Here $T=\EE x'b_a R_0$. The displayed expectation follows by summing the two signs.
@@ -2440,43 +2467,43 @@ Replace $\pmat+\kappa T$ by the majorant
 \[
  \pmat'=\begin{pmatrix}
  1+\kappa u &(1+\kappa)b^\top/\sqrt3\\
- (1+\kappa)b/\sqrt3 &(1+\kappa u/3)I-M/3
+ (1+\kappa)b/\sqrt3 &(1+\kappa u/3)\Id-M/3
  \end{pmatrix}.
 \]
 In the difference divided by $\kappa$, the lower block dominates
 $M/9$ and the Schur cost is at most $b^\top M b/3\le2u/3$.
-For the two relaxations $2u \mathbf e\mathbf e^\top$ and $u(I-\mathbf e\mathbf e^\top)$, $|\mathbf e|=1$,
+For the two relaxations $2u \mathbf e\mathbf e^\top$ and $u(\Id-\mathbf e\mathbf e^\top)$, $|\mathbf e|=1$,
 $\pmat'$ stays positive because
 $(1+\kappa)^2u/(3(1+\kappa u))\le1-2u/3+\kappa u/3$.
 
 
 \stephead{4}{Eighth moment and the Pauli phases}
-It remains to bound the local product moment for $\pmat'$ after applying the factors $\sqrt{1-p}\oplus e^{i\varphi}\sqrt{p/3}I_3$ to the coefficient vector. Denote the resulting covariance by $H_\varphi$. For independent matrices $U,U'$ with this same covariance put $S=\Sigma_{UU'^\dagger}$. We claim
+It remains to bound the local product moment for $\pmat'$ after applying the factors $\sqrt{1-p}\oplus e^{i\varphi}\sqrt{p/3}\Id_3$ to the coefficient vector. Denote the resulting covariance by $H_\varphi$. For independent matrices $U,U'$ with this same covariance put $S=\Sigma_{UU'^\dagger}$. We claim
 \begin{equation}\label{eq:one}
  (4^7\Tr S^8/C_p)^{1/16}\le 1-0.026u/16.
 \end{equation}
 For $u>0$ put $\sigma^2=(3\sum b_i^4/u^2-1)/2$. The eigenvalues of $M/u$ are $0,1+\sigma,1-\sigma$, by trace, determinant and trace of the square. Also $b^\top M b/(2u^2)=\sigma^2$. We use convexity of the left side in the input covariance, a consequence of \eqref{eq:cyclic7} as for $\mathfrak n$.
 
-Take $M=2u \mathbf e\mathbf e^\top$ or $u(I-\mathbf e\mathbf e^\top)$. By simultaneous rotation put $\mathbf e$ along the third axis and $b=(\sqrt{u(1-z)},0,\sqrt{uz})$, using the freedom to reverse $\mathbf e$. Let $w'=\cos^2\varphi$. The polynomial gap $1-4^7\Tr S^8/C_p$ in $(u,z,w')$ has Bernstein degrees $(16,5,8)$. At multi-index $(i,j',l)$ its coefficient is at least $i/16$ times the following quantity, verified in Appendix~\ref{app:cert}.
+Take $M=2u \mathbf e\mathbf e^\top$ or $u(\Id-\mathbf e\mathbf e^\top)$. By simultaneous rotation put $\mathbf e$ along the third axis and $b=(\sqrt{u(1-z)},0,\sqrt{uz})$, using the freedom to reverse $\mathbf e$. Let $w'=\cos^2\varphi$. The polynomial gap $1-4^7\Tr S^8/C_p$ in $(u,z,w')$ has Bernstein degrees $(16,5,8)$. At multi-index $(i,j',l)$ its coefficient is at least $i/16$ times the following quantity, verified in Appendix~\ref{app:cert}.
 \[
  \begin{array}{c|cc}
      &i\le12&i>12\\ \hline
   2u \mathbf e\mathbf e^\top&0.026&0.39j'/5-0.026\\
-  u(I-\mathbf e\mathbf e^\top)&0.026&0.07
+  u(\Id-\mathbf e\mathbf e^\top)&0.026&0.07
  \end{array}
 \]
 If $\sigma\ge0.38$, use the spectral decomposition of $M$ into rank-one corrections. The average of $z$ is $\sigma^2$ and $0.39(0.38)^2-0.026>0.026$. Otherwise take the correction on the two-dimensional eigenplane with weight $1-\sigma$ and the rank-one correction in the leading direction with weight $\sigma$. Then $0.62(0.07)-0.38(0.026)>0.026$. Taking the sixteenth root by the tangent at one before mixing proves \eqref{eq:one}, since the Bernstein averages of $i/16$ and $j'/5$ are $u$ and $z$. At $u=0$ the claim is immediate.
 
 \stephead{5}{Iteration over sites}
-The factor $(1+2u/3)^\kappa$ is absorbed since $2\kappa/3<0.026/16$. For two different prefixes and phases, \eqref{eq:cyclic7} reduces the comparison to these two self-products. Iterating the positive tensor inequality for the two independent record histories thus bounds the norm of their product covariance by $M_8$. In each record use one common phase on all sites. Averaging the two phases independently discards the off-diagonal weight blocks in each covariance. Positivity permits retaining only the shell $j$ in each. The reciprocal weights give exactly $O^{1/2}VD_0^{1+\kappa}V^\dagger O^{1/2}$ on that shell. This proves the first bound by \eqref{eq:jensen}. For $G$ use $G\preceq G\mathbf1_{\{G\ge1\}}+I$ and subadditivity. Here $\mathfrak n(I)=1$ since the one-site product law of two independent Pauli letters with distribution $o$ has probabilities $(1+3b_p^2)/4$ at identity and $(1-b_p^2)/4$ at each other letter. 
+The factor $(1+2u/3)^\kappa$ is absorbed since $2\kappa/3<0.026/16$. For two different prefixes and phases, \eqref{eq:cyclic7} reduces the comparison to these two self-products. Iterating the positive tensor inequality for the two independent record histories thus bounds the norm of their product covariance by $M_8$. In each record use one common phase on all sites. Averaging the two phases independently discards the off-diagonal weight blocks in each covariance. Positivity permits retaining only the shell $j$ in each. The reciprocal weights give exactly $O^{1/2}VD_0^{1+\kappa}V^\dagger O^{1/2}$ on that shell. This proves the first bound by \eqref{eq:jensen}. For $G$ use $G\preceq G\mathbf1_{\{G\ge1\}}+\Id$ and subadditivity. Here $\mathfrak n(\Id)=1$ since the one-site product law of two independent Pauli letters with distribution $o$ has probabilities $(1+3b_p^2)/4$ at identity and $(1-b_p^2)/4$ at each other letter. 
 \end{proof}
 
 \Needspace{7\baselineskip}
 \subsection{Rank bounds for products of noise matrices}\label{d:rank}
 At one site write $P_aP_b=\phi(a,b)P_{a\oplus b}$
-in the ordered Pauli basis $I,X,\pauliy,Z$. Write $o=(1-p,p/3,p/3,p/3)$ and
+in the ordered Pauli basis $\Id,X,\pauliy,Z$. Write $o=(1-p,p/3,p/3,p/3)$ and
 \[
- B_{\ell,ab}=\sqrt{o_a o_b}\,\phi(a,b)\Id_{\ell=a\oplus b},\qquad
+ B_{\ell,ab}=\sqrt{o_a o_b}\,\phi(a,b)\mathbf1_{\ell=a\oplus b},\qquad
  W=BB^\dagger,\qquad
  \psi_{abcd}=\frac{(B^\dagger W^3 B)_{ab,cd}}{\sqrt{\Tr W^8}} .
 \]
@@ -2526,17 +2553,17 @@ $U_{ad,a'd'}=\sum_{bc}\psi_{abcd}\overline{\psi_{a'bcd'}}$.
 The factor $\phi$ must be retained in that sum.
 
 \stephead{2}{Tensor powers and the dual map}
-For any multi-index $I$, denote tensor products of basis elements and
-the corresponding products of weights by $D_I,L_I$. The operator
+For any multi-index $\mathbf i$, denote tensor products of basis elements and
+the corresponding products of weights by $D_{\mathbf i},L_{\mathbf i}$. The operator
 $L^{-1/2}TL^{-1/2}$ is a contraction, as are all its tensor powers.
 Thus we need only bound
 \[
- \sum_I L_I|\Tr D_I\mu_m^{1/4}H\mu_m^{1/4}|^2 .
+ \sum_{\mathbf i} L_{\mathbf i}|\Tr D_{\mathbf i}\mu_m^{1/4}H\mu_m^{1/4}|^2 .
 \]
 By Schatten duality, it suffices to prove that the synthesis map
 \begin{equation}\label{eq:syn16}
- (v_I)\longmapsto
- \sum_I v_I\sqrt{L_I}\,\mu_m^{1/(2r)-1/4}D_I\mu_m^{1/(2r)-1/4}
+ (v_{\mathbf i})\longmapsto
+ \sum_{\mathbf i} v_{\mathbf i}\sqrt{L_{\mathbf i}}\,\mu_m^{1/(2r)-1/4}D_{\mathbf i}\mu_m^{1/(2r)-1/4}
 \end{equation}
 contracts $\ell_2$ into $S_r$ at $r=s/(s-1)$. The map is on complex
 coefficients. In particular we may use the ordered units $E_{ij}$ for
@@ -2812,7 +2839,7 @@ of $\Gamma^{1/2}R F_i'$ and put
 \]
 Choose bases measurably by ordered Gram--Schmidt on projected coordinate vectors. Then
 \[
-  \lambda_i I\preceq J_i^*J_i\preceq2\lambda_i I,\quad
+  \lambda_i \Id\preceq J_i^*J_i\preceq2\lambda_i \Id,\quad
   F_i' R\Delta_t=\sqrt\tau J_i U_i^\top z_t,\quad
   \lambda_i e_i\lesssim_*\tau^{-1}e^{\beta m}.
 \]
@@ -2830,7 +2857,7 @@ $H_l=U_i^\top K_{t,l} U_j$,
 \[
  \av{\sum_l\Tr H_l^\top\mathcal D^{-1}(H_l)}
        \lesssim_* \sqrt{e_i e_j},\qquad
- \av{\|\omega I+P\|_{S_{1/a}}}
+ \av{\|\omega \Id+P\|_{S_{1/a}}}
        \lesssim_* e_i^{1/2}e_j^{a-1/2},
 \]
 with the reversed estimate for $Q$. These bounds involve only the
@@ -2845,7 +2872,7 @@ bounds the square of the averaged term by a polynomial times
                        \av{\sum_l\Tr Z_l^\dagger\mathcal D(Z_l)} .
 \]
 The left weight contributes at most
-$4\lambda_i\|\omega I+P\|_{S_{1/a}}B_{j\ell}$ inside the average.
+$4\lambda_i\|\omega \Id+P\|_{S_{1/a}}B_{j\ell}$ inside the average.
 To verify this, observe that the complex matrix of columns $E_\alpha^\dagger$ has norm
 at most $2\sqrt{\lambda_i}$ by real contraction and splitting
 complex coefficients into real and imaginary parts. Summing over
@@ -2865,7 +2892,7 @@ Since $\lambda_i,\lambda_j\ge\lambda_\ell$, both contributions have the asserted
 
 \Needspace{7\baselineskip}
 \subsection{Iteration of the weighted risk bound}\label{d:iteration}
-Start at $t_*=1/16$ with $C=I+V+P_{t_*}$ and $\beta_0=\delta$.
+Start at $t_*=1/16$ with $C=\Id+V+P_{t_*}$ and $\beta_0=\delta$.
 The unweighted risk is at most $\tau\tr V/t_*$ by comparison with
 the Gaussian observation. Given an earlier pilot $C$ and a fresh
 interval as in Proposition~\ref{p:cubic}, draw $t$ uniformly from
@@ -2882,7 +2909,7 @@ This is where positivity is used. The residual product equals
   (\Delta_t L)(L^{-1}QL^{-1})(L\Delta_t)
                          (QL^{-1})(L\Delta_t).
 \]
-Both intervening matrices are contractions since $Q\preceq L^2\preceq I$.
+Both intervening matrices are contractions since $Q\preceq L^2\preceq \Id$.
 By Proposition~\ref{p:cubic} the new exponent can therefore be taken as
 \[
           \beta_{i+1}=\max\{0,((1+a)\beta_i-\lambda_*)/4\}.
@@ -2891,7 +2918,7 @@ It reaches zero after a finite number $J$ of steps for each fixed
 $\lambda_*>0$. Divide $[1/16,3/16]$ into $J$ equal intervals,
 using the first half of each for the required gap and the second
 for the uniform time. Only one path is used. The final pilot $U$
-has normalized trace at most $J+3$ and dominates $I+V$. Apply
+has normalized trace at most $J+3$ and dominates $\Id+V$. Apply
 Proposition~\ref{p:cubic} again on $[1/4,3/4]$ with $L=U^{-1/2}$
 and $\beta=0$.
 \Needspace{10\baselineskip}
@@ -2900,7 +2927,11 @@ and $\beta=0$.
 
 \Needspace{7\baselineskip}
 \subsection{Integral representation of relative entropy}\label{e:measure}
-We work in nats until the final conversion. In the cubic case choose $t$ uniformly in $[1/4,1/2]$ and use $U$ from Section~\ref{d:iteration}. In the general fixed-degree case of Appendix~\ref{app:cert} use $U=\Id+V$ and the same time interval. In both cases $U\succeq\Id+V$, $\tr U\le C_0$ with fixed $C_0$ and $U$ known by $t$. Choose $0<\gamma_0<1/2$, $\gamma=\gamma_0/C_0$.
+We work in nats until the final conversion. All stages use one path $Z$ on $[0,1]$ from \eqref{eq:exp}. Lemma~\ref{lem:gaussguide} with $L=1$ supplies this path from $2N$ fresh records after the $7^m$ preliminary records used to fit the guide.
+
+In the cubic case, the iteration in Section~\ref{d:iteration} constructs $U$ on $[1/16,3/16]$. For higher odd degrees we take $U=\Id+V$. In either case, draw $t$ uniformly on $[1/4,1/2]$ independently of the path. We use the posterior at $t$ and reserve the increments on $[3/4,1]$ for the estimates. The short interval $[t,t+h]\subset[1/4,3/4]$ for large $m$ enters only in the analysis of the highest moment in Section~\ref{e:transfer}.
+
+By time $t$ the matrix $U$ is known and satisfies $U\succeq\Id+V$, $\tr U\le C_0$ for fixed $C_0$. Choose $0<\gamma_0<1/2$ and put $\gamma=\gamma_0/C_0$.
 
 We use a scalar measure to avoid a direct polynomial approximation in the full spectral range of the state. This is the trace-positive-part representation of relative entropy, closely related to the integral formulas of \cite{frenkel}. We prove the identity needed here.
 
@@ -2928,11 +2959,11 @@ Put $\phi(y)=(1+y)\log(1+y)-y$ and $M_j=\int y^j\,\dd\nu(y)$. Then
 \begin{proof}
 For $z>0$ the inertia law under congruence gives
 \[
- \int_0^\infty\tr\Id_{\{\pm K_s>z\}}\,\dd s
+ \int_0^\infty\tr\mathbf1_{\{\pm K_s>z\}}\,\dd s
  =\tr(\pm\Delta/z-C)_+
  =\int(\pm y/z-1)_+\,\dd\nu(y).
 \]
-For the negative sign use $\tr(-\Delta-zC)_+=h(-z)-zc_*$. The last expression equals $\int\int_0^1\Id_{\{\pm ry>z\}}r^{-2}\,\dd r\,\dd\nu(y)$. Equality of the two tail measures away from zero therefore gives
+For the negative sign use $\tr(-\Delta-zC)_+=h(-z)-zc_*$. The last expression equals $\int\int_0^1\mathbf1_{\{\pm ry>z\}}r^{-2}\,\dd r\,\dd\nu(y)$. Equality of the two tail measures away from zero therefore gives
 \[
  \int_0^\infty\tr f(K_s)\,\dd s
  =\int\int_0^1 f(ry)r^{-2}\,\dd r\,\dd\nu(y)
@@ -2991,7 +3022,14 @@ On a fresh interval of length $h=e^{-\lambda m}$ after $t$, take $j$ disjoint eq
  \poly(m)\frac{w_s^{j-1}}{\gamma+s}
    \exp\{m[\log(0.4)+j(\delta+\lambda)]/2\}\qquad(2\le j\le k).
 \end{equation}
-Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. The bound is integrable even for $j=2$ and exponentially small. For the actual estimates of the lower moments use the first $j$ of $k$ equal increments from $[3/4,1]$, replacing $\lambda$ by zero in the bound. Integrate as in \eqref{eq:mom}. For the linear term use the first increment and $\on{\log C}=O_\gamma(1+m)$.
+Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. 
+For $2\le j<k$, let $\widehat r_j(s)$ be the same trace estimate using the first $j$ of $k$ equal increments on $[3/4,1]$, each divided by its length. These increments are reused for every $s$. Now \eqref{eq:traceerror} holds with $\lambda=0$, since each increment has fixed length $1/(4k)$. By \eqref{eq:mom} we take
+\[
+ \widehat M_j=(j-1)\int_0^\infty \widehat r_j(s)\,\dd s,\qquad
+ \|\widehat M_j-M_j\|_{L^2}
+ \le (j-1)\int_0^\infty\|\widehat r_j(s)-\tr K_s^j\|_{L^2}\,\dd s .
+\]
+The integral defining $\widehat M_j$ converges absolutely for each realization since $\on{H_s}^2\le(\gamma+s)^{-1}$ gives $\widehat r_j(s)=O((\gamma+s)^{-j})$. The inequality follows from Minkowski's integral inequality. In \eqref{eq:traceerror} the factor $w_s^{j-1}/(\gamma+s)=O_\gamma((1+s)^{-(j+1)/2})$ is integrable for $j\ge2$, and the exponential factor decays in both regimes. Thus the mean absolute error is $o(1)$. For the linear term use the first increment and $\on{\log C}=O_\gamma(1+m)$.
 
 \paragraph{Absolute error for the highest moment.}
 Put $u=t+h$. The short-interval trace estimate is measurable at $u$. By conditional Jensen the mean absolute deviation of $\tr K_s^k$ from its conditional mean at $u$ is at most twice \eqref{eq:traceerror}. Inside that mean replace $\Delta_t$ by $\Delta_u$, keeping $C$ fixed. Martingale orthogonality gives $\av{\hs{P_u-P_t}^2}\le16h\tau$ since the integral of the risk difference telescopes, and the mean-square risk at time $t$ is at most $\tau\tr V/t$ by comparison to $Z_t/t$. Telescoping the product and using \eqref{eq:op} on all other factors costs at most
@@ -3048,19 +3086,19 @@ Take $M=7^m+2N$ independent uniform records, including the pilot. Their distribu
 
 \begin{enumerate}
 \item Choose a finite trace-distance net of radius $M^{-3}$ for all density matrices. For example, round each real and imaginary entry of a matrix $A$ of Frobenius norm one on a mesh of width $1/(10D M^3)$ in $[-1,1]$. Enumerate these rational matrices $B'\ne0$ and use $B'B'^\dagger/\Tr(B'B'^\dagger)$. Taking $A=\sqrt\rho$, normalizing the rounded matrix costs at most twice the Frobenius error. Trace distance is at most this normalized error by the two-factor Schatten inequality.
-\item For each net state $\sigma$ compute its entropy $\sN(\sigma)$ to within $M^{-1}$ by a rational number $\widetilde s_\sigma$. The eigenvalues of a rational Hermitian matrix can be isolated to arbitrary precision, and $x\log x$ extends continuously at zero. For each count vector $a$ summing to $M$, compute the rational multinomial probability $\pi_\sigma(a)$ from the product Pauli projectors, which have rational real and imaginary entries.
-\item Use variables $0\le v_a\le m$ and $w_{\sigma,a}\ge0$. Minimize $z$ subject to
+\item For each net state $\sigma$ compute its entropy $\sN(\sigma)$ to within $M^{-1}$ by a rational number $\widetilde s_\sigma$. The eigenvalues of a rational Hermitian matrix can be isolated to arbitrary precision, and $x\log x$ extends continuously at zero. For each count vector $\mathbf c$ summing to $M$, compute the rational multinomial probability $\pi_\sigma(\mathbf c)$ from the product Pauli projectors, which have rational real and imaginary entries.
+\item Use variables $0\le v_{\mathbf c}\le m$ and $w_{\sigma,\mathbf c}\ge0$. Minimize $z$ subject to
 \[
-   w_{\sigma,a}\ge \pm(v_a-\widetilde s_\sigma)-a_0,\qquad
-   \sum_a \pi_\sigma(a) w_{\sigma,a}\le z
+   w_{\sigma,\mathbf c}\ge \pm(v_{\mathbf c}-\widetilde s_\sigma)-a_0,\qquad
+   \sum_{\mathbf c} \pi_\sigma(\mathbf c) w_{\sigma,\mathbf c}\le z
        \quad\text{for each }\sigma .
 \]
-Use any optimal solution and return $v_a$ on the observed count vector. Here the two signs give two inequalities, and the same output vector is used for every net state. The loose rational bound $m\ge\log D$ avoids an irrational constraint.
+Use any optimal solution and return $v_{\mathbf c}$ on the observed count vector. Here the two signs give two inequalities, and the same output vector is used for every net state. The loose rational bound $m\ge\log D$ avoids an irrational constraint.
 \end{enumerate}
 
 To verify the quantifiers, every probability vector on the finite net is a prior handled above. Against each such vector, some count rule has loss $o(1)$ with a common bound. Approximation of entropies adds at most $M^{-1}$. Finite convex minimax \cite{sion} on the count-rule cube and the probability simplex therefore bounds the displayed minimum by the same quantity. For an arbitrary true state, the net approximation changes the count law in total variation by at most $M\cdot M^{-3}$ by tensor telescoping and measurement contraction. The loss is at most $m+1$ and is Lipschitz in its entropy argument. Entropy continuity bounds the change in nats by $M^{-3}\log D+h_e(M^{-3})$ where $h_e$ is binary entropy in nats. Consequently
 \[
-     \sup_{\rho}\EE_\rho\ell(v_a,\sN(\rho))=o(1).
+     \sup_{\rho}\EE_\rho\ell(v_{\mathbf c},\sN(\rho))=o(1).
 \]
 This construction gives a single finite rule at each dimension. The number of net points and count vectors can be doubly exponential in $m$. No polynomial-time guarantee is implied.
 
@@ -3150,7 +3188,7 @@ Since $(k-1)\lambda<0.003$, the sum of the square roots of the bounds over all w
 For odd $k\ge5$ set $x=(y-1)/2$ and let $T_j$ denote the first-kind Chebyshev polynomial. Use
 \[
  P(y)=1+x+\sum_{j=2}^{k-1}\frac{4(-1)^j}{j(j^2-1)}T_j(x),\qquad
- B_k=\tfrac12 3^{2-k}+3^{1-k}+\sum_{j=2}^{k-1}\frac{4\cdot3^{j-k}}{j(j^2-1)} .
+ B_k=\tfrac12\cdot3^{2-k}+3^{1-k}+\sum_{j=2}^{k-1}\frac{4\cdot3^{j-k}}{j(j^2-1)} .
 \]
 On $[-1,3]$ this truncates the Chebyshev series of $\phi$. To obtain the coefficients, multiply the cosine series of $\log(2(1+\cos t))$ by $2(1+\cos t)$ and subtract $1+2\cos t$. The resulting series is absolutely convergent including at the endpoints. Its omitted absolute coefficient sum is $2/((k-1)k)$. For $y\ge3$, $|T_j(x)|\le y^j$ and $0\le\phi(y)\le y^2/2$, so $|\phi(y)-P(y)|\le B_k y^k$. Because $k$ is odd and $y\ge-1$ on the support, the $k$th moment on the positive half-line is at most $c_*+|M_k|$. This proves \eqref{eq:approx} with
 \[
@@ -3201,7 +3239,6 @@ For the cubic estimate take $\delta=0.027559407$. On each of the $1200$ subinter
 \[
  94.63726989 < 100e^{-2\delta} < 94.63726990 .
 \]
-The \href{https://github.com/alexlegeartis/QMILocalPauli/blob/main/verification/README.md}{verification guide} links each numerical bound to the corresponding script and specifies the arithmetic used.
 \renewcommand{\bibfont}{\interlinepenalty=10000\relax}
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{24}
@@ -3214,8 +3251,10 @@ The \href{https://github.com/alexlegeartis/QMILocalPauli/blob/main/verification/
 \bibitem[Acharya et~al.(2025{\natexlab{a}})Acharya, Dharmavarapu, Liu, and
   Yu]{paulitomo}
 Jayadev Acharya, Abhilash Dharmavarapu, Yuhan Liu, and Nengkun Yu.
-\newblock {Pauli} measurements are not optimal for single-copy tomography,
-  2025{\natexlab{a}}.
+\newblock {Pauli} measurements are not optimal for single-copy tomography.
+\newblock In \emph{Proceedings of the 57th Annual ACM Symposium on Theory of
+  Computing (STOC 2025)}, pages 718--729. ACM, 2025{\natexlab{a}}.
+\newblock \doi{10.1145/3717823.3718248}.
 \newblock \arx{2502.18170}.
 
 \bibitem[Acharya et~al.(2025{\natexlab{b}})Acharya, Dharmavarapu, Liu, and
@@ -3289,7 +3328,10 @@ Hsin-Yuan Huang, Richard Kueng, and John Preskill.
 
 \bibitem[King(2003)]{king18}
 Christopher King.
-\newblock Inequality for $p$-norms of positive matrices, 2003.
+\newblock Inequalities for trace norms of $2 \times 2$ block matrices.
+\newblock \emph{Communications in Mathematical Physics}, 242:\penalty0
+  531--545, 2003.
+\newblock \doi{10.1007/s00220-003-0955-9}.
 \newblock \arx{quant-ph/0302069v2}.
 
 \bibitem[Mingo and Speicher(2017)]{mingo}

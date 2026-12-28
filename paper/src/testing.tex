@@ -113,8 +113,7 @@ The pilot and reweighting account for both unknown sign laws.
 
 \Needspace{7\baselineskip}
 \subsection{Adaptive testing bound from a finite block}\label{a:3}
-Use $\Tr$ for the ordinary trace and $\tr$ for trace divided by the
-dimension on the space in question. Take $k$ qubits, $d=2^k$, a density
+Take $k$ qubits, $d=2^k$, a density
 matrix $\tau$ with positive outcome probabilities in all Pauli settings,
 and a finite real-indexed family of Hermitian matrices $A_i$. Suppose
 \begin{equation}
@@ -133,7 +132,7 @@ For each setting $\theta$ with rank-one outcome projectors $E_z$ put
 If $b>1$ and $0<g<\min(R_{\rm cap},g_*)$, then there are fixed, known
 marginals for which testing needs at least $b^n/\poly(n)$ copies.
 \end{auxframe}
-Here $R_{\rm cap}$ is the information cap and $R$ is the response matrix.
+Here $R_{\rm cap}$ denotes the QMI cap $R$ of Definition~\ref{def:info}. Within the block calculation we use $R$ for the response matrix.
 Blocks lie entirely within one register. The state $\tau$ need not commute
 with the matrices $A_i$ or their variance.
 
@@ -152,12 +151,12 @@ the matrix Cauchy--Schwarz step for every setting.
 
 \para{Product null for the block construction}
 Define $C_i=S^{-1}A_i$, $D_0=S/Z$ and $\omega=D_0/d$.
-Then $\sum C_i^2=\id$. Reserve one flag qubit and $r$ further qubits
+Then $\sum C_i^2=\Id$. Reserve one flag qubit and $r$ further qubits
 in each register. Set $l=\lfloor(n-1-\lceil5\log_2 n\rceil)/k\rfloor$
 and $r=n-1-kl$. Put $\delta=n^{-2}$. The marginal in each register is
 \begin{equation}
  \omega_n=\big[(1-\delta)\omega^{\otimes l}
-                  +\delta\tau^{\otimes l}\big]\otimes\id_{2^{r+1}}/2^{r+1}.
+                  +\delta\tau^{\otimes l}\big]\otimes\Id_{2^{r+1}}/2^{r+1}.
  \label{a:eq7}
 \end{equation}
 Write $\sigma=\omega_n\otimes\omega_n$. The additional qubits are part of the
@@ -174,14 +173,14 @@ put
  B_s=C_{i_1}\otimes\cdots\otimes C_{i_{2l}}\otimes F_j\otimes X\otimes X,
  \qquad G_x=\sum_s x_s B_s .
 \]
-Thus $\sum_s B_s^2=\id$. Put $B=D_0^{\otimes 2l}\otimes\id$ and
+Thus $\sum_s B_s^2=\Id$. Put $B=D_0^{\otimes 2l}\otimes\Id$ and
 $S_n=D\sigma$. We have $[B,G_x]=0$ by \eqref{a:eq5} and $S_n\succeq(1-\delta)^2 B$ by \eqref{a:eq7}.
 The argument also applies when $S_n$ and $G_x$ fail to commute. The two flags give
 zero partial traces for $BG_x$.
 
 \para{Moment comparison}
 For a centered Gaussian series with Hermitian coefficients $C_s$ and
-$\sum C_s^2=\id$, the matrix of any one Wick pairing has norm at most
+$\sum C_s^2=\Id$, the matrix of any one Wick pairing has norm at most
 one. To see this, read the product from right to left. At the first
 occurrence of a pair apply the isometry $v\mapsto\sum_s C_s v\otimes e_s$.
 At its second occurrence move the corresponding index next to the matrix
@@ -254,7 +253,7 @@ For every unit vector $v$ on the whole space,
 For each product $C$ of the block and flag factors, completeness gives
 \[
  \sum_j |v^\dagger(C\otimes F_j)v|^2
- =L_c^{-1}\norm{\Tr_{\rm other}[(C\otimes I)vv^\dagger]}_F^2 .
+ =L_c^{-1}\norm{\Tr_{\rm other}[(C\otimes \Id)vv^\dagger]}_F^2 .
 \]
 Writing $v$ as a matrix $V$ of Frobenius norm one, the last squared
 norm is $\norm{V^\dagger C V}_F^2\le\Tr(V^\dagger C^2 V)$, up to a
@@ -298,16 +297,16 @@ at most one each, as follows also by bounding their positive matrices
 by their traces. For every outcome $\norm{f_{\theta z}}\le
 \Tr(BE_{\theta z})/D\le p_{\theta z}/(1-\delta)^2$ by Cauchy--Schwarz
 in the normalized state proportional to $B^{1/2} E_{\theta z} B^{1/2}$
-and $\sum B_s^2=\id$.
+and $\sum B_s^2=\Id$.
 
 \para{Posterior updates}
 Include the policy coins in the history. Under the $\mathcal K$-conditioned
 prior let $u_t,V_t$ be the posterior mean and covariance of $x$.
-Then $u_0=0$ and $V_t\preceq I$. The density is standard Gaussian
+Then $u_0=0$ and $V_t\preceq \Id$. The density is standard Gaussian
 times a log-concave function, the convex indicator times positive affine
 likelihoods on its support. The log partition function of a linear tilt
 minus half the squared tilt norm is concave by completing the square and
-applying Pr\'ekopa's theorem \cite{prek}. Its Hessian is $V_t-I$ at zero.
+applying Pr\'ekopa's theorem \cite{prek}. Its Hessian is $V_t-\Id$ at zero.
 All settings are fixed along the given history.
 
 At the next chosen setting $a$ the predictive probabilities are
@@ -331,8 +330,11 @@ For $N=\lfloor1/(m^3\gamma)\rfloor$ this vanishes. Pinsker and the final
 conditioning from Section~\ref{a:5} give total variation $o(1)$. The
 discarded prior mass under $\mathcal K$ tends to zero, and generating the
 transcript contracts total variation. Uniform success requires total
-variation at least $1/3$. Finally $\gamma^{-1}=\delta^2 b^{kl}$ and
-$kl=n-O(\log n)$, proving the block lemma.
+variation at least $1/3$. By \eqref{a:eq11}, $\gamma^{-1}=\delta^2 b^{kl}$.
+The number of reserved qubits per register is $n-kl=O(\log n)$.
+Since $b>1$ is fixed, $b^{n-kl}$ is at most polynomial in $n$.
+Together with $\delta=n^{-2}$ and $m=2n$, this gives
+$N\ge b^n/\poly(n)$ and proves the block lemma.
 
 
 \Needspace{7\baselineskip}
@@ -347,12 +349,12 @@ matrices through real Gram factors. All families in the list are concatenated.
 \para{Diagonal matrices}
 Write $U_J$ for $U$ on $J$ and identity elsewhere, and $U_{123}$ for
 the full product. Use two lists of matrices expanded on the ordered
-families $(I,U_{12},U_{13},U_{23})$ and $(U_1,U_2,U_3,U_{123})$.
+families $(\Id,U_{12},U_{13},U_{23})$ and $(U_1,U_2,U_3,U_{123})$.
 The respective coefficient matrices $L$ must satisfy $LL^\top$ equal to
 \[
  \begin{pmatrix}a&b\mathbf e^\top\\ b\mathbf e&c\mathbf e\mathbf e^\top\end{pmatrix},
  \qquad
- \begin{pmatrix}(e-f)I_3+f\mathbf e\mathbf e^\top&\ell_0\mathbf e\\
+ \begin{pmatrix}(e-f)\Id_3+f\mathbf e\mathbf e^\top&\ell_0\mathbf e\\
                        \ell_0\mathbf e^\top&h\end{pmatrix},
  \qquad \mathbf e=(1,1,1)^\top.
 \]
@@ -370,12 +372,12 @@ These matrices are positive semidefinite since $ac-b^2=49772$,
 $e>f>0$ and $(e+2f)h-3\ell_0^2=814452$.
 
 \para{Flip matrices}
-On $\ell$ selected sites, let $x,\bar x$ be opposite $U$ eigenstrings.
+On $q\in\{2,3\}$ selected sites, let $x,\bar x$ be opposite $U$ eigenstrings.
 For weight $v>0$ include both Hermitian matrices
 \[
- \sqrt{2^{\ell-2}v}\,(|x\rangle\langle\bar x|+|\bar x\rangle\langle x|),
+ \sqrt{2^{q-2}v}\,(|x\rangle\langle\bar x|+|\bar x\rangle\langle x|),
  \qquad
- i\sqrt{2^{\ell-2}v}\,(|x\rangle\langle\bar x|-|\bar x\rangle\langle x|).
+ i\sqrt{2^{q-2}v}\,(|x\rangle\langle\bar x|-|\bar x\rangle\langle x|).
 \]
 For each pair of sites take $x=+-$, once with weight $r$ and identity
 on the remaining site, once with weight $s$ and $U$ there.
@@ -383,7 +385,7 @@ On all three sites use each of the three complementary pairs of
 nonconstant strings once, with weight $t/3$.
 
 \para{Physical variance}
-The sum of squares for one flip pair is $2^{\ell-1}v$ times the
+The sum of squares for one flip pair is $2^{q-1}v$ times the
 projection onto its two strings. Hence $\sum A_i^2$ has eigenvalue
 $v_+=a+6b+9c+3e+6f+6\ell_0+h=1457536$ on constant strings and
 $v_-=a-2b+c+3e-2f-2\ell_0+h+4(r+s)+4t/3=847496$ on the others.
@@ -406,13 +408,13 @@ on the weight-three diagonal. For every choice of axes,
 For each diagonal basis element we have $\Tr(E_z U_J)=3^{-|J|/2}\chi_J(z)$.
 For a single sign projector the squared modulus of its off-diagonal
 entry in the $U$ basis is $(1-1/3)/4=1/6$, and the entry changes sign
-with the outcome. For $\ell$ flips the real and imaginary quadratures
-therefore contribute $2^\ell v(1/6)^\ell=v3^{-\ell}$ times the
+with the outcome. For $q$ flips the real and imaginary quadratures
+therefore contribute $2^q v(1/6)^q=v3^{-q}$ times the
 outer product of the corresponding parity vector, before division
 by $64$. A remaining factor $U$ adds its sign and a factor $1/\sqrt3$
 on each side. All phase dependence has disappeared.
 
-Using $F^\top F=8I$ in the Fisher matrix calculation gives
+Using $F^\top F=8\Id$ in the Fisher matrix calculation gives
 \[
  L=D_w^{-1/2}P^{-1}D_w^{-1/2},\qquad
  \mu=\Tr(CLCL)=7270060757/8 .
@@ -452,24 +454,24 @@ is maximally mixed. The scaling of each whole block family cancels
 from $b$. There are two useful equalities in \eqref{a:eq6}.
 
 \para{One site}
-Take $\tau=I/2$ and the matrices $(I,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
-Then $S^2=10 I$, $\mu=10$ and the copy base is $10$.
+Take $\tau=\Id/2$ and the matrices $(\Id,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
+Then $S^2=10 \Id$, $\mu=10$ and the copy base is $10$.
 The upper bound follows from \eqref{a:eq4}. Since $\pnorm{\omega}\ge1$ with equality
 only at maximal mixing, this proves Theorem~\ref{th:marg} at $K=1$.
 
 \para{Two sites}
-Use $\tau=(II+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
+Use $\tau=(\Id\Id+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
 Juxtaposition denotes tensor product. Take
 \[
- \sqrt2(II+5UU),\quad\sqrt8(UI+IU),\quad\sqrt2(UI-IU),
+ \sqrt2(\Id\Id+5UU),\quad\sqrt8(U\Id+\Id U),\quad\sqrt2(U\Id-\Id U),
  \quad\sqrt8(VV+WW),\quad\sqrt8(VW-WV).
 \]
-Their squares sum to $104I$. In all nine settings the sign law is
+Their squares sum to $104\Id$. In all nine settings the sign law is
 $p_{xy}=(1+xy/3)/4$. With the two-site versions of $F,P,D_w$ in
 Section~\ref{a:8}, the Pauli coefficient matrix on compatible words has row
 Gram matrix $P D_w P$. To compute this matrix, for axes $a,b$ write
 $a=U/\sqrt3+v_a V+w_a W$ and similarly for $b$. With rows ordered as
-$II,aI,Ib,ab$, the coefficient matrix is
+$\Id\Id,a\Id,\Id b,ab$, the coefficient matrix is
 \[
  \begin{pmatrix}
  \sqrt2&0&0&0&0\\
@@ -512,7 +514,7 @@ $r=\binom mj3^j$ and choose independent fair signs $x_P$ on
 this shell. Let
 \[
        G_x=r^{-1/2}\sum_{w(P)=j}x_PP,\qquad
-       T_x=I+\alpha G_x .
+       T_x=\Id+\alpha G_x .
 \]
 Then $\hs{G_x}^2=1$ and $\on{G_x}\le2.1$ with probability
 $1-o(1)$. For the latter use \cite[Corollary 2.17]{bvh} at
@@ -529,26 +531,35 @@ probability bounded below. In fact sign pairing gives
 For fixed supports the average commutation sign is $(-1/3)^u$
 where $u\ge 2j-m$ is the overlap size. Apply Markov's inequality.
 Both signs of a retained perturbation give positive states
-bounded by $1.84I$ in $T$ units. The marginals are maximally
+bounded by $1.84\Id$ in $T$ units. The marginals are maximally
 mixed since every word meets both sides.
-Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I\le\alpha^2\le R$. The scalar bound used in this average is
+Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I(T_x/D)\le\alpha^2\le R$. The scalar bound used in this average is
 
 \[
  \tfrac12[(1+y)\log_2(1+y)+(1-y)\log_2(1-y)]\le y^2
                  \qquad(|y|\le1),
 \]
 by the positive even series whose coefficients sum to one.
-Restrict the uniform cube to the retained signs with $I\le R$.
+Restrict the uniform cube to the retained signs with $I(T_x/D)\le R$.
 Its mass before conditioning is bounded below.
 
-For any proposed reconstruction, let $A$ be the set of allowed
-signs it estimates within trace distance $\xi$. The Hamming
-distance between $A$ and $-A$ exceeds $r/2500$ when $A$ is
-nonempty. In fact the trace distance between the states at $x$
-and $-x$ is at least $\alpha/\sqrt{5/2}$ since
-$\tn{G_x}\ge(\tr G_x^2)^{3/2}/(\tr G_x^4)^{1/2}$ by H\"older. Moving $r/2500$ signs costs at
-most $\alpha/50$ in trace distance by normalized Hilbert--Schmidt
-domination. The difference exceeds $2\xi$. One of the distances
+For any proposed reconstruction, let $A$ be the set of allowed signs
+within trace distance $\xi$ of that reconstruction. Suppose $A$ is nonempty.
+For $x'\in -A$ the vector $-x'$ belongs to $A$. The two norm cutoffs
+are invariant under sign reversal, so $x'$ is retained even if its state
+has QMI above $R$. By H\"older,
+\[
+ \tfrac12\tn{T_{x'}-T_{-x'}}=\alpha\tn{G_{x'}}
+ \ge \alpha\,\frac{(\tr G_{x'}^2)^{3/2}}{(\tr G_{x'}^4)^{1/2}}
+ \ge \frac{\alpha}{\sqrt{5/2}}.
+\]
+If $x\in A$ differs from $x'$ in at most $r/2500$ signs, Pauli orthogonality
+gives $\tfrac12\tn{T_x-T_{x'}}\le\tfrac{\alpha}{2}\hs{G_x-G_{x'}}\le\alpha/50$.
+The states at $x$ and $-x'$ would then be more than $2\xi$ apart,
+although both are within $\xi$ of the same reconstruction. Thus the Hamming
+distance between $A$ and $-A$ exceeds $r/2500$.
+
+One of the distances
 of a uniform cube point to $A$ and $-A$ is at least $r/5000$,
 and their expectations are equal. The bounded differences
 inequality for Hamming distance to $A$ gives

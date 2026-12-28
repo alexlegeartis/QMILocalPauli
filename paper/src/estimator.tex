@@ -4,7 +4,11 @@
 
 \Needspace{7\baselineskip}
 \subsection{Integral representation of relative entropy}\label{e:measure}
-We work in nats until the final conversion. In the cubic case choose $t$ uniformly in $[1/4,1/2]$ and use $U$ from Section~\ref{d:iteration}. In the general fixed-degree case of Appendix~\ref{app:cert} use $U=\Id+V$ and the same time interval. In both cases $U\succeq\Id+V$, $\tr U\le C_0$ with fixed $C_0$ and $U$ known by $t$. Choose $0<\gamma_0<1/2$, $\gamma=\gamma_0/C_0$.
+We work in nats until the final conversion. All stages use one path $Z$ on $[0,1]$ from \eqref{eq:exp}. Lemma~\ref{lem:gaussguide} with $L=1$ supplies this path from $2N$ fresh records after the $7^m$ preliminary records used to fit the guide.
+
+In the cubic case, the iteration in Section~\ref{d:iteration} constructs $U$ on $[1/16,3/16]$. For higher odd degrees we take $U=\Id+V$. In either case, draw $t$ uniformly on $[1/4,1/2]$ independently of the path. We use the posterior at $t$ and reserve the increments on $[3/4,1]$ for the estimates. The short interval $[t,t+h]\subset[1/4,3/4]$ for large $m$ enters only in the analysis of the highest moment in Section~\ref{e:transfer}.
+
+By time $t$ the matrix $U$ is known and satisfies $U\succeq\Id+V$, $\tr U\le C_0$ for fixed $C_0$. Choose $0<\gamma_0<1/2$ and put $\gamma=\gamma_0/C_0$.
 
 We use a scalar measure to avoid a direct polynomial approximation in the full spectral range of the state. This is the trace-positive-part representation of relative entropy, closely related to the integral formulas of \cite{frenkel}. We prove the identity needed here.
 
@@ -32,11 +36,11 @@ Put $\phi(y)=(1+y)\log(1+y)-y$ and $M_j=\int y^j\,\dd\nu(y)$. Then
 \begin{proof}
 For $z>0$ the inertia law under congruence gives
 \[
- \int_0^\infty\tr\Id_{\{\pm K_s>z\}}\,\dd s
+ \int_0^\infty\tr\mathbf1_{\{\pm K_s>z\}}\,\dd s
  =\tr(\pm\Delta/z-C)_+
  =\int(\pm y/z-1)_+\,\dd\nu(y).
 \]
-For the negative sign use $\tr(-\Delta-zC)_+=h(-z)-zc_*$. The last expression equals $\int\int_0^1\Id_{\{\pm ry>z\}}r^{-2}\,\dd r\,\dd\nu(y)$. Equality of the two tail measures away from zero therefore gives
+For the negative sign use $\tr(-\Delta-zC)_+=h(-z)-zc_*$. The last expression equals $\int\int_0^1\mathbf1_{\{\pm ry>z\}}r^{-2}\,\dd r\,\dd\nu(y)$. Equality of the two tail measures away from zero therefore gives
 \[
  \int_0^\infty\tr f(K_s)\,\dd s
  =\int\int_0^1 f(ry)r^{-2}\,\dd r\,\dd\nu(y)
@@ -95,7 +99,14 @@ On a fresh interval of length $h=e^{-\lambda m}$ after $t$, take $j$ disjoint eq
  \poly(m)\frac{w_s^{j-1}}{\gamma+s}
    \exp\{m[\log(0.4)+j(\delta+\lambda)]/2\}\qquad(2\le j\le k).
 \end{equation}
-Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. The bound is integrable even for $j=2$ and exponentially small. For the actual estimates of the lower moments use the first $j$ of $k$ equal increments from $[3/4,1]$, replacing $\lambda$ by zero in the bound. Integrate as in \eqref{eq:mom}. For the linear term use the first increment and $\on{\log C}=O_\gamma(1+m)$.
+Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. 
+For $2\le j<k$, let $\widehat r_j(s)$ be the same trace estimate using the first $j$ of $k$ equal increments on $[3/4,1]$, each divided by its length. These increments are reused for every $s$. Now \eqref{eq:traceerror} holds with $\lambda=0$, since each increment has fixed length $1/(4k)$. By \eqref{eq:mom} we take
+\[
+ \widehat M_j=(j-1)\int_0^\infty \widehat r_j(s)\,\dd s,\qquad
+ \|\widehat M_j-M_j\|_{L^2}
+ \le (j-1)\int_0^\infty\|\widehat r_j(s)-\tr K_s^j\|_{L^2}\,\dd s .
+\]
+The integral defining $\widehat M_j$ converges absolutely for each realization since $\on{H_s}^2\le(\gamma+s)^{-1}$ gives $\widehat r_j(s)=O((\gamma+s)^{-j})$. The inequality follows from Minkowski's integral inequality. In \eqref{eq:traceerror} the factor $w_s^{j-1}/(\gamma+s)=O_\gamma((1+s)^{-(j+1)/2})$ is integrable for $j\ge2$, and the exponential factor decays in both regimes. Thus the mean absolute error is $o(1)$. For the linear term use the first increment and $\on{\log C}=O_\gamma(1+m)$.
 
 \paragraph{Absolute error for the highest moment.}
 Put $u=t+h$. The short-interval trace estimate is measurable at $u$. By conditional Jensen the mean absolute deviation of $\tr K_s^k$ from its conditional mean at $u$ is at most twice \eqref{eq:traceerror}. Inside that mean replace $\Delta_t$ by $\Delta_u$, keeping $C$ fixed. Martingale orthogonality gives $\av{\hs{P_u-P_t}^2}\le16h\tau$ since the integral of the risk difference telescopes, and the mean-square risk at time $t$ is at most $\tau\tr V/t$ by comparison to $Z_t/t$. Telescoping the product and using \eqref{eq:op} on all other factors costs at most
@@ -152,19 +163,19 @@ Take $M=7^m+2N$ independent uniform records, including the pilot. Their distribu
 
 \begin{enumerate}
 \item Choose a finite trace-distance net of radius $M^{-3}$ for all density matrices. For example, round each real and imaginary entry of a matrix $A$ of Frobenius norm one on a mesh of width $1/(10D M^3)$ in $[-1,1]$. Enumerate these rational matrices $B'\ne0$ and use $B'B'^\dagger/\Tr(B'B'^\dagger)$. Taking $A=\sqrt\rho$, normalizing the rounded matrix costs at most twice the Frobenius error. Trace distance is at most this normalized error by the two-factor Schatten inequality.
-\item For each net state $\sigma$ compute its entropy $\sN(\sigma)$ to within $M^{-1}$ by a rational number $\widetilde s_\sigma$. The eigenvalues of a rational Hermitian matrix can be isolated to arbitrary precision, and $x\log x$ extends continuously at zero. For each count vector $a$ summing to $M$, compute the rational multinomial probability $\pi_\sigma(a)$ from the product Pauli projectors, which have rational real and imaginary entries.
-\item Use variables $0\le v_a\le m$ and $w_{\sigma,a}\ge0$. Minimize $z$ subject to
+\item For each net state $\sigma$ compute its entropy $\sN(\sigma)$ to within $M^{-1}$ by a rational number $\widetilde s_\sigma$. The eigenvalues of a rational Hermitian matrix can be isolated to arbitrary precision, and $x\log x$ extends continuously at zero. For each count vector $\mathbf c$ summing to $M$, compute the rational multinomial probability $\pi_\sigma(\mathbf c)$ from the product Pauli projectors, which have rational real and imaginary entries.
+\item Use variables $0\le v_{\mathbf c}\le m$ and $w_{\sigma,\mathbf c}\ge0$. Minimize $z$ subject to
 \[
-   w_{\sigma,a}\ge \pm(v_a-\widetilde s_\sigma)-a_0,\qquad
-   \sum_a \pi_\sigma(a) w_{\sigma,a}\le z
+   w_{\sigma,\mathbf c}\ge \pm(v_{\mathbf c}-\widetilde s_\sigma)-a_0,\qquad
+   \sum_{\mathbf c} \pi_\sigma(\mathbf c) w_{\sigma,\mathbf c}\le z
        \quad\text{for each }\sigma .
 \]
-Use any optimal solution and return $v_a$ on the observed count vector. Here the two signs give two inequalities, and the same output vector is used for every net state. The loose rational bound $m\ge\log D$ avoids an irrational constraint.
+Use any optimal solution and return $v_{\mathbf c}$ on the observed count vector. Here the two signs give two inequalities, and the same output vector is used for every net state. The loose rational bound $m\ge\log D$ avoids an irrational constraint.
 \end{enumerate}
 
 To verify the quantifiers, every probability vector on the finite net is a prior handled above. Against each such vector, some count rule has loss $o(1)$ with a common bound. Approximation of entropies adds at most $M^{-1}$. Finite convex minimax \cite{sion} on the count-rule cube and the probability simplex therefore bounds the displayed minimum by the same quantity. For an arbitrary true state, the net approximation changes the count law in total variation by at most $M\cdot M^{-3}$ by tensor telescoping and measurement contraction. The loss is at most $m+1$ and is Lipschitz in its entropy argument. Entropy continuity bounds the change in nats by $M^{-3}\log D+h_e(M^{-3})$ where $h_e$ is binary entropy in nats. Consequently
 \[
-     \sup_{\rho}\EE_\rho\ell(v_a,\sN(\rho))=o(1).
+     \sup_{\rho}\EE_\rho\ell(v_{\mathbf c},\sN(\rho))=o(1).
 \]
 This construction gives a single finite rule at each dimension. The number of net points and count vectors can be doubly exponential in $m$. No polynomial-time guarantee is implied.
 

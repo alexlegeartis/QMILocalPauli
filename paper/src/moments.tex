@@ -7,7 +7,7 @@ Throughout Appendices~\ref{app:moments}--\ref{app:cert} write $\lesssim_*$ for a
 \Needspace{7\baselineskip}
 \subsection{Local Pauli shadows with a fitted control variate}\label{sec:guide}
 
-Let $\mathcal H$ be the complex matrix space. Write $\Tr_{\mathcal H}$ for the ordinary trace on this space. For $T\succeq 0$ with $\tr T=1$, let $p_T$ be the joint law of a uniform product setting $\theta\in\{1,2,3\}^m$ and the outcomes $x\in\{\pm1\}^m$ on $T/D$. The three letters specify $\sigma=(X,\pauliy,Z)$. The uniform law on records is $p_{\Id}=6^{-m}$.
+Let $\mathcal H$ be the complex matrix space. Write $\Tr_{\mathcal H}$ for the ordinary trace on this space. For $T\succeq 0$ with $\tr T=1$, let $p_T$ be the joint law of a uniform product setting $\theta\in\{1,2,3\}^m$ and the outcomes $z\in\{\pm1\}^m$ on $T/D$. The three letters specify $\sigma=(X,\pauliy,Z)$. The uniform law on records is $p_{\Id}=6^{-m}$.
 
 \begin{lemma}[Moments of the fitted local shadow]\label{lem:guide}
 From $7^m$ preliminary records one can choose $B\succeq \Id/4$, $\tr B=1$, so that
@@ -19,7 +19,7 @@ pointwise except on an event of probability at most $\exp(-\exp(c m))$ for some 
 For any such guide $B$ and a fresh record, write $r_i\in\mathbb R^3$ for the Bloch vector of site $i$ under $B/D$ conditioned on the settings and outcomes at sites $1,\ldots,i-1$. Define
 \begin{equation}\label{eq:guideY}
  y_i=\Id_2+r_i\cdot\sigma+
-           3(x_i-r_{i,\theta_i})\sigma_{\theta_i},
+           3(z_i-r_{i,\theta_i})\sigma_{\theta_i},
  \qquad Y=\bigotimes_{i=1}^m y_i,\qquad Z=10^{-m/2}Y .
 \end{equation}
 The estimator satisfies $\EE_T Y=T$ for every $T$ and $\on{Y}\le 6^m$. Define
@@ -36,9 +36,9 @@ Then
 Here the operator norm of $\Gamma_B$ is for $\mathcal H$.
 
 Suppose $Z_1,Z_2$ are independent random matrices with
-$\EE |Z_j)(Z_j|\preceq 2\Gamma_B$ for both $j$. For any orthogonal projection $G$ on $\mathcal H$ of rank $r$ and deterministic contractions $A,M,C$,
+$\EE |Z_j)(Z_j|\preceq 2\Gamma_B$ for both $j$. For any orthogonal projection $\Pi$ on $\mathcal H$ of rank $r$ and deterministic contractions $A,M,C$,
 \begin{equation}\label{eq:guidedouble}
-      \EE\hs{G(AZ_1 M Z_2 C)}^2
+      \EE\hs{\Pi(AZ_1 M Z_2 C)}^2
         \le 4\sqrt r\, (1.0048/4)^{m/2}.
 \end{equation}
 This applies under \eqref{eq:guidefit} to $Z$ from a fresh record, to its centered version, and to sums of independent centered versions divided by the square root of the number of terms.
@@ -53,24 +53,24 @@ Write $\wh p$ for the empirical frequencies. By Bernstein's inequality and a uni
 except with probability at most $2\cdot6^m\exp[-c_1(7/6)^m]$ for an absolute $c_1>0$. Fit any $B_0\succeq0$, $\tr B_0=1$, satisfying the same inequalities in place of $T$, using $\Id$ if the feasible set is empty. On the displayed event, the true $T$ is feasible and $9p_T\le11p_{B_0}+2p_{\Id}$. Hence $B=(3B_0+\Id)/4$ satisfies \eqref{eq:guidefit}.
 
 \stephead{2}{Centering without bias}
-The ordinary local shadow is $\Id_2+3x_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $x_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $x_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ distinct from the guide. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
+The ordinary local shadow is $\Id_2+3z_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $z_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $z_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ distinct from the guide. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
 
 \stephead{3}{Bounds on the coefficient covariance}
-Condition on a prefix under the guide, put $r=r_i$, $s=|r|^2\le1$, and write $y_i=\Id_2+v\cdot\sigma$. The current axis is uniform and $\EE_B[x_i\mid\theta_i,\text{prefix}]=r_{\theta_i}$. Thus
+Condition on a prefix under the guide, put $r=r_i$, $s=|r|^2\le1$, and write $y_i=\Id_2+v\cdot\sigma$. The current axis is uniform and $\EE_B[z_i\mid\theta_i,\text{prefix}]=r_{\theta_i}$. Thus
 \[
- \EE v=r,\qquad \EE vv^\top=rr^\top+3(I_3-D_r),
+ \EE v=r,\qquad \EE vv^\top=rr^\top+3(\Id_3-D_r),
  \qquad D_r=\operatorname{diag}(r_1^2,r_2^2,r_3^2).
 \]
 In particular $\EE\tr_2(y_i^2)=10-2s$ for $\tr_2=\Tr/2$. The conditional second moment matrix of the coefficient vector $(1,v)$ is
 \[
- \begin{pmatrix}1&r^\top\\r&3I_3+rr^\top-3D_r\end{pmatrix}
- \preceq 4I_4,
+ \begin{pmatrix}1&r^\top\\r&3\Id_3+rr^\top-3D_r\end{pmatrix}
+ \preceq 4\Id_4,
 \]
 because $rr^\top\preceq3D_r$, and the off-diagonal part has norm at most one. Iterating these two bounds from the last site to the first, using positivity of the preceding tensor factors, gives the bounds on $\tr V$ and $\on{\Gamma_B}$ in \eqref{eq:guidemom}. We will also use
 \begin{equation}\label{eq:floor}
  \Gamma_B\succeq\frac{\diag_P(3^{w(P)})}{4\cdot10^m}.
 \end{equation}
-The floor $B\succeq\Id/4$ implies $p_B\ge p_{\Id}/4$. Under the uniform record law the local vector $v$ has conditional mean zero and second moment $3I+3D_r-rr^\top\succeq3I$. Iterating this lower bound from site $m$ back to site one and then applying the probability comparison gives \eqref{eq:floor}.
+The floor $B\succeq\Id/4$ implies $p_B\ge p_{\Id}/4$. Under the uniform record law the local vector $v$ has conditional mean zero and second moment $3\Id+3D_r-rr^\top\succeq3\Id$. Iterating this lower bound from site $m$ back to site one and then applying the probability comparison gives \eqref{eq:floor}.
 
 \stephead{4}{Moments of the physical matrix and conjugation map}
 To bound $\tr(V^2)$ put $L_r=\EE[y_i^2]/10=(1-s/5)\Id_2+r\cdot\sigma/5$ under the same conditioning. Then $\tr_2(L_r^2)=(1-s/5)^2+s/25\le1$. For two independent guide records, $\tr(V^2)$ is the expectation of the product over sites of $\tr_2(y_i^2(y_i')^2)/100$. Each factor is nonnegative, and given the two prefixes its conditional mean is $\tr_2(L_r L_{r'})\le 1$ by Cauchy--Schwarz. Iterating proves the bound.
@@ -79,12 +79,12 @@ In the normalized Pauli basis the conditional map $U\mapsto\EE[y_i U y_i]/10$ is
 \[
  E_r=\begin{pmatrix}a&u^\top\\u&J\end{pmatrix},
  \qquad a=1-s/5,\quad u=r/5,\quad
- J=-\big((1-s)I_3+3D_r-rr^\top\big)/5.
+ J=-\big((1-s)\Id_3+3D_r-rr^\top\big)/5.
 \]
-The positive matrix $3D_r-rr^\top$ has trace $2s$, so $-(1+s)I_3/5\preceq J\preceq0$. Direct multiplication gives
+The positive matrix $3D_r-rr^\top$ has trace $2s$, so $-(1+s)\Id_3/5\preceq J\preceq0$. Direct multiplication gives
 \begin{align*}
  \Tr E_r^4
- &=a^4+4a^2|u|^2+2|u|^4+4u^\top J(a I_3+J)u+\Tr J^4\\
+ &=a^4+4a^2|u|^2+2|u|^4+4u^\top J(a \Id_3+J)u+\Tr J^4\\
  &\le (1-s/5)^4+4s/25+2s^2/625+3(1+s)^4/625
  \le 1.0048 .
 \end{align*}
@@ -101,7 +101,7 @@ Condition on the four prefixes through site $m-1$. The last factor has condition
 \stephead{5}{Projection of a product of independent noises}
 The left side of \eqref{eq:guidedouble} is positive and linear in each second moment matrix when the other is fixed. We may therefore take two independent copies of $Z$ under $p_B$ and multiply the bound by four. Put $L=AZ_1 M Z_2 C$, $\Sigma=\EE|L)(L|$ for these guide copies, and $\mathcal L(U)=\EE[L U L^\dagger]$. With Frobenius norms of superoperators in an orthonormal basis of $\mathcal H$,
 \[
- \EE\hs{G(L)}^2=\Tr_{\mathcal H}(G\Sigma)
+ \EE\hs{\Pi(L)}^2=\Tr_{\mathcal H}(\Pi\Sigma)
        \le\sqrt r\,\fr{\Sigma}
        =\frac{\sqrt r}{D}\fr{\mathcal L}.
 \]
@@ -163,7 +163,7 @@ For any $s\ge1$, absolute expansion of the generating function yields
 \]
 At $s=2$, using $|1+z/a|\le1+|z|/a$ and integrating gives
 \[
- \EE_\mu\left[\Id_{\{J>8\lambda\}}\int_{\mathbb R}|k_J(z)|\,\dd z\right]
+ \EE_\mu\left[\mathbf1_{\{J>8\lambda\}}\int_{\mathbb R}|k_J(z)|\,\dd z\right]
  \le 2\exp\{\lambda(\mu+4\mu^2/a-8\log2)\}.
 \]
 At $s=1$, use $|1+z/a|\le1-z/a$ on $z<-a/2$ and complete the square.
@@ -206,7 +206,7 @@ violating this condition obeys the same bound uniformly in $T$.
 In particular, $L=1$ gives from $2N$ fresh records an approximation to
 \[
  \frac{X_N}{N}=T+\sqrt{\frac{128\cdot10^m}{N}}\,\Gamma_B^{1/2}\mathbf w
- \quad\text{in law},\qquad \mathbf w\sim\mathcal N(0,I).
+ \quad\text{in law},\qquad \mathbf w\sim\mathcal N(0,\Id).
 \]
 \end{lemma}
 
@@ -215,11 +215,11 @@ The fit in Lemma~\ref{lem:guide} gives the stated failure probability
 and always has $B\succeq\Id/4$, hence $p_B(u)\ge1/(4\cdot6^m)$
 for every one of the $6^m$ records. For clarity, if $r_i$ is the
 Bloch vector of site $i$ under $B/D$ conditioned on the earlier
-settings and signs of $u=(\theta,x)$, then
+settings and signs of $u=(\theta,z)$, then
 \[
  Y_u=\bigotimes_{i=1}^m
  \left(\Id_2+r_i\cdot\sigma+
-             3(x_i-r_{i,\theta_i})\sigma_{\theta_i}\right),
+             3(z_i-r_{i,\theta_i})\sigma_{\theta_i}\right),
  \qquad \sigma=(X,\pauliy,Z).
 \]
 For each fixed guide the same lemma gives $\sum_u p_T(u)Y_u=T$
@@ -334,7 +334,7 @@ For $k=8$, $a=1-1/k$, $k'=k/(k-1)$ interpolate without a rank factor,
 \]
 H\"older over time and the full history gives
 \[
- \av{\|\omega I+P\|_{S_{k'}}}
+ \av{\|\omega \Id+P\|_{S_{k'}}}
        \lesssim_* e_U^{1/2} e_V^{a-1/2}.
 \]
 For the contribution of the floor use $\omega (4^m)^a\le(\omega(1+4^m))^a$.
@@ -351,7 +351,7 @@ Use the constants
  C_p=\frac{(1+3b_p^2)^8+3(1-b_p^2)^8}4,\quad b_p=4p/3-1.
 \end{gathered}
 \end{equation}
-Write $G_j$ for projection onto Pauli weight $j$, $x=j/m$, $\omega_x=3^j/10^m$, $G=G_j\Gamma G_j/\omega_x$. On coefficient space let $O$ denote the diagonal product distribution with one-site weights $o=(1-p,p/3,p/3,p/3)$. It equals $e^{m d_p(x)}\omega_x I$ on this shell. Define
+Write $G_j$ for projection onto Pauli weight $j$, $x=j/m$, $\omega_x=3^j/10^m$, $G=G_j\Gamma G_j/\omega_x$. On coefficient space let $O$ denote the diagonal product distribution with one-site weights $o=(1-p,p/3,p/3,p/3)$. It equals $e^{m d_p(x)}\omega_x \Id$ on this shell. Define
 \[
  M_8=(C_p/4^7)^{m/8},\qquad
  \mathfrak n(H)=\left(\|\Sigma_{XX'^\dagger}\|_{S_8}/M_8\right)^{1/2},
@@ -396,31 +396,31 @@ For every $d\ge0$ and $\kappa=0.0024$,
 \end{lemma}
 \begin{proof}
 \stephead{1}{Normalization of a single record}
-At a prefix let $b$ denote the conditional Bloch vector and put $v=b+3(x'-b_a)e_a$ for current axis $a$ and sign $x'$. With $u=|b|^2$ write $M=3\diag(b_i^2)-bb^\top$, so $0\preceq M\preceq2u I$ and $\Tr M=2u$. The normalized coefficient vector $r=(1,v/\sqrt3)$ has second moment
+At a prefix let $b$ denote the conditional Bloch vector and put $v=b+3(z'-b_a)e_a$ for current axis $a$ and sign $z'$. With $u=|b|^2$ write $M=3\diag(b_i^2)-bb^\top$, so $0\preceq M\preceq2u \Id$ and $\Tr M=2u$. The normalized coefficient vector $r=(1,v/\sqrt3)$ has second moment
 \[
- \pmat=\begin{pmatrix}1&b^\top/\sqrt3\\ b/\sqrt3&I-M/3\end{pmatrix}.
+ \pmat=\begin{pmatrix}1&b^\top/\sqrt3\\ b/\sqrt3&\Id-M/3\end{pmatrix}.
 \]
 Its tensor product over all sites, compressed to weight $j$, has second moment $G$ by \eqref{eq:guideY}. Put
 \[
-  w=\frac1{(1+x'b_a)(1+2u/3)},\qquad R_0=rr^\top.
+  w=\frac1{(1+z'b_a)(1+2u/3)},\qquad R_0=rr^\top.
 \]
 Ignore zero probability records. Under conditional guide probability
-$(1+x'b_a)/6$ we have $\EE wR_0\preceq I$. Under uniform
-records the two diagonal blocks are $1,I+M/3$ and the cross term
-vanishes, with $0\preceq M\preceq2uI$. Omitted terms are positive.
+$(1+z'b_a)/6$ we have $\EE wR_0\preceq \Id$. Under uniform
+records the two diagonal blocks are $1,\Id+M/3$ and the cross term
+vanishes, with $0\preceq M\preceq2u\Id$. Omitted terms are positive.
 
 \stephead{2}{Compression of the spectral tail}
 Let $V$ have columns the product record vectors compressed to the
 shell and multiplied by the square root of the record probability
 times the square root of the product of the $w$'s. Write $D_0$ for the
 diagonal of reciprocal product weights. Backwards conditioning gives
-$VV^\dagger\preceq I$, and $G=VD_0V^\dagger$. Consequently
+$VV^\dagger\preceq \Id$, and $G=VD_0V^\dagger$. Consequently
 \begin{equation}\label{eq:jensen}
  G\mathbf1_{\{G\ge e^{md}\}}\preceq e^{-\kappa md}G^{1+\kappa}
  \preceq e^{-\kappa md}VD_0^{1+\kappa}V^\dagger .
 \end{equation}
 The second inequality is operator Jensen for a contraction
-\cite{jensen20}. To apply it, adjoin $(I-VV^\dagger)^{1/2}$ to $V$ and a zero block to $D_0$ to obtain a coisometry and integrate the compression inequality for
+\cite{jensen20}. To apply it, adjoin $(\Id-VV^\dagger)^{1/2}$ to $V$ and a zero block to $D_0$ to obtain a coisometry and integrate the compression inequality for
 $t^2/(t+s)=t-s+s^2/(t+s)$ against a positive multiple of
 $s^{\kappa-1}\,\dd s$.
 
@@ -432,8 +432,8 @@ At one site, with $\pmat=\EE R_0$ as before, concavity gives
  \preceq(1+2u/3)^\kappa(\pmat+\kappa T),\quad
  T=
  \begin{pmatrix}
- u/3 & b^\top(I-M/3)/\sqrt3\\
- (I-M/3)b/\sqrt3&bb^\top/3-M/3+M^2/9
+ u/3 & b^\top(\Id-M/3)/\sqrt3\\
+ (\Id-M/3)b/\sqrt3&bb^\top/3-M/3+M^2/9
  \end{pmatrix}.
 \]
 Here $T=\EE x'b_a R_0$. The displayed expectation follows by summing the two signs.
@@ -441,43 +441,43 @@ Replace $\pmat+\kappa T$ by the majorant
 \[
  \pmat'=\begin{pmatrix}
  1+\kappa u &(1+\kappa)b^\top/\sqrt3\\
- (1+\kappa)b/\sqrt3 &(1+\kappa u/3)I-M/3
+ (1+\kappa)b/\sqrt3 &(1+\kappa u/3)\Id-M/3
  \end{pmatrix}.
 \]
 In the difference divided by $\kappa$, the lower block dominates
 $M/9$ and the Schur cost is at most $b^\top M b/3\le2u/3$.
-For the two relaxations $2u \mathbf e\mathbf e^\top$ and $u(I-\mathbf e\mathbf e^\top)$, $|\mathbf e|=1$,
+For the two relaxations $2u \mathbf e\mathbf e^\top$ and $u(\Id-\mathbf e\mathbf e^\top)$, $|\mathbf e|=1$,
 $\pmat'$ stays positive because
 $(1+\kappa)^2u/(3(1+\kappa u))\le1-2u/3+\kappa u/3$.
 
 
 \stephead{4}{Eighth moment and the Pauli phases}
-It remains to bound the local product moment for $\pmat'$ after applying the factors $\sqrt{1-p}\oplus e^{i\varphi}\sqrt{p/3}I_3$ to the coefficient vector. Denote the resulting covariance by $H_\varphi$. For independent matrices $U,U'$ with this same covariance put $S=\Sigma_{UU'^\dagger}$. We claim
+It remains to bound the local product moment for $\pmat'$ after applying the factors $\sqrt{1-p}\oplus e^{i\varphi}\sqrt{p/3}\Id_3$ to the coefficient vector. Denote the resulting covariance by $H_\varphi$. For independent matrices $U,U'$ with this same covariance put $S=\Sigma_{UU'^\dagger}$. We claim
 \begin{equation}\label{eq:one}
  (4^7\Tr S^8/C_p)^{1/16}\le 1-0.026u/16.
 \end{equation}
 For $u>0$ put $\sigma^2=(3\sum b_i^4/u^2-1)/2$. The eigenvalues of $M/u$ are $0,1+\sigma,1-\sigma$, by trace, determinant and trace of the square. Also $b^\top M b/(2u^2)=\sigma^2$. We use convexity of the left side in the input covariance, a consequence of \eqref{eq:cyclic7} as for $\mathfrak n$.
 
-Take $M=2u \mathbf e\mathbf e^\top$ or $u(I-\mathbf e\mathbf e^\top)$. By simultaneous rotation put $\mathbf e$ along the third axis and $b=(\sqrt{u(1-z)},0,\sqrt{uz})$, using the freedom to reverse $\mathbf e$. Let $w'=\cos^2\varphi$. The polynomial gap $1-4^7\Tr S^8/C_p$ in $(u,z,w')$ has Bernstein degrees $(16,5,8)$. At multi-index $(i,j',l)$ its coefficient is at least $i/16$ times the following quantity, verified in Appendix~\ref{app:cert}.
+Take $M=2u \mathbf e\mathbf e^\top$ or $u(\Id-\mathbf e\mathbf e^\top)$. By simultaneous rotation put $\mathbf e$ along the third axis and $b=(\sqrt{u(1-z)},0,\sqrt{uz})$, using the freedom to reverse $\mathbf e$. Let $w'=\cos^2\varphi$. The polynomial gap $1-4^7\Tr S^8/C_p$ in $(u,z,w')$ has Bernstein degrees $(16,5,8)$. At multi-index $(i,j',l)$ its coefficient is at least $i/16$ times the following quantity, verified in Appendix~\ref{app:cert}.
 \[
  \begin{array}{c|cc}
      &i\le12&i>12\\ \hline
   2u \mathbf e\mathbf e^\top&0.026&0.39j'/5-0.026\\
-  u(I-\mathbf e\mathbf e^\top)&0.026&0.07
+  u(\Id-\mathbf e\mathbf e^\top)&0.026&0.07
  \end{array}
 \]
 If $\sigma\ge0.38$, use the spectral decomposition of $M$ into rank-one corrections. The average of $z$ is $\sigma^2$ and $0.39(0.38)^2-0.026>0.026$. Otherwise take the correction on the two-dimensional eigenplane with weight $1-\sigma$ and the rank-one correction in the leading direction with weight $\sigma$. Then $0.62(0.07)-0.38(0.026)>0.026$. Taking the sixteenth root by the tangent at one before mixing proves \eqref{eq:one}, since the Bernstein averages of $i/16$ and $j'/5$ are $u$ and $z$. At $u=0$ the claim is immediate.
 
 \stephead{5}{Iteration over sites}
-The factor $(1+2u/3)^\kappa$ is absorbed since $2\kappa/3<0.026/16$. For two different prefixes and phases, \eqref{eq:cyclic7} reduces the comparison to these two self-products. Iterating the positive tensor inequality for the two independent record histories thus bounds the norm of their product covariance by $M_8$. In each record use one common phase on all sites. Averaging the two phases independently discards the off-diagonal weight blocks in each covariance. Positivity permits retaining only the shell $j$ in each. The reciprocal weights give exactly $O^{1/2}VD_0^{1+\kappa}V^\dagger O^{1/2}$ on that shell. This proves the first bound by \eqref{eq:jensen}. For $G$ use $G\preceq G\mathbf1_{\{G\ge1\}}+I$ and subadditivity. Here $\mathfrak n(I)=1$ since the one-site product law of two independent Pauli letters with distribution $o$ has probabilities $(1+3b_p^2)/4$ at identity and $(1-b_p^2)/4$ at each other letter. 
+The factor $(1+2u/3)^\kappa$ is absorbed since $2\kappa/3<0.026/16$. For two different prefixes and phases, \eqref{eq:cyclic7} reduces the comparison to these two self-products. Iterating the positive tensor inequality for the two independent record histories thus bounds the norm of their product covariance by $M_8$. In each record use one common phase on all sites. Averaging the two phases independently discards the off-diagonal weight blocks in each covariance. Positivity permits retaining only the shell $j$ in each. The reciprocal weights give exactly $O^{1/2}VD_0^{1+\kappa}V^\dagger O^{1/2}$ on that shell. This proves the first bound by \eqref{eq:jensen}. For $G$ use $G\preceq G\mathbf1_{\{G\ge1\}}+\Id$ and subadditivity. Here $\mathfrak n(\Id)=1$ since the one-site product law of two independent Pauli letters with distribution $o$ has probabilities $(1+3b_p^2)/4$ at identity and $(1-b_p^2)/4$ at each other letter. 
 \end{proof}
 
 \Needspace{7\baselineskip}
 \subsection{Rank bounds for products of noise matrices}\label{d:rank}
 At one site write $P_aP_b=\phi(a,b)P_{a\oplus b}$
-in the ordered Pauli basis $I,X,\pauliy,Z$. Write $o=(1-p,p/3,p/3,p/3)$ and
+in the ordered Pauli basis $\Id,X,\pauliy,Z$. Write $o=(1-p,p/3,p/3,p/3)$ and
 \[
- B_{\ell,ab}=\sqrt{o_a o_b}\,\phi(a,b)\Id_{\ell=a\oplus b},\qquad
+ B_{\ell,ab}=\sqrt{o_a o_b}\,\phi(a,b)\mathbf1_{\ell=a\oplus b},\qquad
  W=BB^\dagger,\qquad
  \psi_{abcd}=\frac{(B^\dagger W^3 B)_{ab,cd}}{\sqrt{\Tr W^8}} .
 \]
@@ -527,17 +527,17 @@ $U_{ad,a'd'}=\sum_{bc}\psi_{abcd}\overline{\psi_{a'bcd'}}$.
 The factor $\phi$ must be retained in that sum.
 
 \stephead{2}{Tensor powers and the dual map}
-For any multi-index $I$, denote tensor products of basis elements and
-the corresponding products of weights by $D_I,L_I$. The operator
+For any multi-index $\mathbf i$, denote tensor products of basis elements and
+the corresponding products of weights by $D_{\mathbf i},L_{\mathbf i}$. The operator
 $L^{-1/2}TL^{-1/2}$ is a contraction, as are all its tensor powers.
 Thus we need only bound
 \[
- \sum_I L_I|\Tr D_I\mu_m^{1/4}H\mu_m^{1/4}|^2 .
+ \sum_{\mathbf i} L_{\mathbf i}|\Tr D_{\mathbf i}\mu_m^{1/4}H\mu_m^{1/4}|^2 .
 \]
 By Schatten duality, it suffices to prove that the synthesis map
 \begin{equation}\label{eq:syn16}
- (v_I)\longmapsto
- \sum_I v_I\sqrt{L_I}\,\mu_m^{1/(2r)-1/4}D_I\mu_m^{1/(2r)-1/4}
+ (v_{\mathbf i})\longmapsto
+ \sum_{\mathbf i} v_{\mathbf i}\sqrt{L_{\mathbf i}}\,\mu_m^{1/(2r)-1/4}D_{\mathbf i}\mu_m^{1/(2r)-1/4}
 \end{equation}
 contracts $\ell_2$ into $S_r$ at $r=s/(s-1)$. The map is on complex
 coefficients. In particular we may use the ordered units $E_{ij}$ for
@@ -813,7 +813,7 @@ of $\Gamma^{1/2}R F_i'$ and put
 \]
 Choose bases measurably by ordered Gram--Schmidt on projected coordinate vectors. Then
 \[
-  \lambda_i I\preceq J_i^*J_i\preceq2\lambda_i I,\quad
+  \lambda_i \Id\preceq J_i^*J_i\preceq2\lambda_i \Id,\quad
   F_i' R\Delta_t=\sqrt\tau J_i U_i^\top z_t,\quad
   \lambda_i e_i\lesssim_*\tau^{-1}e^{\beta m}.
 \]
@@ -831,7 +831,7 @@ $H_l=U_i^\top K_{t,l} U_j$,
 \[
  \av{\sum_l\Tr H_l^\top\mathcal D^{-1}(H_l)}
        \lesssim_* \sqrt{e_i e_j},\qquad
- \av{\|\omega I+P\|_{S_{1/a}}}
+ \av{\|\omega \Id+P\|_{S_{1/a}}}
        \lesssim_* e_i^{1/2}e_j^{a-1/2},
 \]
 with the reversed estimate for $Q$. These bounds involve only the
@@ -846,7 +846,7 @@ bounds the square of the averaged term by a polynomial times
                        \av{\sum_l\Tr Z_l^\dagger\mathcal D(Z_l)} .
 \]
 The left weight contributes at most
-$4\lambda_i\|\omega I+P\|_{S_{1/a}}B_{j\ell}$ inside the average.
+$4\lambda_i\|\omega \Id+P\|_{S_{1/a}}B_{j\ell}$ inside the average.
 To verify this, observe that the complex matrix of columns $E_\alpha^\dagger$ has norm
 at most $2\sqrt{\lambda_i}$ by real contraction and splitting
 complex coefficients into real and imaginary parts. Summing over
@@ -866,7 +866,7 @@ Since $\lambda_i,\lambda_j\ge\lambda_\ell$, both contributions have the asserted
 
 \Needspace{7\baselineskip}
 \subsection{Iteration of the weighted risk bound}\label{d:iteration}
-Start at $t_*=1/16$ with $C=I+V+P_{t_*}$ and $\beta_0=\delta$.
+Start at $t_*=1/16$ with $C=\Id+V+P_{t_*}$ and $\beta_0=\delta$.
 The unweighted risk is at most $\tau\tr V/t_*$ by comparison with
 the Gaussian observation. Given an earlier pilot $C$ and a fresh
 interval as in Proposition~\ref{p:cubic}, draw $t$ uniformly from
@@ -883,7 +883,7 @@ This is where positivity is used. The residual product equals
   (\Delta_t L)(L^{-1}QL^{-1})(L\Delta_t)
                          (QL^{-1})(L\Delta_t).
 \]
-Both intervening matrices are contractions since $Q\preceq L^2\preceq I$.
+Both intervening matrices are contractions since $Q\preceq L^2\preceq \Id$.
 By Proposition~\ref{p:cubic} the new exponent can therefore be taken as
 \[
           \beta_{i+1}=\max\{0,((1+a)\beta_i-\lambda_*)/4\}.
@@ -892,6 +892,6 @@ It reaches zero after a finite number $J$ of steps for each fixed
 $\lambda_*>0$. Divide $[1/16,3/16]$ into $J$ equal intervals,
 using the first half of each for the required gap and the second
 for the uniform time. Only one path is used. The final pilot $U$
-has normalized trace at most $J+3$ and dominates $I+V$. Apply
+has normalized trace at most $J+3$ and dominates $\Id+V$. Apply
 Proposition~\ref{p:cubic} again on $[1/4,3/4]$ with $L=U^{-1/2}$
 and $\beta=0$.

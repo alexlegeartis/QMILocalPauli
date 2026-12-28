@@ -35,7 +35,7 @@ dimension $d_0\le D$ and fixed Hermitian matrices $A_P$. Set
  h_P=\sum_{l=1}^d y_l \mathbf w_l^\dagger A_P \mathbf w_l/d_0,\qquad
  V_1=D^{-2}\max_\theta\on{\sum_{P\sim\theta} A_P^2}.
 \]
-Take $d\le D$ and $A_I=0$. Along a piecewise smooth path on $[0,1]$
+Take $d\le D$ and $A_{\Id}=0$. Along a piecewise smooth path on $[0,1]$
 let the $y_l$ and their derivatives be bounded by a fixed constant
 and the power sums through degree $\matchdeg-1$ be constant, $\matchdeg\ge2$ fixed.
 For a setting $\theta$ suppose the putative probabilities are
@@ -85,14 +85,14 @@ Conditionally on the past, Walsh orthogonality gives
  \EE_{s-1} B_s^2
   =\frac{\gamma^2}{D^4}\sum_z
    \frac{(\sum_{P\sim\theta_s}\chi_z(P) A_P)^2}{p_{\theta_s,z}(h)}
- \preceq C V_1 I,\qquad
+ \preceq C V_1 \Id,\qquad
  \on{B_s}\le C\sqrt{D V_1}.
 \]
 The norm bound uses Cauchy--Schwarz on the at most $D$ terms
 applied to a unit vector. The variance uses a sum of squares in
 matrix order, preserving cancellations in every latent direction.
 
-The contracted derivative
+At a good parameter $h$, the contracted derivative
 $\sum_{P_1,\ldots,P_\matchdeg}(\partial_{P_1}\cdots\partial_{P_\matchdeg} f)
   A_{P_1}\cdots A_{P_\matchdeg}$
 is the expectation of the test times
@@ -110,13 +110,13 @@ with probability $\matchdeg^{-\matchdeg}$.
 For fixed colors, each sum has operator norm bounded by
 $C_\matchdeg m\sqrt{NV_1}$ in $L^\matchdeg$. When $V_1=0$ the increments vanish. Otherwise take
 $\lambda=c_0/\sqrt{NV_1}$ for small fixed $c_0>0$.
-Then $\|\lambda B_s\|_{\op}\le1$, and the scalar bound
+Since $N\ge D$, the increment bound gives $\|\lambda B_s\|_{\op}\le Cc_0\sqrt{D/N}\le1$. The scalar bound
 $e^x\le1+x+x^2$ on $[-1,1]$ implies a conditional matrix
-exponential bound $e^{C\lambda^2 V_1}I$ for either sign.
+exponential bound $e^{C\lambda^2 V_1}\Id$ for either sign.
 Golden--Thompson and conditioning at each step give the tail
 $2d_0 e^{C N\lambda^2 V_1-\lambda u}$ above $u$.
 Integrate from $u=\lambda^{-1}(\log(2d_0)+C N\lambda^2V_1)$
-and use $\log d_0=O(m)$. The zero-variance case is immediate.
+and use $\log d_0=O(m)$.
 H\"older now bounds the contracted derivative by
 $C_\matchdeg(m\sqrt{NV_1})^\matchdeg$.
 

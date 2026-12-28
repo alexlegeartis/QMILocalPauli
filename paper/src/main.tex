@@ -9,22 +9,22 @@ with Local Pauli Measurements\par}
 {\small\itshape assisted by Astra 6.3\par}
 \end{center}
 \begin{abstract}
-Estimating quantum mutual information $I$ from local Pauli measurements takes exponentially fewer copies than full tomography and exponentially more than testing exact independence. For two $n$-qubit registers with $I\le R$, we bound the $n$th root of the minimax copy cost. For fixed $0<g<R$, testing $I=0$ against $I\ge g$ has upper base at most $12$. For $g<5/(6\log 2)-1$ bits, the lower base exceeds $10.217762$. In this range, bounding the product of the marginal weighted Pauli norms by $K^n$ gives exact base $10K$ for $1\le K\le\sqrt{104}/10$.
+Estimating quantum mutual information $I$ from local Pauli measurements requires exponentially fewer copies than full tomography and exponentially more than testing exact independence. We consider two $n$-qubit registers with $I\le R$ for fixed $R>0$. The lower and upper bases are the liminf and limsup of the $n$th root of the minimax copy count.
 
-For every fixed $0<2\eps<R$, estimation to $\eps$ bits has lower base above $85.72044$ and upper base below $100$, the exact base for tomography at sufficiently small fixed trace distance. At $\eps=0.1$ bit the upper base is below $94.63727$. Replacing $I=0$ by $I\le\eta$ for any fixed $0<\eta<g$ raises the testing lower base above $85.72044$.
+Testing $I=0$ against $I\ge g$ has upper base at most $12$ for fixed $0<g<R$. When $0<g<\min\{R,g_*\}$, with $g_*=(5/6)\log_2 e-1\approx0.20225$ bits, the lower base exceeds $10.217762$. A bound of $K^n$ on the product of the marginal weighted Pauli norms then gives exact base $10K$ for $1\le K\le\sqrt{1.04}$.
 
-The estimation lower bound compares adaptive transcripts for ensembles with matching moments of column weights and a cutoff in Pauli weight. For the upper bound, we use independent uniform settings and unrestricted classical computation. A Gaussian model for sums of local shadows yields posterior moment bounds for polynomial entropy approximation.
+For fixed $0<\eps<R/2$, the estimation bases lie strictly between $85.72044$ and $100$. At $\eps=0.1$ bit and $R>0.2$, the upper base is below $94.63727$. Tomography at sufficiently small fixed trace distance has exact base $100$. Allowing any fixed $0<\eta<g$ in the null $I\le\eta$ raises the testing lower base above $85.72044$.
+
+All lower bounds allow adaptive choices between copies. For estimation, the lower bound combines moment matching with Pauli weight filtering. The upper bound uses independent uniform settings and controls posterior moments through a Gaussian approximation to sums of local shadows.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
-Quantum mutual information (QMI) measures the correlations between two registers. It vanishes precisely when the joint state is the product of its marginals. This identity suggests a test that needs no estimate of either marginal. Measure two copies in the same setting and pair the first register of one record with the second register of the other. The resulting record has the product law, which under independence coincides with the original law.
+A local Pauli measurement returns one sign per qubit. The choice of an $X$, $\pauliy$ or $Z$ axis for each qubit defines a setting. A single record contains the setting and all the signs, so it gives the parity on every subset of qubits. The next setting can depend on earlier records. This design requires no quantum memory across copies.
 
-Estimating the amount of correlation requires access to the joint entropy. Even with known marginals, states with different joint spectra can produce nearly identical data. Tomography also requires the eigenvectors. We compare the copy costs of all three tasks when each measurement returns one sign per qubit and the settings can depend on earlier records.
-
-\subsection{Main findings}
-Each register has $n$ qubits. We allow arbitrary mixed and entangled states with $I\le R$ for fixed $R>0$. Figure~\ref{fig:bases} bounds the liminf and limsup of the $n$th root of each copy cost.
+For two $n$-qubit registers, the quantum mutual information (QMI) $I(\rho)=\vN(\rho_A)+\vN(\rho_B)-\vN(\rho)$ measures their total correlation. An estimate accurate to less than $g/2$ can test independence against $I\ge g$. In turn, tomography to trace distance $o(1/n)$ gives vanishing QMI error by entropy continuity. Figure~\ref{fig:bases} compares the costs of solving each task directly on the class $I\le R$.
 
 \begin{center}
+\begin{minipage}{\linewidth}\centering
 \refstepcounter{figure}\label{fig:bases}
 \begin{tikzpicture}[x=4.4pt,y=1pt,font=\footnotesize,>=Stealth]
   \draw[black!70] (10,0)--(100,0);
@@ -46,24 +46,31 @@ Each register has $n$ qubits. We allow arbitrary mixed and entangled states with
   \draw[rust,fill=white] (100,35) circle(1.7pt);
   \node[left,rust] at (85,35) {Positive tolerance or $0<2\eps<R$};
 \end{tikzpicture}\par
-\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Copy bases per $n$-qubit register for $R>0.2$ and $0<g<\min\{R,g_*\}$, $g_*\approx 0.20225$. Interval endpoints are rounded outwards. The point $10$ refers to exact testing with maximally mixed marginals. The open endpoint at $100$ denotes a strict bound for each fixed choice of parameters. See Table~\ref{tab:bases} for the inequalities.}
+\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Copy bases per $n$-qubit register for $R>0.2$ and $0<g<\min\{R,g_*\}$, $g_*\approx 0.20225$. The solid bars show exact testing and estimation to $0.1$ bit. The dashed interval covers tolerant testing and estimation to any fixed $0<\eps<R/2$, with $100$ excluded. The point $10$ assumes maximally mixed marginals. Endpoints are rounded outwards (Table~\ref{tab:bases}).}
+\end{minipage}
 \end{center}
 
-A quadratic test comparing the original and recombined records has upper base at most $12$ under an exact null. If the null allows even a small fixed positive QMI, the reference distribution can already differ from the input. The resulting lower base exceeds $85.72044$, the same lower bound as for estimation at every nontrivial fixed accuracy. At $0.1$ bit, estimation has upper base below $94.63727$, compared with $100$ for reconstruction to sufficiently small fixed trace distance.
+\subsection{Main findings}
+At $I=0$ the joint state is $\rho_A\otimes\rho_B$. Pairing the $A$ outcomes of one copy with the $B$ outcomes of an independent copy measured in the same setting samples the product of the two marginals. Under independence this preserves the joint law. The variance of the comparison depends on the marginals, and even known nonuniform marginals can raise the testing cost.
 
-The estimation bound is information-theoretic. The measurements are independent and uniform, but the classical decision rule may require a linear program of doubly exponential size. The lower bound allows the most general adaptive choice of settings between copies. The source and numerical scripts are available at \codesource.
+A positive tolerance changes what a test must accept. The original and recombined laws may now differ under either hypothesis. A lower bound comes from two ensembles whose joint entropies differ while their adaptive measurement records have nearly identical laws. The same ensembles bound the accuracy of any QMI estimator.
+
+The joint entropy depends only on the spectrum. We estimate it through a few moments of a scalar measure constructed from the state and a preliminary estimate. The measurements use independent uniform settings. The classical decision rule can require a linear program with doubly exponentially many variables. The source is at \codesource.
 
 \subsection{Related work}
+Table~\ref{tab:related} gives earlier copy bounds for two $n$-qubit registers.
+
 \para{Pauli tomography and mixedness}
-The local shadow of \citet{hkp} reconstructs every compatible parity from one record. For $m$ qubits the tomography bounds of \citet{paulitomo,tomo} give a copy cost of $10^m$ up to polynomial factors, with a lower bound covering single-qubit measurements. With $m=2n$, the base per register is $100$. We prove a matching lower bound on the smaller class with bounded QMI and maximally mixed marginals. Testing the maximally mixed state using local Pauli measurements has cost $10^{m/2}$ up to polynomial factors \cite{mixed}. A two-outcome measurement of a Pauli word, as in \citet{yu}, returns a single parity.
+The local shadow of \citet{hkp} uses all compatible parities in a record. A Pauli word measurement as in \citet{yu} returns one parity. For full records, \citet{paulitomo,tomo} give bounds for tomography and \citet{mixed} for mixedness testing. We show that the tomography lower bound persists under the QMI cap even with known maximally mixed marginals.
 
 \para{Independence and mutual information}
-Recombination of outcomes appears in the trace-distance test of \citet[Algorithm~5]{yuind}. \citet{fidelity} study adaptive tests with a fidelity gap and general single-copy measurements. For a QMI gap, \citet{fla} use collective measurements and quantum $\chi^2$ tomography. In that setting \citet{svet} obtains nearly matching bounds. Here the unknown product law affects the variance of each parity statistic. We estimate this variance before allocating copies and show that nonuniform marginals can raise the testing base even when disclosed in advance.
+\citet[Algorithm~5]{yuind} uses recombination for a trace-distance test. \citet{fidelity} study a fidelity gap with general single-copy measurements. For QMI testing with collective measurements, \citet{fla} use quantum $\chi^2$ tomography and \citet{svet} obtains nearly matching bounds.
 
 \para{Entropy estimation}
-Under collective access, \citet{wang} combines moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies a fixed rank-one measurement repeated independently. In our experiment the controller can change settings as it learns about the state. We therefore bound the information in an entire adaptive transcript. For the upper bound we exploit the covariance of the local Pauli measurement to estimate a small number of spectral moments.
+Under collective access, \citet{wang} combines moment matching with Haar randomization and \citet{cgw} control the variance of polynomial estimators. \citet{song} studies repetitions of a fixed rank-one measurement. Here the choice of setting can change after every copy, so the lower bound must control the entire adaptive transcript.
 
 \begin{center}\small
+\refstepcounter{table}\label{tab:related}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
 Problem & Measurement model & Copies for two $n$-qubit registers\\
@@ -75,8 +82,11 @@ Entropy estimation \cite{wang,cgw} & Collective & $\Theta(16^n/n^4)$\\
 \bottomrule
 \end{tabular*}\par
 \smallskip
-\parbox{0.98\linewidth}{\footnotesize The first three rows omit polynomial factors in $n$. Collective QMI testing assumes a sufficiently small fixed gap. The entropy bound is for fixed error in dimension $D=4^n$, with $D^2/\log^4 D=\Theta(16^n/n^4)$.}
+\parbox{0.98\linewidth}{\footnotesize\textbf{Table \thetable.} Prior copy bounds by measurement model. The first three rows omit polynomial factors in $n$. The collective QMI rate assumes a sufficiently small fixed gap. The entropy bound is for fixed error in dimension $4^n$.}
 \end{center}
+
+\para{Organization}
+Sections~\ref{sec:model} and~\ref{sec:results} define the experiment and state the results. Figure~\ref{fig:proofs} maps the proofs. Sections~\ref{sec:hard} and~\ref{sec:easier} outline the estimation bounds. Section~\ref{sec:disc} gives open problems, and Appendices~\ref{app:test}--\ref{app:cert} contain the proofs.
 
 \section{Problem formulation}\label{sec:model}
 Let $\rho=\rho_{AB}$ be a density matrix on $(\mathbb C^2)^{\otimes n}\otimes(\mathbb C^2)^{\otimes n}$, with $m=2n$ and $D=2^m$. We impose no assumptions on rank, the marginals, separability or the preparation of $\rho$.
@@ -89,7 +99,7 @@ Write $\vN(\rho)=-\Tr\rho\log_2\rho$, with $0\log_2 0=0$. The mutual information
 For a fixed finite $R>0$, the parameter class is $\mathcal D_n(R)=\{\rho:I(\rho)\le R\}$.
 \end{definition}
 
-Entropies and accuracy parameters are in bits unless specified otherwise. We write $\log$ for the natural logarithm.
+Entropies and accuracy parameters are in bits unless specified otherwise. We use $\log$ for the natural logarithm, $\Id$ for the identity and $\mathbf1_E$ for the indicator of $E$.
 
 \begin{definition}[Adaptive local Pauli measurements]\label{def:experiment}
 A \emph{copy} is an independent preparation of $\rho$. A \emph{shot} measures one copy. Given the previous records and private randomness, the controller chooses a \emph{setting} $\theta\in\{X,\pauliy,Z\}^{m}$ and receives an \emph{outcome} $z\in\{-1,1\}^m$ with law
@@ -130,6 +140,7 @@ Notation & Convention throughout the paper\\
 \midrule
 $n,\ m=2n,\ D=2^m$ & Qubits per register, total qubits and joint dimension\\
 $T=D\rho,\ \tr=\Tr/D$ & Rescaled state and normalized trace on the joint space\\
+$\|A\|_{r,\tr}=(\tr|A|^r)^{1/r},\ \on A$ & Normalized Schatten $r$-norm and operator norm\\
 $\vN,\ \sN=(\log 2)\vN$ & Von Neumann entropy in bits and in nats, respectively\\
 $R,\ g,\ \eta,\ \eps,\ \xi$ & QMI cap, alternative threshold, tolerance, error, trace radius\\
 $\theta,\ z,\ (\theta,z)$ & Setting, outcome and record of one shot\\
@@ -158,8 +169,8 @@ The estimation and tomography lower bounds hold for adaptive settings even when 
 
 The lower bound $\rate$ is common to all fixed $0<\eps<R/2$. The upper bound depends on $\eps$. For any odd $k\ge5$ satisfying
 \begin{equation}\label{eq:kbound}
- \frac{2}{(k-1)k}+\tfrac12 3^{2-k}+3^{1-k}
-   +\sum_{j=2}^{k-1}\frac{4\,3^{j-k}}{j(j^2-1)}<\eps\log2 ,
+ \frac{2}{(k-1)k}+\tfrac12\cdot3^{2-k}+3^{1-k}
+   +\sum_{j=2}^{k-1}\frac{4\cdot3^{j-k}}{j(j^2-1)}<\eps\log2 ,
 \end{equation}
 one can take the upper base $100\exp(-0.002/k^2)$. Such a $k$ always exists. The bound at $0.1$ bit follows from an estimate of the third posterior moment.
 
@@ -236,7 +247,7 @@ Threshold an estimate at $(g+\eta)/2$. Any error strictly below $(g-\eta)/2$ suf
 For $R=0.3$ and $g=0.25$ bit, Theorem~\ref{th:test} gives upper base $12$ at $\eta=0$. With the same alternative and $\eta=0.001$ bit, Corollary~\ref{cor:tol} gives lower base above $85.72044$.
 
 \subsection{Proof structure}
-Figure~\ref{fig:proofs} traces the dependencies of the two estimation bounds. The degree of the entropy approximation determines which posterior moment is needed.
+The top row of Figure~\ref{fig:proofs} gives the estimation lower bound. The middle row uses the third posterior moment at $0.1$ bit and higher odd moments for arbitrary fixed accuracy. The bottom row combines the minimax estimate of the joint entropy with the two marginal entropies obtained by tomography.
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
@@ -250,14 +261,14 @@ Figure~\ref{fig:proofs} traces the dependencies of the two estimation bounds. Th
 \node[box] (k) at (153,-55) {Cubic estimate\\Sections~\ref{d:process}--\ref{d:iteration}};
 \node[box] (f) at (153,-101) {Higher odd moments\\Section~\ref{f:odd}};
 \node[box] (e) at (306,-78) {Entropy approximation\\Sections~\ref{e:measure}--\ref{e:poly}};
-\node[box] (a) at (0,-154) {Tomography\\Section~\ref{a:tomo}};
-\node[box] (m) at (153,-154) {Marginal entropies\\Section~\ref{e:qmi}};
-\node[box,draw=teal] (u) at (306,-154) {QMI upper bound\\Sections~\ref{e:lp}--\ref{e:qmi}};
+\node[box] (a) at (0,-154) {Shadow tomography\\Section~\ref{a:tomo}};
+\node[box,draw=teal] (u) at (153,-154) {QMI upper bound\\Section~\ref{e:qmi}};
+\node[box] (m) at (306,-154) {Minimax estimator\\Section~\ref{e:lp}};
 \draw[arr] (d.east)--(k.west);\draw[arr] (d.east)--(f.west);
 \draw[arr] (k.east)--(e.west);\draw[arr] (f.east)--(e.west);
-\draw[arr] (e)--(u);\draw[arr] (a)--(m);\draw[arr] (m)--(u);
+\draw[arr] (e)--(m);\draw[arr] (a)--(u);\draw[arr] (m)--(u);
 \end{tikzpicture}\par\vspace{5pt}
-\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Dependencies for Theorem~\ref{th:main}. The cubic route gives the bound at $0.1$ bit. Exact testing uses Sections~\ref{a:1}--\ref{a:9}.}
+\parbox{0.97\linewidth}{\footnotesize\textbf{Figure \thefigure.} Proof of Theorem~\ref{th:main} for QMI estimation. Sections~\ref{a:1}--\ref{a:9} cover exact testing.}
 \end{minipage}
 \end{center}
 
@@ -290,7 +301,7 @@ To remove that signal, we allow a small number of additional entries at much lar
 \]
 The endpoint deficits still differ by $\log_2 B_*+O(1)$. Section~\ref{b:path} constructs the path by inverting a Vandermonde matrix. Here $\matchdeg$ is a fixed moment order chosen for the copy budget in Lemma~\ref{l:pair}.
 
-If the matrix were diagonal in a known product Pauli basis, one setting would sample its diagonal directly. We embed them in an ensemble of positive matrices, using Gaussian columns that are reused across many Pauli translates. For a translate $Q$ write $W_Q$ for the matrix of translated columns. The resulting sum
+If the matrix were diagonal in a known product Pauli basis, one setting would sample its diagonal directly. We embed these weights in an ensemble of positive matrices, using Gaussian columns that are reused across many Pauli translates. For a translate $Q$ write $W_Q$ for the matrix of translated columns. The resulting sum
 \[
              Z_c=\sum_{Q} W_Q\,\wtmat\, W_Q^\dagger,
              \qquad \wtmat=\diag(y_1,\ldots,y_d)
@@ -428,17 +439,22 @@ On a fine finite net of states, every prior admits a count rule with vanishing e
 Combining the joint estimate with the two marginal entropies completes Theorem~\ref{th:main}. The total budget is $7^m+2\lceil10^m e^{-\delta m}\rceil$, whose base per register is $100e^{-2\delta}$. The cubic and higher-degree bounds provide different positive choices of $\delta$.
 
 \section{Discussion and open problems}\label{sec:disc}
+The cost of learning correlations depends on which features of the state the data must resolve. Exact independence gives a product law that can be sampled directly. Even a small fixed tolerance admits pairs of ensembles whose entropy gap is difficult to detect. Yet enough spectral information to estimate QMI is available before the records suffice for full tomography.
+
 \para{Exponential base for QMI estimation}
-At $0.1$ bit, the lower and upper bounds on the base are $85.72044$ and $94.63727$. Existence of a limiting base remains open. In the lower bound the spectral cutoff, the number of initial labels and the number of syndrome spaces are linked. A higher cutoff reduces the information available in each setting but can increase the entropy cost of the positive correction. The upper bound treats the product of two noise matrices and the posterior covariance through individual estimates. A joint estimate could improve the exponent. It is also open whether independent uniform settings are optimal for estimation.
+At $0.1$ bit and $R>0.2$, the bounds leave an interval from $85.72044$ to $94.63727$. Even the existence of a limiting base remains open. Raising the Pauli weight cutoff hides more information in each setting but can increase the entropy cost of restoring positivity. The upper bound estimates the product of two noise matrices and the posterior covariance in successive steps. A joint estimate could narrow the interval. It is also open whether adaptation between copies can improve on independent uniform settings.
 
 \para{Dependence on the marginals}
-The norm $\pnorm{\cdot}$ controls the second moment of the quadratic statistic. For $0<g<\min\{R,g_*\}$ the exact base is $10K$ when $1\le K\le\sqrt{104}/10$. In this range of $g$ the unrestricted bounds are $10.217762$ and $12$. For the three-qubit block the inequality \eqref{a:eq6} is strict. Possible improvements include optimizing larger blocks and refining the allocation of settings for nonuniform products. A lower bound of comparable strength for $g\ge g_*$ would require an entropy gap beyond the range of the present construction.
+For $0<g<\min\{R,g_*\}$, the exact testing base grows as $10K$ on $1\le K\le\sqrt{104}/10$. With unrestricted marginals the bounds are $10.217762$ and $12$. The three-qubit block leaves slack in \eqref{a:eq6}. Larger blocks might improve the lower bound, while a finer allocation of copies among settings might reduce the upper bound. Extending the lower bound to $g\ge g_*$ would require a larger entropy gap than the present construction permits.
 
-\para{Vanishing errors and tolerances}
-The jump in the bounds between $\eta=0$ and fixed $\eta>0$ leaves open the transition scale for $\eta_n\downarrow0$. The proof chooses the column amplitudes and the error of the spectral approximation at fixed tolerance. The resulting constants can grow rapidly as the tolerance decreases. A related problem is the cost of vanishing additive error, for which the degree in \eqref{eq:kbound} would have to grow with $n$.
+\para{Vanishing tolerances and errors}
+The transition between exact and tolerant testing remains open when $\eta_n\downarrow0$. For estimation, the degree required by \eqref{eq:kbound} grows as $\eps$ decreases, so the resulting upper bound approaches $100$. It is unknown whether one base strictly below $100$ suffices for every fixed positive accuracy, or how the cost grows for $\eps_n\downarrow0$.
 
-\para{Computational complexity}
-The minimax estimator is specified by a finite linear program whose size can be doubly exponential in the number of qubits. It remains open whether the same copy bound can be achieved with processing time polynomial in the number of records. The bounds here concern protocols that retain the full sign string and adapt the settings between copies. The effect of adaptive axis selection within a copy on the cost of estimation remains to be quantified.
+\para{Classical computation}
+The minimax linear program can be doubly exponential in $n$. Can an estimator retain an exponential saving over tomography with processing time polynomial in the number of records?
+
+\para{Within-copy adaptivity}
+Our controller fixes all axes before observing the first sign on a copy. A sequential controller could use the signs already observed on that copy to choose the remaining axes. The effect of this additional information on the testing and estimation bases is open.
 
 \para{Acknowledgment}
 Astra 6.3 assisted with the mathematical derivations, numerical calculations and preparation of the manuscript.

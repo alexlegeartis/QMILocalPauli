@@ -169,7 +169,7 @@ uses $(x+y)/(3(1-x-y))<0.02$.
 
 To offset the second line of \eqref{eq:split15}, let $\mathcal J$
 now act on the coefficient arrays in the conjugation variable $Q$,
-as $3I/4$ minus the sum of all single-site letter shifts divided
+as $3\Id/4$ minus the sum of all single-site letter shifts divided
 by $4m$. Under the character transform it is multiplication by
 $w(P)/m$. Both $a$ and the translate by $\pauliy_* = \pauliy^{\otimes m}$ of
 $\mathcal T a$ lie in its spectral subspace $[p_*,1]$.
@@ -179,7 +179,7 @@ Write $P_{\rm low}$ for projection onto $w(Q)\le 0.16k$.
 With $q_0=\lfloor k/4\rfloor$,
 \begin{equation}\label{eq:low15}
  \|P_{\rm low}\mathbf1_{[p_*,1]}(\mathcal J)\|
- \le\frac{\|(\mathcal J-3I/4)^{q_0}P_{\rm low}\|}
+ \le\frac{\|(\mathcal J-3\Id/4)^{q_0}P_{\rm low}\|}
              {(p_*-3/4)^{q_0}}\le 0.692^{q_0}.
 \end{equation}
 Use adjoints and the spectral theorem for the first step. At each
@@ -274,7 +274,7 @@ For clarity, fix $U,V$ and $j=k+O(1)$ and sum $\chi(P,Q)$
 over the $n_{UV,j}$ words of weight $j$ disjoint from both labels.
 Draw $P$ by retaining each setting letter independently with
 probability $3/4$. The squared sum has expectation $n_{UV,j}$.
-The letter sum $3-4\mathbf1_{\{P_i\ne I\}}$ has mean
+The letter sum $3-4\mathbf1_{\{P_i\ne \Id\}}$ has mean
 zero and second moment three. Insert
 $\mathbf1_{\{\sigma(P)=\sigma(U+V)\}}$ by averaging characters of
 $S$. Each character in $S_\theta$ costs at most $n_{UV,j}$.
@@ -416,7 +416,7 @@ rotate the two Gaussian collections by their sum and difference
 divided by $\sqrt2$, and apply Jensen and the triangle inequality.
 This costs two and leaves the decoupled sum with an independent
 $Z'_V$ in place of each right $Z_V$. Divide $\wtmat$ by $A$ for the estimate.
-Put $L_{QU}=QJ_U$ and let $\mathcal R$ be the horizontal row with blocks
+Put $L_{QU}=QJ_U$ and let $\mathbf R$ be the horizontal row with blocks
 \[
        R_{QU}=\sum_V \overline{(D_Q)_{UV}} L_{QV} Z'_V(\wtmat/A).
 \]
@@ -426,14 +426,14 @@ $\Tr L_{QV}^\dagger L_{PV}=d_b\mathbf1_{P=Q}$ for near words.
 Its norm is at most $\max_Q\on{D_Q}^2\le1$.
 The vectorized covariance has norm at most $N_0/d_b$ by bounding
 the squared linear map on Frobenius inputs by the sum of the
-$\fr{D_Q}^2/d_b$. Thus $\on{\mathcal R}$ has bounded $L^{m^2}$ norm.
+$\fr{D_Q}^2/d_b$. Thus $\on{\mathbf R}$ has bounded $L^{m^2}$ norm.
 
 Condition on $Z'$ in $\sum_{Q,U}L_{QU} Z_U R_{QU}^\dagger$.
-Its right variance is $\mathcal R\mathcal R^\dagger$ by the same
+Its right variance is $\mathbf R\mathbf R^\dagger$ by the same
 trace orthogonality, and the vectorized covariance has norm at most
-$N_0\on{\mathcal R}^2/d_b$. The corresponding linear map
+$N_0\on{\mathbf R}^2/d_b$. The corresponding linear map
 takes Frobenius inputs $X_U$ to
-$d_b^{-1/2}[L_{QU}X_U]_{Q,U}\mathcal R^\dagger$, and the squared
+$d_b^{-1/2}[L_{QU}X_U]_{Q,U}\mathbf R^\dagger$, and the squared
 Frobenius norm of the horizontal row is at most
 $N_0\sum_U\fr{X_U}^2$.
 The left variance is
@@ -471,8 +471,10 @@ variances by one, since one denominator costs at most $m^4$.
 Here we may lose a factor $C m^2$ in $L^{m^2}$ norm. To verify this,
 decouple as above, and use the elementary Gaussian series bound
 $C m\sigma$ twice, first conditionally and then on the resulting
-block row and column. The four resulting norms for a series
-$\sum_{ij}\gamma_i \gamma_j' M_{ij}$ are those of
+block row and column. Write the decoupled series as
+$\sum_{ij}\gamma_i\gamma'_j M_{ij}$, where the two families
+$(\gamma_i)_i$ and $(\gamma'_j)_j$ consist of mutually independent
+standard complex Gaussian variables. The four resulting operator norms are those of
 $(\sum M_{ij} M_{ij}^\dagger)^{1/2}$,
 $(\sum M_{ij}^\dagger M_{ij})^{1/2}$ and the two block matrices
 $[M_{ij}]_{ij},[M_{ij}]_{ji}$ (interchange only the block indices).
