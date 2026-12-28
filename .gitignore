@@ -1,0 +1,11 @@
+/build/
+__pycache__/
+*.pyc
+.venv/
+/local-checks.txt
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
