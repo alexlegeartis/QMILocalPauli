@@ -7,15 +7,13 @@ with Local Pauli Measurements\par}
 {\large Alexey Kravatskiy\par}
 \end{center}
 \begin{abstract}
-With collective measurements on two $n$-qubit registers, estimating quantum mutual information $I$ costs $\Theta(16^n/n^4)$ copies at small fixed error, compared with $\Theta(16^n)$ for tomography. With local Pauli measurements the saving is exponential.
+For two $n$-qubit registers, estimating quantum mutual information (QMI) to within any fixed $\eps>0$ bits requires exponentially more copies than testing independence and exponentially fewer than reconstructing the joint state. We prove this hierarchy for arbitrary quantum states under local Pauli measurements, even when the choice of measurement axes can depend on all previous outcomes.
 
-We allow adaptive settings between copies and record every outcome. The lower and upper bases are the liminf and limsup of the $n$th root of the minimax copy count. Upper bounds require no cap on $I$. Lower bounds hold even for $I\le R$ with fixed $R>0$ in the ranges below.
+For example, estimating QMI to within $0.1$ bit requires between $85.72044^n$ and $94.63727^n$ copies in the worst case for all sufficiently large $n$. Tomography to small fixed trace distance requires $100^{n+o(n)}$ copies. With collective measurements, estimating QMI saves only a factor of order $n^4$ over tomography at small fixed errors.
 
-For fixed error $0<\eps<R/2$, both estimation bases lie in $(85.72044,100)$. At $0.1$ bit the upper base is below $94.63727$. Tomography has base $100$ at small fixed trace distance.
+The cost of testing depends sharply on how much correlation the null hypothesis allows. Write $I$ for QMI in bits. For any fixed $g>0$, testing $I=0$ against $I\ge g$ takes at most $12^{n+o(n)}$ copies. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the required number of copies above $85.72044^n$ for all sufficiently large $n$. Both exponential gaps in the hierarchy persist under any fixed bound $I\le R$ with $R>\max\{2\eps,g\}$.
 
-Testing $I=0$ against $I\ge g$ for fixed $0<g<R$ has upper base at most $12$. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the lower base above $85.72044$. For $g<g_*=(5/6)\log_2 e-1\approx0.20225$ bits, exact testing has lower base above $10.217762$. In this range, bounding the product of the marginal weighted Pauli norms by $K^n$ gives exact base $10K$ for $1\le K\le\sqrt{1.04}$, even with known marginals.
-
-For estimation we use moment matching and Pauli weight filtering in the lower bound, and posterior moment estimates with independent uniform settings in the upper bound.
+The estimation lower bound combines moment matching with an analysis of the full sequence of adaptive measurements. For the upper bound, we choose the Pauli axes independently and uniformly and use positivity of the state to control posterior moments.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}

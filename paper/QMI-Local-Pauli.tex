@@ -123,15 +123,13 @@ with Local Pauli Measurements\par}
 {\large Alexey Kravatskiy\par}
 \end{center}
 \begin{abstract}
-With collective measurements on two $n$-qubit registers, estimating quantum mutual information $I$ costs $\Theta(16^n/n^4)$ copies at small fixed error, compared with $\Theta(16^n)$ for tomography. With local Pauli measurements the saving is exponential.
+For two $n$-qubit registers, estimating quantum mutual information (QMI) to within any fixed $\eps>0$ bits requires exponentially more copies than testing independence and exponentially fewer than reconstructing the joint state. We prove this hierarchy for arbitrary quantum states under local Pauli measurements, even when the choice of measurement axes can depend on all previous outcomes.
 
-We allow adaptive settings between copies and record every outcome. The lower and upper bases are the liminf and limsup of the $n$th root of the minimax copy count. Upper bounds require no cap on $I$. Lower bounds hold even for $I\le R$ with fixed $R>0$ in the ranges below.
+For example, estimating QMI to within $0.1$ bit requires between $85.72044^n$ and $94.63727^n$ copies in the worst case for all sufficiently large $n$. Tomography to small fixed trace distance requires $100^{n+o(n)}$ copies. With collective measurements, estimating QMI saves only a factor of order $n^4$ over tomography at small fixed errors.
 
-For fixed error $0<\eps<R/2$, both estimation bases lie in $(85.72044,100)$. At $0.1$ bit the upper base is below $94.63727$. Tomography has base $100$ at small fixed trace distance.
+The cost of testing depends sharply on how much correlation the null hypothesis allows. Write $I$ for QMI in bits. For any fixed $g>0$, testing $I=0$ against $I\ge g$ takes at most $12^{n+o(n)}$ copies. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the required number of copies above $85.72044^n$ for all sufficiently large $n$. Both exponential gaps in the hierarchy persist under any fixed bound $I\le R$ with $R>\max\{2\eps,g\}$.
 
-Testing $I=0$ against $I\ge g$ for fixed $0<g<R$ has upper base at most $12$. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the lower base above $85.72044$. For $g<g_*=(5/6)\log_2 e-1\approx0.20225$ bits, exact testing has lower base above $10.217762$. In this range, bounding the product of the marginal weighted Pauli norms by $K^n$ gives exact base $10K$ for $1\le K\le\sqrt{1.04}$, even with known marginals.
-
-For estimation we use moment matching and Pauli weight filtering in the lower bound, and posterior moment estimates with independent uniform settings in the upper bound.
+The estimation lower bound combines moment matching with an analysis of the full sequence of adaptive measurements. For the upper bound, we choose the Pauli axes independently and uniformly and use positivity of the state to control posterior moments.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -2073,7 +2071,11 @@ Write $\wh p$ for the empirical frequencies. By Bernstein's inequality and a uni
 \[
  |\wh p-p_T|\le (p_T+p_{\Id})/10
 \]
-except with probability at most $2\cdot6^m\exp[-c_1(7/6)^m]$ for an absolute $c_1>0$. Fit any $B_0\succeq0$, $\tr B_0=1$, satisfying the same inequalities in place of $T$, using $\Id$ if the feasible set is empty. On the displayed event, the true $T$ is feasible and $9p_T\le11p_{B_0}+2p_{\Id}$. Hence $B=(3B_0+\Id)/4$ satisfies \eqref{eq:guidefit}.
+except with probability at most $2\cdot6^m\exp[-c_1(7/6)^m]$ for an absolute $c_1>0$. Choose any $B_0\succeq0$ with $\tr B_0=1$ satisfying the same inequalities in place of $T$, or set $B_0=\Id$ if none exists. On this event $T$ is feasible. Applying the lower bound on $\wh p$ for $T$ and the upper bound for $B_0$ gives
+\[
+  9p_T\le 10\wh p+p_{\Id}\le 11p_{B_0}+2p_{\Id}.
+\]
+Hence $B=(3B_0+\Id)/4$ satisfies \eqref{eq:guidefit}.
 
 \stephead{2}{Centering without bias}
 The ordinary local shadow is $\Id_2+3z_i\sigma_{\theta_i}$. Its tensor product has expectation $T$ by the Pauli expansion. The correction $r_i\cdot\sigma-3r_{i,\theta_i}\sigma_{\theta_i}$ is independent of $z_i$ and averages to zero in $\theta_i$ at each fixed prefix. Remove the corrections in reverse site order inside the expectation. At step $i$ all later factors are ordinary shadows, hence independent of the recorded pair at $i$ as functions of the record. Summing over $z_i$ makes the joint law of the other outcomes independent of $\theta_i$, since the two measurement effects sum to identity. The correction therefore averages to zero even for an entangled input $T/D$ different from $B/D$. The vector part of $y_i$ has norm at most $3+2|r_i|\le5$ since the linear map $r\mapsto r-3r_{\theta_i}e_{\theta_i}$ has norm two.
