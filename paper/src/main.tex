@@ -447,7 +447,9 @@ Combining the joint estimate with the two marginal entropies completes Theorem~\
 \section{Discussion and open problems}\label{sec:disc}
 For unrestricted states and small fixed errors, collective measurements give QMI estimation and tomography the same exponential base $16$. With local Pauli measurements, estimating QMI requires exponentially fewer copies than tomography and exponentially more than testing exact independence. Even a small fixed tolerance in the null removes the low cost of exact testing. The marginals also matter, since some known nonuniform marginals make the test exponentially harder than maximally mixed ones.
 
-\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.65em,itemsep=8pt,parsep=4pt,topsep=9pt]
+For joint measurements on $n$ disjoint qubit pairs within each copy, \citet[Eq.~(8)]{chokim} bound the mean Frobenius error by $\sqrt{19^n/M}$ using five mutually unbiased bases per pair and $M$ copies divided equally among the $5^n$ settings. By $\norm{X}_1\le 2^n\fr{X}$ and Markov's inequality, tomography to trace distance $\xi$ takes $O(76^n/\xi^2)$ copies. For fixed $\eps>0$, entropy continuity~\cite{aud} allows $\xi=c_\eps/n$ for sufficiently small $c_\eps>0$. The resulting $O_\eps(n^2\,76^n)$ upper bound for QMI estimation is exponentially smaller than our local Pauli lower bound of $85.72044^n$.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.65em,itemsep=5pt,parsep=2pt,topsep=6pt]
 \item \textbf{Limiting bases and finite sample sizes.}
 At $\eps=0.1$ bit and $R>0.2$, both estimation bases lie between $85.72044$ and $94.63727$. Does $\est_n(\eps;R)^{1/n}$ converge? Raising the Pauli weight cutoff hides more information per setting but can increase the entropy cost of restoring positivity. A joint bound on the product of two noise matrices and the posterior covariance could improve the upper bound.
 
