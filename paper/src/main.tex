@@ -7,11 +7,11 @@ with Local Pauli Measurements\par}
 {\large Alexey Kravatskiy\par}
 \end{center}
 \begin{abstract}
-For two $n$-qubit registers, estimating quantum mutual information (QMI) to within any fixed $\eps>0$ bits requires exponentially more copies than testing independence and exponentially fewer than reconstructing the joint state. We prove this hierarchy for arbitrary quantum states under local Pauli measurements, even when the choice of measurement axes can depend on all previous outcomes.
+We show that, under local Pauli measurements, estimating the quantum mutual information (QMI) of two $n$-qubit registers requires exponentially more copies than testing their independence and exponentially fewer than reconstructing their joint state. The result holds for any fixed error tolerance $\eps>0$ in bits, even when the measurement axes for each copy depend on all previous outcomes.
 
-For example, estimating QMI to within $0.1$ bit requires between $85.72044^n$ and $94.63727^n$ copies in the worst case for all sufficiently large $n$. Tomography to small fixed trace distance requires $100^{n+o(n)}$ copies. With collective measurements, estimating QMI saves only a factor of order $n^4$ over tomography at small fixed errors.
+For example, estimating QMI to within $0.1$ bit requires between $85.72044^n$ and $94.63727^n$ copies in the worst case for all sufficiently large $n$. Tomography to small fixed trace distance requires $100^{n+o(n)}$ copies. By contrast, known bounds on entropy estimation and tomography imply that with collective measurements the saving is only a factor of order $n^4$ at small fixed errors.
 
-The cost of testing depends sharply on how much correlation the null hypothesis allows. Write $I$ for QMI in bits. For any fixed $g>0$, testing $I=0$ against $I\ge g$ takes at most $12^{n+o(n)}$ copies. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the required number of copies above $85.72044^n$ for all sufficiently large $n$. Both exponential gaps in the hierarchy persist under any fixed bound $I\le R$ with $R>\max\{2\eps,g\}$.
+Testing independence becomes exponentially harder when the null hypothesis allows even a small amount of correlation. Write $I$ for QMI in bits. For any fixed $g>0$, testing $I=0$ against $I\ge g$ takes at most $12^{n+o(n)}$ copies. Replacing $I=0$ by $I\le\eta$ for any fixed $0<\eta<g$ raises the required number of copies above $85.72044^n$ for all sufficiently large $n$. These exponential gaps persist even under a fixed cap $I\le R$ with $R>\max\{2\eps,g\}$.
 
 The estimation lower bound combines moment matching with an analysis of the full sequence of adaptive measurements. For the upper bound, we choose the Pauli axes independently and uniformly and use positivity of the state to control posterior moments.
 \end{abstract}
