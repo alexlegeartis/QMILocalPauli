@@ -1,0 +1,172 @@
+\Needspace{10\baselineskip}
+\section{Entropy estimation and minimax risk}\label{app:est}
+\proofintro{Given the Gaussian observations and the posterior bounds from Appendix~\ref{app:moments} or Section~\ref{f:odd}, we express the entropy remainder as a scalar integral and estimate its moments. A finite minimax argument converts the resulting prior-dependent risk bounds to a count rule valid for every state. This proves the estimation upper bound of Theorem~\ref{th:main}.}
+
+\Needspace{7\baselineskip}
+\subsection{Integral representation of relative entropy}\label{e:measure}
+We work in nats until the final conversion. In the cubic case choose $t$ uniformly in $[1/4,1/2]$ and use $U$ from Section~\ref{d:iteration}. In the general fixed-degree case of Appendix~\ref{app:cert} use $U=\Id+V$ and the same time interval. In both cases $U\succeq\Id+V$, $\tr U\le C_0$ with fixed $C_0$ and $U$ known by $t$. Choose $0<\gamma_0<1/2$, $\gamma=\gamma_0/C_0$.
+
+We use a scalar measure to avoid a direct polynomial approximation in the full spectral range of the state. This is the trace-positive-part representation of relative entropy, closely related to the integral formulas of \cite{frenkel}. We prove the identity needed here.
+
+For the pilot of length $t$ let
+\[
+ R_1=\gamma U,\quad C=P_t+R_1,\quad \Delta=\Delta_t,\quad
+ K_s=(C+s\Id)^{-1/2}\Delta(C+s\Id)^{-1/2},\qquad s\ge0 .
+\]
+Then $C\succeq\gamma\Id$ and $C+\Delta=T+R_1\succeq\gamma\Id$ for every input, including a rank-deficient $T$. Write $c_*=\tr C=1+\tr R_1\le1+2\gamma_0$.
+Define the convex function $h(a)=\tr(\Delta-a C)_+$ for real $a$. Convexity follows by maximizing $\tr B(\Delta-a C)$ over $0\preceq B\preceq\Id$. Its distributional second derivative $\nu=h''$ is a finite positive measure. We have
+\[
+ h(a)=\int(y-a)_+\,\dd\nu(y),\quad \nu(\mathbb R)=c_*,\quad
+ \int y\,\dd\nu(y)=0,\qquad \operatorname{supp}\nu\subset[-1,\infty).
+\]
+The support and the two moments follow from the tails of the convex function. In fact, $h$ vanishes for sufficiently large $a$, and equals $-a c_*$ on $a\le-1$ since $\tr\Delta=0$. Integrating $h''$ recovers the stated representation. The measure has compact support for fixed matrices. It need not have unit mass.
+
+\begin{lemma}[Resolvent identities for the spectral moments]\label{lem:measure}
+Put $\phi(y)=(1+y)\log(1+y)-y$ and $M_j=\int y^j\,\dd\nu(y)$. Then
+\begin{align}
+ M_j&=(j-1)\int_0^\infty\tr K_s^j\,\dd s \quad (j\ge2), \label{eq:mom}\\
+ \int\phi(y)\,\dd\nu(y)
+ &=\tr[(C+\Delta)\log(C+\Delta)-C\log C-\Delta\log C].\label{eq:hock}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $z>0$ the inertia law under congruence gives
+\[
+ \int_0^\infty\tr\Id_{\{\pm K_s>z\}}\,\dd s
+ =\tr(\pm\Delta/z-C)_+
+ =\int(\pm y/z-1)_+\,\dd\nu(y).
+\]
+For the negative sign use $\tr(-\Delta-zC)_+=h(-z)-zc_*$. The last expression equals $\int\int_0^1\Id_{\{\pm ry>z\}}r^{-2}\,\dd r\,\dd\nu(y)$. Equality of the two tail measures away from zero therefore gives
+\[
+ \int_0^\infty\tr f(K_s)\,\dd s
+ =\int\int_0^1 f(ry)r^{-2}\,\dd r\,\dd\nu(y)
+\]
+for the powers $j\ge2$ and for $f(y)=y-\log(1+y)$. They vanish to second order at zero, and here the spectral support lies strictly above $-1$ for each fixed pair. For powers this gives \eqref{eq:mom}. For the latter function the inner integral equals $\phi(y)$ by differentiation in $y$. To identify the left side, replace $\Delta$ by $v\Delta$, $0\le v\le1$. Differentiating the integral gives
+\[
+ \int_0^\infty\tr[\Delta((C+s\Id)^{-1}-(C+v\Delta+s\Id)^{-1})]\,\dd s
+ =\tr[\Delta(\log(C+v\Delta)-\log C)].
+\]
+The integrand is bounded at zero and decays as $s^{-2}$ uniformly in $v$ for each pair. The derivative agrees with that of the right side of \eqref{eq:hock} since $\tr\Delta=0$, and both sides vanish at $v=0$.
+\end{proof}
+
+Define the known affine expression, as a function of $T$,
+\[
+   A_0(T)=\log D-\tr(T\log C)-\tr[R_1(\log C-\log R_1)] .
+\]
+For the true entropy $\sN(\rho)=\log D-\tr(T\log T)$ in nats, \eqref{eq:hock} implies
+\begin{equation}\label{eq:regular}
+ 0\le \sN(\rho)-\left(A_0(T)-\int\phi\,\dd\nu\right)
+ \le b_{\gamma_0}=(1+2\gamma_0)\log(1+2\gamma_0)-2\gamma_0\log(2\gamma_0).
+\end{equation}
+The regularization error is $\tr[(T+R_1)\log(T+R_1)-T\log T-R_1\log R_1]$. Apply concavity and the entropy upper bound for a binary mixture of the density matrices $T/D$ and $R_1/(D\tr R_1)$, with relative masses $1$ and $\tr R_1\le2\gamma_0$. This regularization costs a dimension-independent amount.
+
+\Needspace{7\baselineskip}
+\subsection{Bounds on absolute moments and trace estimation}\label{e:transfer}
+Denote the degree by $k$. The two regimes we will use are
+\[
+ \begin{array}{c|cc}
+ &\delta&\lambda\\\hline
+ k=3&0.027559407&0.1\\
+ k\ge5\text{ fixed and odd}&0.001/k^2&0.003/k .
+ \end{array}
+\]
+In \eqref{eq:exp} use the indicated $\delta$. We claim
+\begin{equation}\label{eq:absolute}
+ \EE |M_k|=o(1),
+ \qquad A_0(T),M_2,\ldots,M_{k-1}
+ \ \text{admit estimates with mean absolute error }o(1).
+\end{equation}
+The expectations include all data, the state under the prior and the uniform time. All errors are uniform in the restricted prior and guide.
+
+For each $s\ge0$ put $S_s=(1+s)^{1/4}(\Id+V+s\Id)^{-1/2}$,
+$H_s=(C+s\Id)^{-1/2}$, $B_s=H_sS_s^{-1}$, and $x_u=S_s\Delta_u S_s$. Then $\on{B_s}^2\le w_s=\gamma^{-1}(1+s)^{-1/2}$ by inverse order. For $u\in[1/4,1]$ and any fixed $b\ge1$,
+\begin{equation}\label{eq:op}
+ \|\on{x_u}\|_{L^b}\lesssim_*\sqrt\tau,\qquad
+ \|\on{S_s G S_s}\|_{L^b}\lesssim_*1,\qquad G\sim\mathcal N(0,\Gamma).
+\end{equation}
+The Gaussian part of \eqref{eq:op} follows from $\EE G^2=V$ and
+\[
+      \EE(S_s G S_s)^2\preceq\on{S_s}^2 S_s V S_s\preceq\Id.
+\] The matrix Gaussian tail bound \cite{tropp} gives the second estimate. Subtract the posterior mean from $T-Z_u/u$ and apply conditional Jensen to get the first. Both estimates hold also for $b=m^2$ at polynomial cost, by integrating the same tail. Thus the scaled norms can be truncated at a polynomial threshold with failure $e^{-\Omega(m^2)}$.
+
+\paragraph{Trace estimates from independent increments.}
+On a fresh interval of length $h=e^{-\lambda m}$ after $t$, take $j$ disjoint equal increments of $Z$, divided by their length. These are $\widetilde T_i=T+\sqrt{j\tau/h}\,G_i$ with independent centered Gaussians of covariance $\Gamma$ given $(T,\Ft)$. Use the real part of the trace of the ordered product of $H_s(\widetilde T_i-P_t)H_s$ to estimate $\tr K_s^j$. Conditional unbiasedness follows by multilinearity. Its unconditional root mean square error is bounded by
+\begin{equation}\label{eq:traceerror}
+ \poly(m)\frac{w_s^{j-1}}{\gamma+s}
+   \exp\{m[\log(0.4)+j(\delta+\lambda)]/2\}\qquad(2\le j\le k).
+\end{equation}
+Expand around the true factors and condition on all but one participating noise, given $T,\Ft$. Cycle its slot to the front and use $\EE|\tr(A G)|^2\le(0.4)^m\hs A^2$ by \eqref{eq:guidemom}. The two adjacent inverse square roots cost $(\gamma+s)^{-1}$ and each other slot costs at most a polynomial times $w_s\sqrt{\tau/h}$ in fixed operator-norm moments by \eqref{eq:op}. Apply H\"older and sum the bounded number of terms. The bound is integrable even for $j=2$ and exponentially small. For the actual estimates of the lower moments use the first $j$ of $k$ equal increments from $[3/4,1]$, replacing $\lambda$ by zero in the bound. Integrate as in \eqref{eq:mom}. For the linear term use the first increment and $\on{\log C}=O_\gamma(1+m)$.
+
+\paragraph{Absolute error for the highest moment.}
+Put $u=t+h$. The short-interval trace estimate is measurable at $u$. By conditional Jensen the mean absolute deviation of $\tr K_s^k$ from its conditional mean at $u$ is at most twice \eqref{eq:traceerror}. Inside that mean replace $\Delta_t$ by $\Delta_u$, keeping $C$ fixed. Martingale orthogonality gives $\av{\hs{P_u-P_t}^2}\le16h\tau$ since the integral of the risk difference telescopes, and the mean-square risk at time $t$ is at most $\tau\tr V/t$ by comparison to $Z_t/t$. Telescoping the product and using \eqref{eq:op} on all other factors costs at most
+\[
+ \poly(m)w_s^k e^{(k\delta-\lambda)m/2}
+\]
+in averaged absolute error. This integrates to $o(1)$ in both regimes.
+
+For $k=3$ write $Q=H_s^2$ and $L=U^{-1/2}$. The remaining trace equals that of
+\[
+  (\Delta_u L)(L^{-1}QL^{-1})(L\Delta_u)(Q L^{-1})(L\Delta_u)Q .
+\]
+The three intervening operator norms are at most $\gamma^{-1}$,
+$\gamma^{-1/2}(\gamma+s)^{-1/2}$ and $(\gamma+s)^{-1}$ by $Q\preceq\gamma^{-1}U^{-1}$. Apply Proposition~\ref{p:cubic} with $\xi=0$ on $[1/4,3/4]$, setting the contractions to zero outside the shifted interval and using $C=P_{u-h}+\gamma U$ inside. After conditioning at $u$ this gives the integrable bound
+$\poly(m)e^{-m\eta/2}\gamma^{-3/2}(\gamma+s)^{-3/2}$ on the averaged absolute conditional trace. For $k\ge5$ use Lemma~\ref{l:odd} below at time $u$ with $B_s/\sqrt{w_s}$ fixed from $t$. The resulting estimate also integrates, since the prefactor is $w_s^k$. This proves \eqref{eq:absolute}.
+
+\Needspace{7\baselineskip}
+\subsection{Polynomial approximation of the entropy integrand}\label{e:poly}
+In both cases we give a polynomial $P$ of degree at most $k-1$ and a number $a$ with
+\begin{equation}\label{eq:approx}
+ \left|\int(\phi-P)\,\dd\nu\right|\le c_* a + C_k|M_k|.
+\end{equation}
+The higher-degree certificate is given in Appendix~\ref{app:cert}.
+
+\paragraph{Quadratic approximation.}
+For $k=3$ take $z=3/4$, $q=\operatorname{arctanh}(z)/(2z)=\log(7)/3$, and set
+\[
+ l=\tfrac12(\phi(z)+\phi(-z))-qz^2,\quad
+ u=q-1-\log q,\qquad P(y)=\tfrac12(l+u)+qy^2 .
+\]
+Then \eqref{eq:approx} holds with $a=(u-l)/2<0.06501$ nats. To prove this let $L$ be the cubic Hermite interpolant of $\phi$ matching values and derivatives at $\pm z$. The fourth derivative $2/(1+y)^3$ is positive, so $L\le\phi$ on $[-1,\infty)$ by the interpolation remainder and continuity. Subtract the two derivative equations to see that its quadratic coefficient is $q$, and average the values to get the constant $l$. The quadratic
+\[
+                 U_0(y)=1+(1+y)(-\log q-2)+q(1+y)^2
+\]
+is the interpolant at $-1$ and the double node $1/q-1$. Since $\phi'''(y)<0$, it majorizes $\phi$ on the same interval. One may approach $-1$ by interior nodes and then take the limit. Its constant coefficient is $u$. Integrating, the linear terms vanish by $M_1=0$ and the only remaining discrepancy beyond the constant half-gap comes from the cubic coefficient of $L$. This proves the claim.
+
+
+\Needspace{7\baselineskip}
+\subsection{Minimax estimator on the count space}\label{e:lp}
+For the chosen certificate pick a small fixed $\gamma_0$ and a rational $a_0$ such that
+\[
+  (1+2\gamma_0)a+b_{\gamma_0}/2<a_0<\eps\log2.
+\]
+For $k=3$ and $\eps\ge0.1$ one may use $\gamma_0=10^{-5}$, $a_0=0.066$, since the left side is less than $0.06512$. Write $P(y)=\sum_j p_j y^j$. With the estimates above, clip to $[0,\log D]$ the expression
+\begin{equation}\label{eq:estimate}
+ \widehat A_0-p_0 M_0-\sum_{j=2}^{k-1}p_j\widehat M_j+b_{\gamma_0}/2 .
+\end{equation}
+The first moment vanishes. Equations \eqref{eq:regular}, \eqref{eq:absolute} and \eqref{eq:approx} imply expected loss $o(1)$ for $\ell(v,s)=(|v-s|-a_0)_+$ with $s=\sN(\rho)$. The bound transfers to the actual records by Lemma~\ref{lem:gaussguide} and the restriction argument there, since the loss is bounded by $m$. This construction has used a prior.
+Take $M=7^m+2N$ independent uniform records, including the pilot. Their distribution given a state is independent of the prior. Average out all auxiliary randomness given the full list and then average over permutations of that list. Convexity ensures no increase in risk. The resulting rule depends only on the vector of counts of the $6^m$ possible records. A prior is unnecessary in the following algorithm.
+
+\begin{enumerate}
+\item Choose a finite trace-distance net of radius $M^{-3}$ for all density matrices. For example, round each real and imaginary entry of a matrix $A$ of Frobenius norm one on a mesh of width $1/(10D M^3)$ in $[-1,1]$. Enumerate these rational matrices $B'\ne0$ and use $B'B'^\dagger/\Tr(B'B'^\dagger)$. Taking $A=\sqrt\rho$, normalizing the rounded matrix costs at most twice the Frobenius error. Trace distance is at most this normalized error by the two-factor Schatten inequality.
+\item For each net state $\sigma$ compute its entropy $\sN(\sigma)$ to within $M^{-1}$ by a rational number $\widetilde s_\sigma$. The eigenvalues of a rational Hermitian matrix can be isolated to arbitrary precision, and $x\log x$ extends continuously at zero. For each count vector $a$ summing to $M$, compute the rational multinomial probability $\pi_\sigma(a)$ from the product Pauli projectors, which have rational real and imaginary entries.
+\item Use variables $0\le v_a\le m$ and $w_{\sigma,a}\ge0$. Minimize $z$ subject to
+\[
+   w_{\sigma,a}\ge \pm(v_a-\widetilde s_\sigma)-a_0,\qquad
+   \sum_a \pi_\sigma(a) w_{\sigma,a}\le z
+       \quad\text{for each }\sigma .
+\]
+Use any optimal solution and return $v_a$ on the observed count vector. Here the two signs give two inequalities, and the same output vector is used for every net state. The loose rational bound $m\ge\log D$ avoids an irrational constraint.
+\end{enumerate}
+
+To verify the quantifiers, every probability vector on the finite net is a prior handled above. Against each such vector, some count rule has loss $o(1)$ with a common bound. Approximation of entropies adds at most $M^{-1}$. Finite convex minimax \cite{sion} on the count-rule cube and the probability simplex therefore bounds the displayed minimum by the same quantity. For an arbitrary true state, the net approximation changes the count law in total variation by at most $M\cdot M^{-3}$ by tensor telescoping and measurement contraction. The loss is at most $m+1$ and is Lipschitz in its entropy argument. Entropy continuity bounds the change in nats by $M^{-3}\log D+h_e(M^{-3})$ where $h_e$ is binary entropy in nats. Consequently
+\[
+     \sup_{\rho}\EE_\rho\ell(v_a,\sN(\rho))=o(1).
+\]
+This construction gives a single finite rule at each dimension. The number of net points and count vectors can be doubly exponential in $m$. No polynomial-time guarantee is implied.
+
+\Needspace{7\baselineskip}
+\subsection{Estimation of mutual information}\label{e:qmi}
+On each marginal, invert the ordinary shadow using the same records restricted to its $n$ sites. Project the average onto the density matrices in Frobenius norm after rescaling. By the full risk calculation in Section~\ref{a:tomo} and trace versus Frobenius norm, the expected squared trace norm error is at most $10^n/M$. This tends to zero exponentially. Entropy continuity and Markov's inequality give $o(1)$ error in probability for each marginal. Subtract the joint estimate and convert to bits. The fixed gap $\eps\log2-a_0>0$ absorbs both marginal errors and the joint excess by Markov's inequality. The worst-case failure probability tends to zero. This proves the upper assertion in Theorem~\ref{th:main} for sufficiently large dimensions. Finite smaller dimensions can be handled by ordinary tomography with an enlarged constant.
+
+
+

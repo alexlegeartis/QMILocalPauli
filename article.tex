@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[top=1.03in,bottom=1in,hmargin=1.08in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{microtype,graphicx,xcolor,fancyhdr,enumitem,etoolbox,mdframed,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{141414}
+\definecolor{link}{HTML}{1C405E}
+\hypersetup{colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,pdfauthor={Alexey Kravatskiy},pdftitle={Estimating Quantum Mutual Information with Local Pauli Measurements}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Estimating quantum mutual information with local Pauli measurements}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\bibsep}{4pt}
+\setlist{leftmargin=1.6em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+% Main statements use square rules. Definitions have their own counter.
+% Appendix statements use a single margin rule and remain on a single page.
+\newtheoremstyle{statement}{0pt}{0pt}{\normalfont}{}{\bfseries}{.}{0.55em}{%
+  \thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\itshape(#3)}}
+\theoremstyle{statement}
+\newtheorem{definition}{Definition}
+\newmdenv[skipabove=9pt,skipbelow=9pt,innertopmargin=8pt,innerbottommargin=8pt,
+  innerleftmargin=10pt,innerrightmargin=10pt,linewidth=0.65pt,
+  linecolor=black!85,nobreak=true]{resultframe}
+\newmdenv[skipabove=8pt,skipbelow=8pt,innertopmargin=7pt,innerbottommargin=7pt,
+  innerleftmargin=10pt,innerrightmargin=10pt,linewidth=0.45pt,
+  linecolor=black!60,nobreak=true]{definitionframe}
+\newmdenv[skipabove=8pt,skipbelow=8pt,innertopmargin=3pt,innerbottommargin=3pt,
+  innerleftmargin=9pt,innerrightmargin=0pt,linewidth=1.1pt,
+  linecolor=black!60,topline=false,bottomline=false,rightline=false,
+  nobreak=true]{auxframe}
+\newif\iftechnical
+\newenvironment{statementframe}
+  {\iftechnical\begin{auxframe}\else\begin{resultframe}\fi}
+  {\iftechnical\end{auxframe}\else\end{resultframe}\fi}
+\newcommand{\framestatement}[1]{%
+  \BeforeBeginEnvironment{#1}{\begin{statementframe}}%
+  \AfterEndEnvironment{#1}{\end{statementframe}}}
+\framestatement{theorem}
+\framestatement{lemma}
+\framestatement{cor}
+\framestatement{prop}
+\BeforeBeginEnvironment{definition}{\begin{definitionframe}}
+\AfterEndEnvironment{definition}{\end{definitionframe}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\on}[1]{\norm{#1}_{\op}}
+\newcommand{\fr}[1]{\norm{#1}_{F}}
+\newcommand{\hs}[1]{\norm{#1}_{2,\tr}}
+\newcommand{\tn}[1]{\norm{#1}_{1,\tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\para}[1]{\paragraph{#1.}}
+\newcommand{\wh}{\widehat}
+\newcommand{\Et}{\mathbb E_t}
+\newcommand{\Ft}{\mathcal F_t}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\bmin}{\underline B}
+\newcommand{\bmax}{\overline B}
+\newcommand{\test}{\mathsf T}
+\newcommand{\est}{\mathsf E}
+\newcommand{\rec}{\mathsf R}
+\newcommand{\rate}{b_{\mathrm L}}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nn}{\nonumber}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\her}{\operatorname{He}}
+% Notation used across the proof and the appendices.
+\newcommand{\vN}{S_{\mathrm{vN}}}
+\newcommand{\sN}{S_{\mathrm{nat}}}
+\newcommand{\pnorm}[1]{\lVert #1\rVert_{\mathsf P}}
+\newcommand{\matchdeg}{\mathsf K}
+\newcommand{\nst}{M_{\mathrm{st}}}
+\newcommand{\pauliy}{\mathsf{Y}}
+\newcommand{\wtmat}{D_y}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\pmat}{\mathsf G}
+\newcommand{\stephead}[2]{\par\addvspace{5pt}\noindent\textbf{Step #1.\enspace #2.}\enspace\ignorespaces}
+\newcommand{\proofintro}[1]{\noindent #1\par\smallskip}
+\definecolor{teal}{HTML}{006860}
+\definecolor{rust}{HTML}{994722}
+\newcommand{\codesource}{\href{https://github.com/alexlegeartis/QMILocalPauli}{\texttt{github.com/alexlegeartis/QMILocalPauli}}}
+\begin{document}
+\input{main}
+\clearpage
+\appendix
+\technicaltrue
+\numberwithin{equation}{section}
+\input{testing}
+\input{priors}
+\input{adaptive}
+\input{moments}
+\input{estimator}
+\input{certificates}
+\renewcommand{\bibfont}{\interlinepenalty=10000\relax}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
+

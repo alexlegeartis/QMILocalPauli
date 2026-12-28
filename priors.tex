@@ -1,0 +1,663 @@
+\Needspace{10\baselineskip}
+\section{Construction of the priors with uniform marginals}\label{app:priors}
+\proofintro{For the target QMI intervals in Lemma~\ref{l:pair}, we construct a path of column weights, a Pauli multiplier and a common positive correction. The endpoint states have maximally mixed marginals and the required entropy deficits after conditioning. Appendix~\ref{app:adaptive} uses the uniform response bound \eqref{eq:setting} to control the cost of learning the endpoint.}
+
+We write $P+Q$ for multiplication of unsigned Pauli words modulo phase, $\chi(P,Q)$ for their commutation sign, and $w(P)$ for weight.
+
+\Needspace{7\baselineskip}
+\subsection{Column weights with constant power sums}\label{b:path}
+For any fixed integer $B_*>1$, order $\matchdeg\ge3$ and all sufficiently large column counts $d$ there is a path of nonnegative weights $y_l(s)$, $0\le s\le1$, such that
+\[
+ \sum_{l=1}^d y_l=d,\qquad
+ \sum_l y_l^j\ \text{is constant for }1\le j<\matchdeg.
+\]
+At the endpoints,
+\[
+ \left|d^{-1}\sum_l y_l(i)\log_2 y_l(i)-i\log_2 B_*\right|<1
+ \quad(i=0,1).
+\]
+The amplitudes and first derivatives are bounded independently of $d$.
+To see this, reserve $\matchdeg-1$ groups of $\lfloor d A^{-3/2}\rfloor$ entries each, with $A$ a large fixed number. On the remaining $d'$ entries interpolate linearly from the all-ones vector to a vector supported on $\lfloor d'/B_*\rfloor$ equal nonzero entries with sum $d'$. Write $m_j(s)$ for the contribution of these entries to the $j$th moment divided by $d$. Set the weights of the reserved groups to $A u_i(s)$, starting with $u_i(0)=i$. We require
+\[
+ \sum_{i=1}^{\matchdeg-1}\big(u_i(s)^j-i^j\big)
+   =\frac{m_j(0)-m_j(s)}{A^j\lfloor d A^{-3/2}\rfloor/d}.
+\]
+The first right side is zero. The others and their derivatives are $O_{\matchdeg,B_*}(A^{-1/2})$ for large $d$. The Jacobian at the starting vector is an invertible Vandermonde matrix with rescaled rows. Its local smooth inverse gives a positive path for the reserved variables. The common mean is $1+O_\matchdeg(A^{-1/2})$. Divide all weights by this constant. The reserved contribution to the entropy average is $O_\matchdeg(A^{-1/2}\log A)$ and rounding errors vanish for fixed $A$. Choosing $A$ large proves the claims. We denote the final common bound by $A_0$.
+
+\Needspace{7\baselineskip}
+\subsection{One-sided approximation by a Pauli multiplier}
+Set
+\[
+ \begin{gathered}
+ x=0.00132315,\qquad y=0.03913232,\qquad p_*=0.77958580865,\\
+ k=\lfloor xm\rfloor,\qquad h=\lfloor ym\rfloor,\qquad r_j=\binom mj3^j .
+ \end{gathered}
+\]
+Let $r=r_k$, $t=r_h$, $\nst =2^{\lceil\log_2 r_{h+k}\rceil}$,
+$d_b=D/\nst $, $d_0=t d_b$ and $d=\lfloor D/r\rfloor$. Their relevant log rates are $h_r=a(x), h_t=a(y), h_{\rm st}=a(x+y)$ with $a(v)=-v\log v-(1-v)\log(1-v)+v\log3$. In particular
+\begin{equation}\label{eq:rate}
+ \rate=16\exp\{2[p_*\log3-h_r-h_{\rm st}+h_t]\}.
+\end{equation}
+Each group element yields a commutation sign, and the group of order $\nst$ gives $\nst$ joint eigenspaces.
+Let $U,V$ range over words of weight $h$, $\mathcal C_j$ over words of weight $j$ and $U\perp_b Q$ denote disjoint supports.
+Put $\tau_j=\binom{m-j}h/\binom mh$.
+Use $\chi(P,Q)$ for the commutation sign. Define arrays of unit
+Euclidean norm indexed by $(Q,U,V)$,
+\[
+ E_j(Q,U,V)=
+ \frac{\mathbf1_{\{Q\in\mathcal C_j,\ U\perp_b Q,\ V\perp_b Q\}}}
+             {t\tau_j\sqrt{r_j}}\qquad(0\le j\le m-h).
+\]
+The $E_j$ are orthonormal. We use $E_j=0$ outside this range.
+A real array $a_Q^{UV}$ will define
+$F_{UV}(P)=\sum_Q a_Q^{UV}\chi(P,Q)$.
+Here and below $\|\cdot\|_2$ on coefficient arrays sums over all three
+indices.
+
+\begin{lemma}[Approximation above the weight cutoff]\label{le:secfilter}
+For each fixed $0<\eta<1$ there is an array symmetric in $U,V$
+such that $F_{UV}(P)$ vanishes for $w(P)\le p_*m$ and
+\begin{equation}\label{eq:secseed}
+ F_{UV}(P)=t\sqrt r\, \varphi(w(P)/m)
+ \sum_{|l|\le l_0}\beta_l\sum_Q E_{k+l}(Q,U,V)\chi(P,Q),
+\end{equation}
+where $0\le \varphi\le1$ is fixed, smooth and supported in $(p_*,1)$,
+and $l_0,\beta_l$ are bounded independently of $m$.
+Writing $a/(t\sqrt r)=\sum_j c_j E_j+e$ by orthogonal projection,
+we have for all sufficiently large $m$
+\begin{align}
+ c_k&=1,\quad \sum_{j>k}c_j^2\le\eta^2,\quad
+ \sum_{j<k}(1+k-j)0.994^{k-j}|c_j|\le\eta,\quad
+ \|e\|_2=o(1),\quad \|a\|_2\le C_\eta t\sqrt r. \label{eq:secapprox}
+\end{align}
+The array is invariant under simultaneous site permutations, as
+well as independent permutations of the three nonzero letters at each site of $Q$, and depends on $U,V$ only through their supports.
+Put $J(Q,U)=w(Q+U)$. Then
+\begin{equation}\label{eq:secdefect}
+ \sum_{Q,U,V}\big(h+w(Q)-J(Q,U)\big)|a_Q^{UV}|^2=o(rt^2),
+ \qquad
+ \sum_{w(Q)\ge 0.016m,U,V}|a_Q^{UV}|^2=o(rt^2m^{-A'})
+\end{equation}
+for every fixed $A'>0$.
+\end{lemma}
+\begin{proof}
+\stephead{1}{Compression to Pauli weight levels}
+In character coordinates multiplication by $w/m$ acts as
+$J_x=3\Id/4-\sum_{w(P)=1}\operatorname{shift}_P/(4m)$ on $Q$.
+Its compression to $E_j$ has diagonal $3/4-j/(2m)$, and the magnitude
+of the negative entry from $j$ to $j+1$ is
+\[
+        \frac{j+1}{4m}\sqrt{\frac{r_{j+1}}{r_j}}
+                       \frac{\tau_{j+1}}{\tau_j}.
+\]
+In the forward direction each target has $j+1$ preimages. For the reverse count,
+from support size $j$ there are $3(m-j-|{\rm supp}(U)\cup
+{\rm supp}(V)|)$ disjoint additions. Under $|E_j|^2$, conditionally
+on $Q$, the two supports are independent uniform $h$-subsets of the
+remaining sites. The union size has variance $O(m)$ by the
+hypergeometric formula. Consequently for $j=k+O(1)$ the reverse
+component orthogonal to the listed vectors has norm $O(m^{-1/2})$,
+since the ratios of the normalizations stay bounded and the entries
+are divided by $4m$. The remaining additions touch a site occupied by $U$ or $V$. Their target has
+at most one preimage from the disjoint set. Each source has $O(m)$
+targets, so these components also have squared norm $O(m^{-1})$.
+
+\stephead{2}{Limit on fixed offsets}
+Thus on bounded offsets the limits of all fixed powers are those of
+the Laurent operator with symbol
+\[
+ x_0(\theta)=\frac34-\frac{x}{2}
+    -\frac{\sqrt{3x(1-x)}}2\frac{1-x-y}{1-x}\cos\theta .
+\]
+\stephead{3}{Approximation in the weighted sequence space}
+Its maximum is greater than $0.779585808655>p_*$. Choose $\varphi$ positive near
+this maximum. We give the approximation argument to specify the
+one-sided norm. Put $\omega_l=1$ for $l\ge0$, $\omega_{-l}=0.997^{2l}$
+for $l>0$. Fourier coefficients of $\varphi(x_0)$ times trigonometric
+polynomials are dense in $\ell^2(\omega)$.
+To prove density, let $u$ annihilate this family. The Fourier series with
+coefficients $\omega_l u_l$ vanishes on an open arc and its negative
+part converges for $|z|>0.997$. The Cauchy integral of the series
+continues across the arc, identifying the positive part inside the
+circle with minus the negative part outside. Uniqueness of Laurent
+coefficients on the annulus forces zero.
+Approximate the unit sequence at offset zero to arbitrarily small
+weighted error, taking real polynomial coefficients by reflection
+and conjugation. This gives the $\beta_l$ in \eqref{eq:secseed}.
+Continuous functional calculus by uniform polynomial approximation
+gives convergence of every fixed coordinate. Applying the same
+argument to $\varphi^2$ gives convergence of the full squared norm to that
+of the limiting series, hence strong convergence in ordinary $\ell^2$
+on the listed coordinates and vanishing omitted norm. Divide by the central coordinate to set it to one. The resulting bounded coefficients in \eqref{eq:secseed} can depend on $m$. Cauchy--Schwarz and summability of
+$(1+l)^2(0.994/0.997)^{2l}$ give \eqref{eq:secapprox}.
+
+\stephead{4}{Control of the defect tails}
+Finally, approximating $\varphi$ uniformly by polynomials of degree $q$
+has error $O_{A'}((1+q)^{-A'})$ for every $A'$, by the smooth cosine
+series of $\varphi((1+\cos\theta)/2)$. Each shift changes $h+j-J$ by at
+most two and $w$ by at most one. All seeds have zero defect $h+j-J$.
+Thus the squared mass of $a/(t\sqrt r)$ at defect above $2q$ decays
+faster than any inverse power of $q$, uniformly in $m$. The mass at
+positive defect tends to zero by \eqref{eq:secapprox}. Summing the
+tails proves the first claim of \eqref{eq:secdefect}, and taking
+$q=\lfloor 0.01m\rfloor$ gives the second.
+\end{proof}
+\paragraph{Bounds at low Pauli weights.}
+Set $\mathcal N=\{Q:w(Q)<0.016m\}$, $N_0=|\mathcal N|\le e^{0.100m}$. The ordinary approximation error below $k$ need not be small. To control the sector cost there, put $\rho_j=r_{h+j}/\nst $.
+For all sufficiently large $m$ we have
+$\rho_j\le 0.02^{k-j}$ and
+\begin{equation}\label{eq:split15}
+ \rho_j\sqrt{r/r_j}\le
+ \begin{cases}
+  0.994^{k-j},&0.08k\le j<k,\\
+  e^{0.081k},&0\le j<0.08k .
+ \end{cases}
+\end{equation}
+For $j/m\to u<x$ the logarithm of the left side divided by $k-j$
+converges to
+\[
+ \frac{a(y+u)-a(x+y)+[a(x)-a(u)]/2}{x-u}.
+\]
+It is the trailing average of
+$\log((v+y)/(3(1-v-y)))+\tfrac12\log(3(1-v)/v)$.
+The integrand decreases on $(0,x]$ since
+$2x<y(1-x-y)$. The average is below $0.081$ at zero and below
+$-0.026$ at $0.08x$. At $u=x$ use successive ratios, dropping the
+factor $r_{h+k}/\nst \le1$, to give the limiting upper bound. This proves
+\eqref{eq:split15} by subsequences. The first, simpler inequality
+uses $(x+y)/(3(1-x-y))<0.02$.
+
+To offset the second line of \eqref{eq:split15}, let $\mathcal J$
+now act on the coefficient arrays in the conjugation variable $Q$,
+as $3I/4$ minus the sum of all single-site letter shifts divided
+by $4m$. Under the character transform it is multiplication by
+$w(P)/m$. Both $a$ and the translate by $\pauliy_* = \pauliy^{\otimes m}$ of
+$\mathcal T a$ lie in its spectral subspace $[p_*,1]$.
+Here $\mathcal T_{PQ}=D^{-1}(-1)^{\#\pauliy(P+Q)}$ implements transposition,
+so both operations only change signs in character space.
+Write $P_{\rm low}$ for projection onto $w(Q)\le 0.16k$.
+With $q_0=\lfloor k/4\rfloor$,
+\begin{equation}\label{eq:low15}
+ \|P_{\rm low}\mathbf1_{[p_*,1]}(\mathcal J)\|
+ \le\frac{\|(\mathcal J-3I/4)^{q_0}P_{\rm low}\|}
+             {(p_*-3/4)^{q_0}}\le 0.692^{q_0}.
+\end{equation}
+Use adjoints and the spectral theorem for the first step. At each
+intermediate step the weight is at most $0.41k$. The raising and
+lowering pieces each have norm at most
+$\sqrt{3m(0.41k+1)}/(4m)$ by the row and column sums between
+consecutive shells, and the same-weight piece has norm at most
+$0.41k/(2m)$. The limiting ratio of the sum to $p_*-0.75$ is
+below $0.692$.
+
+\Needspace{7\baselineskip}
+\subsection{Uniform setting bounds for a stabilizer code}
+A syndrome $\sigma(Q)$ lists commutation bits against an ordered basis of the stabilizer.
+Identify words with $\mathbb F_2^{2m}$ and let
+$q(a,b')=a\cdot b'$ count the parity of the number of $\pauliy$ letters.
+Its polar form $[\cdot,\cdot]$ is the commutation form.
+Take a uniform ordered independent totally singular frame of
+length $s=\log_2 \nst $ and let $S$ be its span. Choose consistent
+signs by multiplying the real commuting generators.
+For a fixed $j$ and independent words $v_1,\ldots,v_j$,
+\begin{equation}\label{eq:hash23}
+ \PP(v_1,\ldots,v_j\in S)\le C(j)(\nst /4^m)^j,\qquad
+ \PP(v_1,\ldots,v_j\in S^\perp)\le(1+o(1))\nst ^{-j}.
+\end{equation}
+Both estimates are uniform in the tuple.
+
+Here are counting details. On any subspace of codimension $l$ the
+number of zeros of $q$ is $2^{2m-l-1}+O(2^m)$ by averaging its
+indicator against the subspace characters. Each full-space Fourier
+sum of $(-1)^q$ has absolute value $2^m$ by summing first over $b'$.
+If the subspace is the polar complement of an $i$-dimensional
+totally singular span, the character sums all equal $2^m$ by
+translation. Thus a uniform frame can be generated sequentially
+by choosing a singular vector orthogonal to the preceding span and
+outside it, with exactly $2^{2m-i-1}+2^{m-1}-2^i$ choices.
+In particular the images of any $j$ independent frame inputs
+have density bounded by $C(j)$ relative to independent uniform
+words, by invariance under invertible changes of inputs.
+A union bound over preimages gives the first estimate.
+
+For the second, put $U=\operatorname{span}(v_1,\ldots,v_j)$.
+At depth $i$ let $S_i$ be the current span and $l_i=\dim(S_i\cap U)$.
+For the next word to lie in $U^\perp$ the conditional probability
+is at most $2^{-j+l_i}(1+O_j(2^{s-m}))$ by the same count.
+A step raising $l_i$ requires the word to lie in $S_i+U$,
+with probability at most $O_j(2^{2s-2m})$.
+Relative to the baseline $2^{-js}$ each such step costs at
+most $O_j(2^{2s-2m})$ times a constant at that step and at
+most $2^s$ for all ensuing factors due to this increase.
+Summing over the at most $j$ increase times contributes $o(1)$
+relative error since $3h_{\rm st}<2\log 2$. With no increase the errors
+multiply to $1+o(1)$. This proves \eqref{eq:hash23}.
+
+With probability tending to one the following hold simultaneously.
+Every nonzero group word has weight at least $0.421m$ and crosses
+the cut. Each syndrome contains at most $M=2^{42}$ initial labels.
+Every coset modulo $S$ contains at most $2^{40}$ words of weight
+at most $0.41m$. The first claims follow from the first
+estimate of \eqref{eq:hash23} with $j=1$ and
+$h_{\rm st}+a(0.421)<\log4$, $h_{\rm st}<\log2$. A list exceeding $2^j$
+contains $j+1$ affinely independent words. Their independent
+differences must belong to $S^\perp$ for the syndrome list and
+to $S$ for the coset list. The union bounds converge to zero since
+\[
+       43h_t<42h_{\rm st},\qquad
+       41a(0.41)+40(h_{\rm st}-\log4)<0 .
+\]
+For a syndrome $u$ let $\Pi_u=\nst ^{-1}\sum_{W\in S}(-1)^{u\cdot w}\widetilde W$, where $w$ is the generator-coordinate vector of $W$ and $\widetilde W$ is the signed product of generators. The $\Pi_u$ are orthogonal projectors by character orthogonality, each of rank $d_b$ by trace. Every nonidentity term crosses the cut, so their two partial traces are scalar. Since the generators are real, each sector admits a real orthonormal basis. Conjugation by $Q$ takes $\Pi_u$ to $\Pi_{u+\sigma(Q)}$.
+
+\paragraph{Weighted sums over compatible Pauli words.}
+For a setting $\theta$ let $d_\theta(W)$ count sites where the
+letter of $W$ is nonzero and differs from the setting. Use the
+weight $w_\theta(W)=2^{-d_\theta(W)}$.
+With probability tending to one, simultaneously for all $\theta$,
+there is a subspace $S_\theta\subset S$ of dimension 31 with
+\begin{equation}\label{eq:weight23}
+               \sum_{W\in S\setminus S_\theta} w_\theta(W)\le e^{-0.03m}.
+\end{equation}
+For each fixed setting the expected sum of products of weights
+over ordered independent 32-tuples in $S$ is at most
+$C \nst ^{32}(3/4)^{32m}$ by \eqref{eq:hash23}, since the one-site
+mean under the uniform word is $3/4$. By Markov the sums are
+at most $e^{-0.03\cdot32m}$ uniformly, since
+$32(\log(4/3)-h_{\rm st}-0.03)>\log3$.
+Choose a 31-dimensional subspace maximizing its total weight.
+If the outside weight is $W_0$, every span of at most 31 words
+has outside weight at least $W_0$. Selecting independent words
+successively thus gives a sum of products at least $W_0^{32}$,
+as required.
+
+For clarity, fix $U,V$ and $j=k+O(1)$ and sum $\chi(P,Q)$
+over the $n_{UV,j}$ words of weight $j$ disjoint from both labels.
+Draw $P$ by retaining each setting letter independently with
+probability $3/4$. The squared sum has expectation $n_{UV,j}$.
+The letter sum $3-4\mathbf1_{\{P_i\ne I\}}$ has mean
+zero and second moment three. Insert
+$\mathbf1_{\{\sigma(P)=\sigma(U+V)\}}$ by averaging characters of
+$S$. Each character in $S_\theta$ costs at most $n_{UV,j}$.
+In the expanded square each pair of words has at most $2j$
+exceptional positions. The other mismatches give factors $-1/2$.
+Hence the expectation with the indicator is at most
+\[
+ \frac{2^{31}n_{UV,j}+n_{UV,j}^2\,4^j e^{-0.03m}}{\nst }
+       =O(n_{UV,j}/\nst ),
+ \qquad h_r+x\log4<0.03 .
+\]
+Since $\sum_V n_{UV,j}=t r_j\tau_j^2$, using \eqref{eq:secseed} and
+$\PP(P)=3^{w(P)}/D^2$ on the setting gives
+\begin{equation}\label{eq:setting}
+ \sum_V\sum_{\substack{P\sim\theta\\\sigma(P)=\sigma(U+V)}}
+        F_{UV}(P)^2\le C_\eta D^2(r t/\nst )3^{-p_*m}.
+\end{equation}
+This is a row bound for every setting, including those chosen
+from the transcript.
+
+
+\paragraph{Two averaged estimates.}
+For a uniform word on the sphere of weight $J$ let $p_{s,J}$ be the probability of syndrome $s$ for a fixed choice of the stabilizer (the code). Counting pairs with \eqref{eq:hash23} gives
+\begin{equation}\label{eq:collision}
+ \EE_S \nst \sum_s p_{s,J}^2\le 1+o(1)+\nst /r_J.
+\end{equation}
+In particular we may require $\nst \sum_s p_{s,h+k}^2\le64$ with failure at most $1/16$ for large $m$.
+For one representative of each coset modulo $S$ use the signed sum
+\[
+ u_{[Q]}^{UV}=\sum_{W\in S}\chi(W,U+V)u_{Q+W}^{UV},\qquad
+ \mathcal E(u)=\sum_{[Q],U,V}|u_{[Q]}^{UV}|^2.
+\]
+For the part $a_F=a\mathbf1_{\mathcal N^c}$ we may require $\mathcal E(a_F)=o(rt^2m^{-20})$ with failure at most $1/16$.
+Character orthogonality gives the folded square for a pair as $\nst \EE_P|F_{F,UV}(P)|^2\mathbf1_{\{\sigma(P)=\sigma(U+V)\}}$, where $P$ is uniform on all words and $F_F$ is the transform of $a_F$. Except for $P=U+V$, averaging the indicator costs at most $(1+o(1))/\nst $. Parseval and \eqref{eq:secdefect} suffice there. At the exceptional word use $F_F=F-F_{\mathcal N}$, $|F_{UV}|\le C_\eta r/\tau_k$ from \eqref{eq:secseed}, and Cauchy--Schwarz on the $N_0$ terms. The total extra cost is at most
+$C_\eta \nst 4^{-m}t^2(r^2/\tau_k^2+N_0 r)=o(rt^2m^{-20})$, since $\tau_k^{-1}\le e^{0.00006m}$. Apply Markov's inequality. We defer fixing the code until the entropy estimate below.
+
+
+\Needspace{7\baselineskip}
+\subsection{Random matrices and deterministic corrections}
+Let $J_U$ be a real isometry onto the range of $\Pi_{\sigma(U)}$, and $Z_U$ an
+independent $d_b$ by $d$ standard circular Gaussian matrix divided by
+$\sqrt{d_b}$. Take $\wtmat=\operatorname{diag}(y_i)$ with $0\le y_i\le A$,
+$\sum_i y_i=d$. For a symmetric real array $u$ define
+\[
+ \mathcal X(u)=\sum_{Q,U,V}\frac{u_Q^{UV}}t
+    QJ_U Z_U \wtmat Z_V^\dagger J_V^\dagger Q,\qquad
+ \mathcal X^\circ(u)=\mathcal X(u)-\EE\mathcal X(u).
+\]
+Take $a_c=t\sqrt r E_k$, $Z_c=\mathcal X(a_c)$, $P_c=\EE Z_c$.
+This is a positive central term, since
+\[
+ Z_c=\sum_{Q\in\mathcal C_k} W_Q \wtmat W_Q^\dagger,\qquad
+ W_Q=\frac1{\sqrt{t\tau_k}}\sum_{U\perp_b Q}QJ_U Z_U,\qquad
+ P_c=\frac{dr}{D}\sum_s \nst  p_{s,h+k}\Pi_s .
+\]
+The output sum $Q+U$ is uniform on the sphere of weight
+$h+k$ under a uniform disjoint pair, proving the last identity.
+In particular $\tr P_c\to1$ and $\tr P_c^2\le64$.
+
+\begin{lemma}[Common positive correction]\label{le:secpos}
+One can choose a code satisfying all preceding conditions and a deterministic
+$L_0\succeq0$, scalar on the $\Pi_s$, such that
+\[
+ \tr(L_0+L_0\log^+ L_0)\le C_A\eta+o(1),\qquad
+       -L_0\preceq\mathcal X^\circ(a-a_c)\preceq L_0
+\]
+with probability tending to one. The same correction works at both
+endpoints for a common fixed $A$ (we use $A=A_0$). Here $\log^+ z=\max(0,\log z)$
+and the value of $z\log^+z$ at zero is zero.
+\end{lemma}
+\begin{proof}
+We use the transpose on the physical matrix space to bound both orderings of the Gaussian indices.
+
+\stephead{1}{Transpose and sparse support decomposition}
+Let $\epsilon_P=(-1)^{\#\pauliy(P)}$, and
+$\mathcal T_{PQ}=D^{-1}\epsilon_{P+Q}$. The single-site sign has
+character transform twice itself. Consequently $\mathcal T$ is the
+orthogonal involution that interchanges the conjugation coefficients
+on an input matrix and its transpose. This follows because transposition multiplies Pauli coefficients by $\epsilon_P$.
+It acts on each pair $U,V$ independently. Write $\pauliy_*=\pauliy^{\otimes m}$,
+$b_N=(\mathcal T a)\mathbf1_{\pauliy_*+\mathcal N}$,
+$a_N=a\mathbf1_\mathcal N$, and $c=a_F-\mathcal T b_N$.
+Because the $J_U$ are real and the arrays symmetric in $U,V$,
+$\mathcal X(\mathcal T b_N)$ equals $\mathcal X(b_N)$ with all
+$Z_U$ conjugated. Translation by $\pauliy_*$ permutes the syndromes by $\sigma(\pauliy_*)$. We apply this permutation to the corresponding sector weights below. The translated coefficients
+$(\mathcal T a)_{\pauliy_*+Q}^{UV}$ have the same symmetries as $a_Q^{UV}$
+since $\epsilon_{\pauliy_*+P}=(-1)^m(-1)^{w(P)}$.
+
+Flatness of $\mathcal T$ gives
+$\|b_N\|_2\le(N_0/D)\|a_N\|_2+\|a_F\|_2
+=o(t\sqrt r\,m^{-A'})$ for every fixed $A'$.
+For each pair the folded square is the squared norm of the multiplier restricted to a syndrome, with the same normalization on both sides. Transposition multiplies each value by a sign, so the folded square is invariant under $\mathcal T$. The translated
+near words are in distinct cosets. Hence
+\begin{equation}\label{eq:secfar}
+ \mathcal E(c)=o(rt^2m^{-20}),\qquad
+ L(c)+L(\mathcal T c)\le e^{-\Omega(m)}
+\end{equation}
+where $L(z)=t^{-1}(\sum_{U,V}\max_{[Q]}|z_{[Q]}^{UV}|^2)^{1/2}$.
+To verify the second bound write $b_F=\mathcal T a-b_N$. For $z=a_F$ or $b_F$, translating the latter back first, at fixed $U,V$ a coefficient of weight $w$ occurs at least $3^w$ times by axis symmetry. Use at most $2^{40}$ words of weight below $0.41m$ per coset, and at most $\nst $ others. Thus
+\[
+ L(z)\le C_\eta\sqrt r(2^{40}3^{-0.016m/2}+\nst 3^{-0.41m/2}).
+\]
+The transformed near terms have $L\le C_\eta \nst \sqrt{N_0r}/D$ by flatness of $\mathcal T$ and Cauchy--Schwarz for each $U,V$. Since $\mathcal Tc=b_F-\mathcal T a_N$, the result follows from $h_r<0.016\log3$, $2h_{\rm st}+h_r<0.41\log3$ and $h_{\rm st}+(0.100+h_r)/2<\log2$.
+
+\stephead{2}{Centered estimates on the near set}
+For a near array $u$ (or one translated by $\pauliy_*$) set
+$s(Q,U)=\sigma(Q+U)$, $D_Q=(u_Q^{UV}/t)_{U,V}$, and
+\[
+ v_s^2(u)=\frac d{d_b}\sum_{Q,U,V:s(Q,U)=s}|(D_Q)_{UV}|^2.
+\]
+We claim $\|\mathcal X^\circ(u)\|_{\op}$ is bounded by $C A$ in
+$L^{m^2}$ if $\max_Q\fr{D_Q}\le1$ and $\max_s v_s^2(u)\le1$.
+This applies after a deterministic sandwich by
+$(\sum_s B_s\Pi_s)^{-1/2}$ by dividing each entry by
+$\sqrt{B_{s(Q,U)}B_{s(Q,V)}}$. We take all $B_s>0$.
+
+For clarity, the rectangular Gaussian estimate used twice below
+is \cite[Corollary 2.17]{bvh}.
+For dimensions at most $D^4$, writing $\sigma^2$ for the larger
+operator norm of the left and right variances and $v^2$ for the
+norm of the vectorized covariance, it gives
+\[
+   \big(\EE\on G^{m^2}\big)^{1/m^2}
+       \le 2\sigma+C(m^{3/4}\sqrt{\sigma v}+m v).
+\]
+To obtain the Gaussian version of the cited corollary, pad the
+rectangle by zeros and approximate each real Gaussian coefficient
+by a normalized sum of independent signs. This preserves the two
+variances and the vectorized covariance. At fixed dimension the
+largest summand norm tends to zero. Pass to the Gaussian limit with
+a strict tail threshold and then remove the threshold slack. The
+directional standard deviation is at most $v$ by testing the
+vectorized covariance against a unit rank-one matrix. Integrating
+the resulting tail $4D^4e^{-t}$ above the bound
+$2\sigma+C(m^{3/4}\sqrt{\sigma v}+v\sqrt t)$, starting at
+$t=\log(4D^4)$, gives the stated $m^2$ moment estimate.
+For centered quadratic expressions subtract an independent copy,
+rotate the two Gaussian collections by their sum and difference
+divided by $\sqrt2$, and apply Jensen and the triangle inequality.
+This costs two and leaves the decoupled sum with an independent
+$Z'_V$ in place of each right $Z_V$. Divide $\wtmat$ by $A$ for the estimate.
+Put $L_{QU}=QJ_U$ and let $\mathcal R$ be the horizontal row with blocks
+\[
+       R_{QU}=\sum_V \overline{(D_Q)_{UV}} L_{QV} Z'_V(\wtmat/A).
+\]
+The left variance of this row is at most identity by $v_s^2(u)$.
+The right variance is block diagonal in $Q$ since
+$\Tr L_{QV}^\dagger L_{PV}=d_b\mathbf1_{P=Q}$ for near words.
+Its norm is at most $\max_Q\on{D_Q}^2\le1$.
+The vectorized covariance has norm at most $N_0/d_b$ by bounding
+the squared linear map on Frobenius inputs by the sum of the
+$\fr{D_Q}^2/d_b$. Thus $\on{\mathcal R}$ has bounded $L^{m^2}$ norm.
+
+Condition on $Z'$ in $\sum_{Q,U}L_{QU} Z_U R_{QU}^\dagger$.
+Its right variance is $\mathcal R\mathcal R^\dagger$ by the same
+trace orthogonality, and the vectorized covariance has norm at most
+$N_0\on{\mathcal R}^2/d_b$. The corresponding linear map
+takes Frobenius inputs $X_U$ to
+$d_b^{-1/2}[L_{QU}X_U]_{Q,U}\mathcal R^\dagger$, and the squared
+Frobenius norm of the horizontal row is at most
+$N_0\sum_U\fr{X_U}^2$.
+The left variance is
+\[
+       d_b^{-1}\sum_{Q,P,U}L_{QU}L_{PU}^\dagger
+                         \Tr R_{QU}^\dagger R_{PU}.
+\]
+Its mean is at most identity. Its centered operator norm in $L^{m^2}$
+is at most
+\[
+    C M N_0^2 d_b^{-1}(m\sqrt{d/d_b}+m^2/d_b)=o(1).
+\]
+To derive the bound, expand the two blocks and center the traces of the matrices
+\[
+         (\wtmat/A)^2(Z'_V)^\dagger L_{QV}^\dagger L_{PW}Z'_W .
+\]
+Diagonalizing the Hermitian real and imaginary parts of the resulting quadratic form reduces each centered trace to a weighted sum of centered exponential variables. The scalar Bernstein inequality gives the factor in parentheses. The unscaled matrices have norm at most one and squared Frobenius norm at most $C d_b d$. Terms vanish unless $\sigma(Q+V)=\sigma(P+W)$ by orthogonality of sectors. The incidence matrix of this condition on $V,W$ has row and column sums at most $M$, hence
+\[
+ \sum_{U,V,W}|(D_Q)_{UV}(D_P)_{UW}|
+       \mathbf1_{\{\sigma(Q+V)=\sigma(P+W)\}}\le M\fr{D_Q}\fr{D_P}.
+\]
+The remainder tends to zero by $0.200+h_{\rm st}+(h_{\rm st}-h_r)/2<\log2$.
+A second use of the rectangular bound, conditional on $Z'$, proves the claim by H\"older.
+
+\stephead{3}{Centered estimates on the far set}
+Use the same variance definition with $Q$ replaced by coset
+representatives and $u$ by the signed folds of $c$. This is exact
+because a stabilizer element acts on each initial sector by its
+syndrome sign, up to a common phase that cancels on conjugating.
+Call these variances $v_{s,F}^2$. Their average is $o(m^{-20})$
+by \eqref{eq:secfar}. Set $B_{s,F}=m^{-4}+m^4 v_{s,F}^2$.
+Sandwiching by the corresponding inverse square root bounds both
+variances by one, since one denominator costs at most $m^4$.
+
+Here we may lose a factor $C m^2$ in $L^{m^2}$ norm. To verify this,
+decouple as above, and use the elementary Gaussian series bound
+$C m\sigma$ twice, first conditionally and then on the resulting
+block row and column. The four resulting norms for a series
+$\sum_{ij}\xi_i \xi_j' M_{ij}$ are those of
+$(\sum M_{ij} M_{ij}^\dagger)^{1/2}$,
+$(\sum M_{ij}^\dagger M_{ij})^{1/2}$ and the two block matrices
+$[M_{ij}]_{ij},[M_{ij}]_{ji}$ (interchange only the block indices).
+Before the sandwich the matrix coefficients for column $l$ and input
+indices $(U,i),(V,j)$ are
+\[
+        \frac{y_l}{t d_b}\sum_Q c_Q^{UV} L_{QU} E_{ij} L_{QV}^\dagger .
+\]
+Other pairs of columns have zero coefficient. For the square functions
+fold by cosets first. Trace orthogonality for a fixed $V$ across
+different cosets gives exactly the variance bound above up to $A^2$,
+and similarly on the other side. The two block matrices are diagonal
+in $l$. The first block flattening before
+the sandwich has norm at most $A L(c)$, where $A$ bounds the scalar
+amplitudes. For each latent block $U$ the vectors
+$\operatorname{vec}(QJ_U)$ for distinct cosets are orthogonal of
+length $\sqrt{d_b}$. Different latent blocks occupy disjoint coordinates
+even for coinciding syndromes. The norm is bounded by $A$ times
+the largest operator norm of a folded matrix divided by $t$, and
+its Frobenius norm suffices. The flattening swapping the two latent
+indices is the first flattening for $\mathcal T c$. To verify it
+on matrix units, apply the full-system transpose identity for Pauli
+conjugation coefficients to $J_U E_{ij}J_V^\dagger$. The transpose
+is $J_V E_{ji}J_U^\dagger$ since the isometries are real, and the
+arrays are symmetric in $U,V$. This gives the bound $A L(\mathcal T c)$.
+Both sandwich costs are at most $m^4$. Apply \eqref{eq:secfar}. Consequently a sufficiently large multiple of $Am^2 B_{s,F}$ suffices
+for this term with probability tending to one. Its average and average
+times its positive logarithm vanish, since its maximum is at most
+exponential in $m$ and the average is $O_A(m^{-2})$.
+
+\stephead{4}{Variance of the sector correction}
+Apply the following construction to $u=a_N-a_c$ and to $b_N$
+using translated labels in the second case. For clarity write
+$e_{j,J}$ for $r^{-1}$ times the sum of $|(D_Q)_{UV}|^2$
+at $w(Q)=j$ and $J(Q,U)=J$, and $e_j=\sum_J e_{j,J}$.
+For a group of levels $G$ use subscript $G$ for sums over it.
+Use one group for each $j<k$ and one group $+$ for
+all levels $j\ge k$. By \eqref{eq:secapprox}--\eqref{eq:secdefect},
+\begin{align}
+ &e_+\le\eta^2+o(1),\qquad
+ \sum_{j<k}(1+k-j)0.994^{k-j}\sqrt{e_j}\le\eta+o(1),\qquad
+ \sum_{j,J}(h+j-J)e_{j,J}=o(1). \label{eq:seclevel}
+\end{align}
+For the second bound use Cauchy--Schwarz on the omitted norm.
+At each level $\fr{D_Q}$ is constant by symmetry. Thus it is at most $M_j=\sqrt{e_j r/r_j}$ for $j<k$ and at most $M_+=\sqrt{e_+}$ for the other group by unimodality and $r_m\ge r$.
+For $G=\{j\}$ let $\mathcal S_G$ be the syndromes reached at
+weights at most $h+j$. Their fraction is at most $2\rho_j$.
+For $+$ use all syndromes and put $\rho_+=1$.
+For nonempty groups put $q_G=\sqrt{e_G/\rho_G}$ and take the
+positive numbers
+\[
+ B_s=m^{-3}+\sum_G
+ \left[(M_G+q_G)\mathbf1_{s\in\mathcal S_G}
+                             +\frac{v_{s,G}^2}{q_G}\right],
+\]
+where $v_{s,G}^2$ uses only that group of words.
+This choice gives both hypotheses of the centered near estimate
+after sandwiching. Both output syndromes of a nonzero entry lie in
+$\mathcal S_G$, and using $q_G$ for one denominator of each entry
+in the variance leaves the other denominator $B_s$ to absorb
+the sum over groups.
+
+\stephead{5}{Entropy cost of the correction}
+We check the entropy cost. Put $\psi(z)=z\log^+ z$ and
+$\langle b\rangle=\nst ^{-1}\sum_s b_s$. For nonnegative components
+$b_i$ and positive weights $w_i$ summing to one, convexity gives
+$\psi(\sum b_i)\le\sum b_i(\log^+ b_i+\log(1/w_i))$.
+Use weights proportional to $2^{-l}$ for groups with $l=k-j>0$,
+and fixed positive fractions for $+$ and the floor term, splitting
+each group into its two summands.
+The part from $M_G+q_G$ has average plus average entropy at most
+$C\eta+o(1)$ by \eqref{eq:split15} and \eqref{eq:seclevel}.
+For $j\ge0.08k$ the three bounds needed for this estimate are
+\[
+  \rho_j M_j\le 0.994^l\sqrt{e_j},\qquad
+  \rho_j q_j\le 0.02^{l/2}\sqrt{e_j},\qquad
+  \log^+(M_j+q_j)\le C(1+l).
+\]
+For $j<0.08k$ use \eqref{eq:low15} on $a$ and the translated $\mathcal T a$ to obtain $\sqrt{e_j}\le C_\eta e^{-0.091k}$, hence $\rho_j M_j\le C_\eta e^{-0.010k}$. The logarithmic cost on these levels is $O_\eta(k)$. On the higher levels use
+$\sqrt{e_j}\le C 0.994^{-l}$ from \eqref{eq:seclevel} and
+$\log(r/r_j),\log(1/\rho_j)\le C(1+l)$ by the binomial ratios
+for $l\le k/2$ and the exponential cardinality bounds otherwise.
+
+For the other summand the symmetries imply
+\[
+       v_{s,G}^2=\frac{dr}{D}\nst \sum_J e_{G,J}p_{s,J}.
+\]
+Conditional on an output weight, the squared coefficient
+mass induces a uniform output word by site permutations
+and independent relabelings of the three axes at each site, applied simultaneously to the two words.
+Recall that the hash has not yet been fixed. Even before conditioning
+on the code events, Jensen's inequality twice gives
+\[
+ \EE_{\rm hash}\langle\psi(Hp_{\cdot,J})\rangle
+ \le \EE_{\rm hash}\log(1+\nst \sum_s p_{s,J}^2)
+ \le\log(2+o(1)+\nst /r_J)\le C[1+(h+k-J)_+].
+\]
+The last comparison follows from bounded adjacent ratios down to
+$(h+k)/2$, the exponential cardinality bound below that point, and
+$r_m\ge r_{h+k}$ for the upper tail.
+Use convexity with weights $e_{G,J}/e_G$ and the scaling
+$e_G/q_G=\sqrt{e_G\rho_G}$. The expected average and expected
+average entropy for these components, including the group weights,
+are bounded by an absolute constant times
+\[
+ \sum_G(1+l_G)\sqrt{e_G\rho_G}
+       +\sum_G q_G^{-1}\sum_{j\in G,J}(h+j-J)e_{j,J},
+ \qquad l_+=0,\quad l_{\{j\}}=k-j .
+\]
+Here $\sqrt{e_G\rho_G}$ is bounded uniformly.
+The first sum is $O(\eta)+o(1)$. For the second, the first power
+of the defect in \eqref{eq:secdefect} may be replaced by its square,
+by the same rapidly decaying tail proof. Hence Cauchy--Schwarz
+bounds the second sum by
+\[
+ \left(\sum_G\rho_G\right)^{1/2}
+ \left(\sum_{j,J}(h+j-J)^2 e_{j,J}\right)^{1/2}=o(1).
+\]
+The translated near part has the same property by its superpolynomial
+decay. Markov's inequality at four times the expectation for both
+arrays together leaves positive probability jointly with
+the earlier code conditions. Fix such a code. Large absolute multiples
+of $A B_s$ suffice for the near terms by the centered estimate and
+Markov at moment $m^2$. Summing these and the far correction,
+using convexity once more for the fixed number of terms, proves
+Lemma~\ref{le:secpos}.
+\end{proof}
+\Needspace{7\baselineskip}
+\subsection{Entropy bounds at the endpoints}\label{b:end}
+The Gram matrix estimate below only needs a large fixed probability.
+Write $v_{Qi}$ for column $i$ of $W_Q$. Its covariance is
+\[
+           \Omega_Q=\frac1{d_b t\tau_k}
+                      \sum_{U\perp_b Q}\Pi_{s(Q,U)}.
+\]
+Each projector occurs at most $M$ times, so $\on{\Omega_Q}\le M/(d_b t\tau_k)=e^{-\Omega(m)}$. Thus all squared column lengths are $1+o(m^{-2})$ with
+probability tending to one by exponential tails and a union bound.
+For two columns Wick's formula gives
+\[
+ \EE|\langle v_{Qi},v_{Pj}\rangle|^2
+       =\Tr(\Omega_Q\Omega_P)+\mathbf1_{\{i=j,\ P=Q\}} .
+\]
+For $i=j$ the additional term is the squared mean inner product,
+zero for $P\ne Q$ by trace orthogonality in each initial sector.
+Consequently
+\[
+  \EE\sum_{Q,i,P,j}\frac{y_i}{rd}
+                       |\langle v_{Qi},v_{Pj}\rangle|^2
+       =1+\frac{\Tr P_c^2}{rd}\le 66
+\]
+eventually. By Markov the sum is at most $66/\zeta$ except with probability
+at most $\zeta$, for any fixed $0<\zeta<1/2$.
+
+Let $G$ be the trace-one Gram matrix of columns $\sqrt{y_i}v_{Qi}$
+after common normalization, and $\Lambda$ its diagonal part.
+Discard zero columns. The entropy loss in bits relative to the Shannon
+entropy of $\Lambda$ is
+\[
+ 0\le \Tr G(\log_2 G-\log_2\Lambda)
+     \le\log_2\Tr G^2\Lambda^{-1}\le\log_2(140/\zeta)
+\]
+on the preceding events. The middle inequality is scalar Jensen in
+the two eigenbases with weights equal to the eigenvalues of $G$
+times squared overlaps. For the last inequality expand the trace,
+cancel the diagonal probabilities and use the column length bounds.
+Since $rd/D\to1$ and the scalar amplitudes are bounded, the Shannon
+deficit from $\log_2 D$ is
+$d^{-1}\sum_i y_i\log_2 y_i+o(1)$. Also $\tr Z_c=1+o(1)$.
+
+
+Take $c>0$ and $0<\Delta<c/2$ as in Lemma~\ref{l:pair}. Choose $B_*$ so large that $\theta_0=c/\log_2 B_*<1/8$ and
+\[
+ h_2(\theta_0)+\theta_0(1+\log_2(140/\zeta))<\Delta/3.
+\]
+Fix $\matchdeg$ as specified in Appendix~\ref{app:adaptive}. Choose the path above, then the filter tolerance $\eta$ sufficiently small depending on its amplitude bound. With the common deterministic correction put
+\[
+ b_1=1-\theta_0+\theta_0\tr(P_c+L_0),\qquad
+ B=\frac{(1-\theta_0)\Id+\theta_0(P_c+L_0)}{b_1},\qquad
+ T=B+\frac{\theta_0}{b_1}\mathcal X^\circ(a).
+\]
+The mean of $\mathcal X(a)$ is constant along the path. The cutoff kills the trace and both partial traces of its centered part since $p_*>1/2$. Every deterministic sector projector has scalar partial traces. On the correction event
+\[
+ b_1 T=(1-\theta_0)\Id+\theta_0 Z_c+\theta_0 E',
+                   \qquad 0\preceq E'\preceq2 L_0.
+\]
+Thus $T/D$ is a state with maximally mixed marginals and $T,B\succeq\Id/2$ eventually. For a two-component mixture, its entropy lies between the weighted entropies and their sum with the binary mixing entropy. By the Gram bound the entropy deficit of the normalized first two terms differs from $ic$ by less than $\Delta/3+o(1)$ at endpoint $i$. For the correction, $u=\tr E'$ satisfies $u+\tr\psi(E')\le C_{A_0}\eta+o(1)$ by eigenvalue monotonicity. When $u>0$ its normalized deficit in nats times $u$ is at most $\tr\psi(E')-u\log u$. The same binary mixture bounds show that the change in deficit tends to zero as $\eta\downarrow0$ after the dimension limit. This proves $|I(T/D)-ic|<\Delta$ except on an event of probability at most $\zeta+o(1)$ at either endpoint. We condition only after bounding the distance between the two transcript laws.
+
+

@@ -1,0 +1,136 @@
+\Needspace{10\baselineskip}
+\section{Arbitrary fixed precision and numerical certificates}\label{app:cert}
+\proofintro{Starting with the observation model of Appendix~\ref{app:moments}, we control an arbitrary fixed odd posterior moment and derive the accuracy criterion \eqref{eq:kbound}. Sections~\ref{f:poly} and~\ref{f:audit} supply the one-site calculation and finite certificates used in Appendices~\ref{app:test}, \ref{app:priors} and \ref{app:moments}--\ref{app:est}.}
+
+\Needspace{7\baselineskip}
+\subsection{Posterior bounds for fixed odd degrees}\label{f:odd}
+We derive the upper bound for arbitrary fixed $\eps>0$. It needs only Lemmas~\ref{lem:guide} and~\ref{lem:gaussguide} from the analysis of the measurement data. This part does not optimize the dependence on $\eps$.
+
+Fix odd $k\ge5$, $\delta=0.001/k^2$, $\lambda=0.003/k$, $h=e^{-\lambda m}$, $\alpha=e^{-\delta m/2}$. Write $d_t=\alpha\Delta_t$, $S=S_s$ from Appendix~\ref{app:est}, $X_t=S d_t S$. Use $Z_t$ from \eqref{eq:exp}. In what follows $\av{\cdot}$ averages over any interval of fixed positive length in $[1/4,3/4]$, allowing a shift of $O_k(h)$ and constants depending on the length. By \eqref{eq:op}, $\on{X_t}$ and $\on{S G S}$ have polynomial moments through order $m^2$ in the sense of $L^b$ norms. For $v=t+h$ and $D_t=\alpha(P_v-P_t)$, martingale orthogonality and comparison with $Z_t/t$ give
+\begin{equation}\label{eq:fdrift}
+ \av{\hs{G_jD_t}^2}\lesssim_* h e^{-m c(x)},\quad
+ c(x)=D_{\rm b}(x\Vert 0.9),\quad x=j/m.
+\end{equation}
+As in Appendix~\ref{app:est}, the risk difference integrates over a boundary interval of length $h$. Here $\Tr(G_j\Gamma)\le\binom mj9^j10^{-m}\le e^{-mc(x)}$, by backwards conditioning using $\EE|v_i|^2\le9$ for the vector of each site in \eqref{eq:guideY}. In particular $\av{\hs{D_t}^2}\lesssim_* h$.
+
+\begin{lemma}[Odd posterior moments]\label{l:odd}
+For odd $1\le j\le k$ and arbitrary adapted contractions $A_i$,
+\[
+ \av{\left|\Et\tr(X_t A_1\cdots X_t A_j)\right|}
+ \lesssim_* e^{-\lambda m/2}.
+\]
+The estimate is uniform in $s\ge0$. In particular the unscaled product of $k$ residuals $S\Delta_t S$ has bound $\poly(m)e^{(k\delta-\lambda)m/2}$.
+\end{lemma}
+\begin{proof}
+\stephead{1}{Replacement by observable increments}
+Absorb the phase of the conditional expectation into a contraction. We argue by induction over odd degrees. Centering gives the assertion for $j=1$. For $j\ge3$ leave the first factor $X_t$ unchanged. Divide $(t,v]$ into $j-1$ equal parts of length $r=h/(j-1)$. Write $\xi_i$ for the $i$th increment of $Z$ divided by $r$, minus $T$. Replace every other occurrence by $X_t+\alpha S\xi_i S$, with a different increment in each. This preserves expectation by conditional independence given $T,\Ft$. All replacement factors are observable at $v$. Thus conditioning replaces the first factor by $S D_t S$. Expand the remaining factors. The term with no noise costs $\lesssim_*\sqrt h$ by \eqref{eq:fdrift} and H\"older.
+
+\stephead{2}{Partial products and posterior cumulants} Suppose $1\le q<j-1$ noises occur. The exact
+tensor identity for distinct increments is
+\begin{equation}\label{eq:ibp31}
+ \EE[(P_v-P_t)\otimes\xi_{i_1}\otimes\cdots\otimes\xi_{i_q}\mid T,\Ft]
+   =\EE[\operatorname{Cum}_{q+1,v}(T)\mid T,\Ft],
+\end{equation}
+where the cumulant is under the posterior at $v$. To prove it use
+real Pauli coordinates. The posterior density relative to the prior
+at $t$ is proportional, at candidate $T'$, to
+\[
+ \exp\big((T'|(\tau\Gamma)^{-1}(Z_v-Z_t))
+                    -h(T'|(\tau\Gamma)^{-1}T')/2\big).
+\]
+Differentiating $P_v$ with respect to the natural parameter $q$
+times gives the posterior cumulant of order $q+1$ by differentiating
+the log normalizer. Each Gaussian integration by parts multiplies
+by $(\tau/r)\Gamma$, and the derivative of the natural parameter
+with respect to that noise is $r(\tau\Gamma)^{-1}$. These cancel.
+No derivative acts on a different noise or on the other true slots
+since we condition on $T,\Ft$. Compact support and positive definite
+$\Gamma$ justify these identities at each finite $m$. Contract the
+tensor with the original ordered product, multiplying each of its $q+1$ coordinates by $\alpha$ and sandwiching with $S$.
+
+\stephead{3}{Reduction to a lower odd degree}
+Now condition at $v$. In the $j-1-q$ remaining true slots write
+$X_t=X_v+SD_tS$. Expand the cumulant into partitions of its $q+1$
+coordinates, with coefficient $(-1)^{b-1}(b-1)!$ for $b$ blocks.
+We may center each coordinate because the order is at least two,
+so only blocks of size at least two occur. Each block uses one
+independent posterior draw of $T'-P_v$ given the history at $v$.
+Terms containing $SD_tS$ cost $\lesssim_*\sqrt h$ by Cauchy--Schwarz and \eqref{eq:fdrift}. All other factors have polynomial operator-norm moments by \eqref{eq:op} after scaling, also for conditional replicas since their marginal law is unchanged.
+In the terms left over the $j-1-q$ true slots form a nonempty group conditionally independent of the cumulant draws. The group sizes sum to the odd number $j$. Some group has odd size $j'<j$. By conditional exchangeability use it as the true state at $v$, and simulate the others from independent seeds given the history at $v$. Repeated positions in a group use the same draw. Truncate the simulated factors at a polynomial threshold, absorbing them into adapted contractions after rescaling. The discarded contribution is superexponentially small by the $m^2$ moment bound and H\"older. The induction hypothesis on the shifted time interval gives the asserted estimate.
+
+\stephead{4}{The product of all $j-1$ noises} Move the two exterior copies of $S$ in $SD_tS$ onto the neighboring factors. Let $W$ be the remaining product, so the expression to bound is the average of $\tr(D_t W)$. At weight $l=mx$ use Cauchy--Schwarz and \eqref{eq:fdrift}. For the other factor condition on $T,\Ft$ and all but two noises. Each scaled noise $\alpha\xi_i$ has covariance at most $C_k h^{-1}\Gamma$. Apply \eqref{eq:guidedouble} to the selected two, pulling out operator norms of the other sandwiched noises. Since $r_l\le 4^m e^{-m d(x)}$ with $d(x)=D_{\rm b}(x\Vert 0.75)$, this gives
+\[
+ \av{\hs{G_lW}^2}\lesssim_* h^{-(j-1)}
+            e^{m(\log(1.0048)-d(x))/2}.
+\]
+The square of the contribution at this weight is consequently at most a polynomial times
+\[
+ \exp\{m[(j-2)\lambda-c(x)-d(x)/2+\log(1.0048)/2]\}.
+\]
+Normalizing the two geometric means gives
+\[
+ \min_x\left\{c(x)+\frac{d(x)}2\right\}
+ =-\frac32\log\!\left(0.9^{2/3}0.75^{1/3}
+                   +0.1^{2/3}0.25^{1/3}\right).
+\]
+After subtracting $\log(1.0048)/2$ the margin exceeds $0.023$.
+Since $(k-1)\lambda<0.003$, the sum of the square roots of the bounds over all weights is at most $\poly(m)\sqrt h$. This completes the induction.
+\end{proof}
+
+\paragraph{Arbitrary fixed accuracy.}
+For odd $k\ge5$ set $x=(y-1)/2$ and let $T_j$ denote the first-kind Chebyshev polynomial. Use
+\[
+ P(y)=1+x+\sum_{j=2}^{k-1}\frac{4(-1)^j}{j(j^2-1)}T_j(x),\qquad
+ B_k=\tfrac12 3^{2-k}+3^{1-k}+\sum_{j=2}^{k-1}\frac{4\cdot3^{j-k}}{j(j^2-1)} .
+\]
+On $[-1,3]$ this truncates the Chebyshev series of $\phi$. To obtain the coefficients, multiply the cosine series of $\log(2(1+\cos t))$ by $2(1+\cos t)$ and subtract $1+2\cos t$. The resulting series is absolutely convergent including at the endpoints. Its omitted absolute coefficient sum is $2/((k-1)k)$. For $y\ge3$, $|T_j(x)|\le y^j$ and $0\le\phi(y)\le y^2/2$, so $|\phi(y)-P(y)|\le B_k y^k$. Because $k$ is odd and $y\ge-1$ on the support, the $k$th moment on the positive half-line is at most $c_*+|M_k|$. This proves \eqref{eq:approx} with
+\[
+               a=\frac{2}{(k-1)k}+B_k,\qquad B_k=O(k^{-3})
+\]
+by splitting the sum at $k/2$.
+
+
+Choose any fixed odd $k\ge5$ with $a<\eps\log2$. Appendix~\ref{app:est} then supplies the positive regularization and the count program. Since $7<10e^{-\delta}$, the resulting upper base is at most $100\exp(-0.002/k^2)<100$. This choice proves strictness for every fixed accuracy, including arbitrarily small constants. The quantifiers do not give a single exponent uniformly below $100$ as $\eps$ decreases to zero.
+
+\Needspace{7\baselineskip}
+\subsection{Coefficients of the one-site polynomial}\label{f:poly}
+For \eqref{eq:one} let $w=\cos^2\varphi$, $e=p/9$, $t=(1-p)(1+\kappa u)$ and $a_0=(p/3)(1+\kappa u/3)$. The transverse and axial variances $(a,b)$ are $(a_0,a_0-2eu)$ for the rank-one correction and $(a_0-eu,a_0)$ for the rank-two correction. Write
+\[
+ X=(1-p)(1+\kappa)^2eu(1-z),\qquad Z=(1-p)(1+\kappa)^2eu z.
+\]
+The real covariance before the phase has diagonal $(t,a,a,b)$ and off-diagonals $\sqrt X,\sqrt Z$ from identity to the first and third axes. Multiplying two independent Pauli expansions with the second adjointed gives diagonal entries
+\[
+ \begin{array}{ll}
+ D_0=t^2+2(X+Z)+2a^2+b^2,&D_x=2a(t+b)+2(2w-1)X,\\
+ D_y=2a(t+b),&D_z=2tb+2a^2+2(2w-1)Z
+ \end{array}
+\]
+for $S$ in \eqref{eq:one}. Up to symmetry, its only possible off-diagonal entries are
+\[
+\begin{aligned}
+ S_{0x}&=2(t+a)\cos\varphi\sqrt X, & S_{0z}&=2(t+b)\cos\varphi\sqrt Z,\\
+ S_{xz}&=2(2w-1)\sqrt{XZ},          & S_{yz}&=-2(a-b)\sin\varphi\sqrt X .
+\end{aligned}
+\]
+These formulas follow by expanding $\sigma_i\sigma_j=\delta_{ij}\Id+i\sum_l\epsilon_{ijl}\sigma_l$. Denote their squares by $h,q,l,\zeta$ and the product of the first three entries by $r$. With $L_i=\lambda-D_i$ the characteristic polynomial is
+\[
+ L_y(L_0 L_x L_z-L_z h-L_x q-L_0 l-2r)-\zeta(L_0 L_x-h).
+\]
+Newton's identities give the eighth trace. For a polynomial of degree $n$, the identity
+\[
+  x^j=\sum_{i=j}^n\frac{\binom ij}{\binom nj}\binom ni x^i(1-x)^{n-i}
+\]
+converts each monomial to the Bernstein basis. Applying it in each variable in turn gives the coefficients by rational arithmetic.
+
+\Needspace{11\baselineskip}
+\subsection{Numerical bounds on the exponential bases}\label{f:audit}
+For the parameters of Appendix~\ref{app:priors}, \eqref{eq:rate} gives
+\[
+        85.7204417974 < \rate < 85.7204417975 .
+\]
+For the cubic estimate take $\delta=0.027559407$. On each of the $1200$ subintervals in \eqref{eq:clear}, fixing the field at the midpoint gives an endpoint margin above $1.17\cdot10^{-7}$. The resulting upper bound at $0.1$ bit satisfies
+\[
+ 94.63726989 < 100e^{-2\delta} < 94.63726990 .
+\]
+The \href{https://github.com/alexlegeartis/QMILocalPauli/tree/main/checks}{accompanying scripts} use rational and interval arithmetic for these inequalities and the finite calculations in Appendices~\ref{app:test}, \ref{app:priors} and~\ref{app:moments}--\ref{app:est}.
+

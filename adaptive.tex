@@ -1,0 +1,192 @@
+\Needspace{10\baselineskip}
+\section{Adaptive information lower bound}\label{app:adaptive}
+\proofintro{We take the two ensembles of Appendix~\ref{app:priors} and a controller choosing each setting from the preceding records. The goal is a uniform bound on the total variation of the resulting transcript laws. We prove the bound before conditioning on the entropy intervals and then transfer it to the physical states, completing Lemma~\ref{l:pair}.}
+
+
+
+Let $L$ be a fair bit selecting one of two priors, and let
+$\mathcal H_s$ contain the protocol randomness and the first $s$
+records. Write $u_s=\PP(L=1\mid\mathcal H_s)$, and $p_{i,s}$ for
+the predictive distribution of the next string at the chosen setting
+under label $i$. Use $\bar p_s=(1-u_s)p_{0,s}+u_s p_{1,s}$.
+Define the accumulated information
+\[
+ \mathcal I_N=\sum_{s<N}\EE\left[
+ u_s^2(1-u_s)^2
+ \sum_{z:\bar p_s(z)>0}
+       \frac{(p_{1,s}(z)-p_{0,s}(z))^2}{\bar p_s(z)}\right].
+\]
+The one-step formula for posterior odds, martingale
+orthogonality and Bayes' rule give
+\begin{equation}\label{eq:odds23}
+ \mathcal I_N=\EE(u_N-1/2)^2,\qquad
+ 2\EE|u_N-1/2|=\TV(\mathbb P_1,\mathbb P_0),\qquad
+ 4\mathcal I_N\le\TV(\mathbb P_1,\mathbb P_0)\le2\sqrt{\mathcal I_N}
+\end{equation}
+for the two transcript laws. In particular every term uses the
+predictive difference after marginalizing any common nuisance.
+
+\Needspace{7\baselineskip}
+\subsection{Comparison of adaptive likelihoods}
+Use a real parameter $h=(h_P)$ indexed by Pauli words,
+with independent standard complex Gaussian vectors $\mathbf z_l$ of
+dimension $d_0\le D$ and fixed Hermitian matrices $A_P$. Set
+\[
+ h_P=\sum_{l=1}^d y_l \mathbf z_l^\dagger A_P \mathbf z_l/d_0,\qquad
+ V_1=D^{-2}\max_\theta\on{\sum_{P\sim\theta} A_P^2}.
+\]
+Take $d\le D$ and $A_I=0$. Along a piecewise smooth path on $[0,1]$
+let the $y_l$ and their derivatives be bounded by a fixed constant
+and the power sums through degree $\matchdeg-1$ be constant, $\matchdeg\ge2$ fixed.
+For a setting $\theta$ suppose the putative probabilities are
+\begin{equation}\label{eq:affine23}
+ p_{\theta,z}(h)=\frac{\beta_{\theta,z}}D+
+   \frac{\gamma}{D^2}\sum_{P\sim\theta}\chi_z(P)(h_P-\EE h_P),
+\end{equation}
+where $\chi_z(P)$ is the product of the selected signs,
+$\sum_z\beta_{\theta,z}=D$, $\beta_{\theta,z}\ge1/2$ and
+$|\gamma|=O(1)$. The centering is constant along the path.
+Assume $\max_P\on{A_P}\le e^{O(m)}$, $N\le e^{O(m)}$.
+Uniformly in the path parameter assume the probability that
+some ratio $Dp_{\theta,z}/\beta_{\theta,z}$ lies outside
+$[3/4,5/4]$ is $e^{-\omega(m)}$.
+
+Extend the law smoothly for exceptional inputs by applying a
+smooth positive bounded function to each ratio, multiplying by
+$\beta_{\theta,z}/D$ and renormalizing within the setting.
+Use a function bounded away from zero with bounded derivatives,
+equal to the identity on $[2/3,4/3]$ and constant outside
+$[1/2,3/2]$. Thus this always defines an experiment, including
+at intermediate parameters where positivity of a state has not
+been imposed.
+
+\begin{lemma}[Total variation bound for adaptive protocols]\label{lem:lik23}
+For $N\ge D$, the two endpoint transcript laws of this extended
+experiment satisfy, uniformly over adaptive protocols,
+\[
+ \TV(\mathbb P_1,\mathbb P_0)
+ \le C_\matchdeg d d_0
+    \left(\frac{m\sqrt{NV_1}}{d_0}\right)^\matchdeg+e^{-\omega(m)} .
+\]
+The constant may also depend on the fixed path and amplitude bounds.
+\end{lemma}
+\begin{proof}
+Condition first on all protocol coins. Let $f(h)$ be the expectation
+of any fixed transcript test in $[0,1]$. At a good parameter $h$
+every factor in a fixed transcript likelihood is locally affine.
+The chosen setting on this transcript is fixed in taking derivatives.
+Write
+\[
+ B_s=\sum_P A_P\partial_P\log p_{\theta_s,z_s}(h).
+\]
+These are Hermitian martingale differences under the law at $h$.
+Conditionally on the past, Walsh orthogonality gives
+\[
+ \EE_{s-1} B_s^2
+  =\frac{\gamma^2}{D^4}\sum_z
+   \frac{(\sum_{P\sim\theta_s}\chi_z(P) A_P)^2}{p_{\theta_s,z}(h)}
+ \preceq C V_1 I,\qquad
+ \on{B_s}\le C\sqrt{D V_1}.
+\]
+The norm bound uses Cauchy--Schwarz on the at most $D$ terms
+applied to a unit vector. The variance uses a sum of squares in
+matrix order, preserving cancellations in every latent direction.
+
+The contracted derivative
+$\sum_{P_1,\ldots,P_\matchdeg}(\partial_{P_1}\cdots\partial_{P_\matchdeg} f)
+  A_{P_1}\cdots A_{P_\matchdeg}$
+is the expectation of the test times
+$\sum_{s_1,\ldots,s_\matchdeg\ {\rm distinct}} B_{s_1}\cdots B_{s_\matchdeg}$.
+The order of multiplication matters. Color times independently
+uniformly in $\{1,\ldots,\matchdeg\}$, independently of everything else.
+The latter sum equals
+\[
+ \matchdeg^\matchdeg\,\EE_{\rm colors}\prod_{i=1}^\matchdeg
+                  \left(\sum_{s:\ {\rm color}(s)=i} B_s\right)
+\]
+in the indicated order, since each ordered distinct tuple survives
+with probability $\matchdeg^{-\matchdeg}$.
+
+For fixed colors, each sum has operator norm bounded by
+$C_\matchdeg m\sqrt{NV_1}$ in $L^\matchdeg$. When $V_1=0$ the increments vanish. Otherwise take
+$\lambda=c_0/\sqrt{NV_1}$ for small fixed $c_0>0$.
+Then $\|\lambda B_s\|_{\op}\le1$, and the scalar bound
+$e^x\le1+x+x^2$ on $[-1,1]$ implies a conditional matrix
+exponential bound $e^{C\lambda^2 V_1}I$ for either sign.
+Golden--Thompson and conditioning at each step give the tail
+$2d_0 e^{C N\lambda^2 V_1-\lambda u}$ above $u$.
+Integrate from $u=\lambda^{-1}(\log(2d_0)+C N\lambda^2V_1)$
+and use $\log d_0=O(m)$. The zero-variance case is immediate.
+H\"older now bounds the contracted derivative by
+$C_\matchdeg(m\sqrt{NV_1})^\matchdeg$.
+
+At exceptional inputs the contracted derivative is bounded by
+$e^{O_\matchdeg(m)}$. All derivatives of a single normalized factor
+through this fixed order, divided by its probability, obey that
+bound by the smooth extension and floor. There are at most
+$O_\matchdeg(N^\matchdeg)$ choices of differentiated factors and $4^{m\matchdeg}$ index
+tuples. Sum the remaining likelihood before bounding the test.
+These bounds also justify all differentiations and Gaussian
+integrations by parts at fixed dimension.
+
+Differentiate $\EE_{\mathbf z} f(h)$ along the path. In the term for column
+$l$ apply complex Gaussian integration by parts repeatedly to
+$\mathbf z_l^\dagger A_P \mathbf z_l\,\partial_P f$. A closure at derivative order
+$j<\matchdeg$ contains $\sum_l y_l' y_l^{j-1}=0$, multiplying the same
+expected trace contraction for every $l$. The remainder at order
+$\matchdeg$ is the quadratic form of the contracted derivative just bounded,
+multiplied by $y_l' y_l^{\matchdeg-1}/d_0^\matchdeg$, by the identity
+\[
+ \EE (\mathbf z_l^\dagger C \mathbf z_l)F(h)=
+ \Tr C\,\EE F(h)+\frac{y_l}{d_0}\sum_P
+            \EE\big[(\mathbf z_l^\dagger C A_P \mathbf z_l)\partial_P F(h)\big].
+\]
+For $\mathbf z_l^\dagger C\mathbf z_l=\sum_{ij}\overline{\mathbf z}_i C_{ij}\mathbf z_j$, use $\EE\,\mathbf z_j f=\EE\,\partial_{\overline{\mathbf z}_j} f$ with $f=\overline{\mathbf z}_i F(h)$. The derivative on $F$ gives $(A_P\mathbf z_l)_j$ and thus the displayed order $C A_P$. Here the derivative in the expectation acts only on $F$. Use $\EE\|\mathbf z_l\|^2=d_0$ on the good contribution
+and Cauchy--Schwarz with $\EE\|\mathbf z_l\|^4=d_0(d_0+1)$ on the exceptional
+one. Integrating, summing over columns and averaging protocol coins
+proves the lemma.
+\end{proof}
+
+
+\Needspace{7\baselineskip}
+\subsection{Transcript bound for the two priors}
+For an unsigned word $P$ take
+\[
+ (A_P)_{UV}=F_{UV}(P)J_U^\dagger P J_V.
+\]
+The block is zero unless $\sigma(P)=\sigma(U+V)$. In each row at most $M$ blocks survive. Cauchy--Schwarz gives
+$\|A_P z\|^2\le M\sum_{U,V:\sigma(P)=\sigma(U+V)} F_{UV}(P)^2\|z_V\|^2$.
+Summing and using \eqref{eq:setting} with the labels interchanged yields
+\[
+ \frac{NV_1}{d_0^2}\le C_\eta M N \frac{r\nst}{D^2t}3^{-p_*m}.
+\]
+For $N=\lfloor b^n\rfloor$ with $4<b<\rate$ the right side is at most
+$e^{-\nu m}$ eventually, for $0<\nu<\frac12\log(\rate/b)$. Smaller budgets can be padded. Fix a moment order $\matchdeg>4\log(2)/\nu$, before choosing the amplitude bound and filter tolerance.
+For a setting eigenvector $v$, \eqref{eq:affine23} holds with
+$\beta_{\theta,z}=v^\dagger Bv$, $\gamma=\theta_0/b_1$.
+By the Pauli expansion, $\Tr(P\mathcal X(a))=h_P$ with the blocks $\sqrt{d_b}Z_U$ of each column
+concatenated into $\mathbf z_l$. The matrix for the quadratic form
+$v^\dagger \mathcal X(a)v$ before division by $d_0$ has Frobenius norm
+at most $C_\eta t r/\tau_k$. To see this, each block is a compression
+of the multiplier applied to $vv^\dagger$ and costs at most the
+maximum multiplier times $\fr{vv^\dagger}=1$.
+The scalar Bernstein inequality for independent centered
+exponentials after diagonalization gives a failure probability
+$e^{-\omega(m)}$ even after a union bound over $6^m$ records.
+The two parameters in Bernstein's inequality, $d(t r/\tau_k)^2/d_0^2$ and $t r/(\tau_k d_0)$, are
+exponentially small by $h_r+2h_{\rm st}+0.00012<\log2$. This estimate
+is uniform in the path parameter and does not require simultaneous
+validity along a sample path.
+
+Apply Lemma~\ref{lem:lik23} before conditioning. Since
+$d d_0\le4^m$, the transcript distance is $o(1)$.
+Restrict both priors to the physical, gap and good-ratio events.
+On them the extended law agrees exactly with the Pauli law.
+The uniform distance is now at most $2\zeta+o(1)$.
+First taking $m$ large for each fixed $\zeta$, then choosing a
+diagonal sequence $\zeta\downarrow0$, gives \eqref{eq:odds23}
+with vanishing accumulated information. The priors do not depend
+on the protocol. Thresholding a scalar estimate at $c/2$ now proves the lower bound whenever $c-2\Delta>2\eps$. This proves Lemma~\ref{l:pair} and its estimation consequence.\qed
+
+
+

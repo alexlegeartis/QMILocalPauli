@@ -1,0 +1,578 @@
+\Needspace{10\baselineskip}
+\section{Independence tests and full tomography}\label{app:test}
+\proofintro{Starting from the joint law of the setting and outcome in \eqref{eq:law}, we derive the variance bound for the recombination test. A finite block then determines a family of lower bounds against adaptive protocols. Together these results prove Theorems~\ref{th:test} and~\ref{th:marg}. Section~\ref{a:tomo} proves the tomography assertion of Theorem~\ref{th:main} on the same class of states.}
+
+We use $\Tr$ for ordinary trace and $\tr$ for trace divided by the ambient physical dimension. Norms with no trace subscript are unnormalized.
+\Needspace{7\baselineskip}
+\subsection{Quadratic statistic for an unknown product state}\label{a:1}
+Write $\sigma=\rho_A\otimes\rho_B$ and $\Delta=\rho-\sigma$. Under
+the null $\Delta=0$. By entropy continuity \cite{aud}, $I=S_{\mathrm{vN}}(\sigma)-S_{\mathrm{vN}}(\rho)
+\ge g$ implies $\norm{\Delta}_1\ge g/m$ for all large $m$. Otherwise
+$I\le g/2+h_2(g/(2m))<g$, with $h_2$ the binary entropy. Thus
+\begin{equation}
+ L=\sum_P(\Tr P\Delta)^2=D\Tr\Delta^2\ge g^2/m^2=:a .
+ \label{a:eq1}
+\end{equation}
+A sample from the sign law of $\sigma$ is obtained by taking the $A$
+signs of one copy and the $B$ signs of another independent copy in the
+same setting. A pair of independent records of $\rho,\sigma$ costs three copies.
+
+\para{Parity means and second moments}
+For axes $\theta$ let $\chi_S(z)=\prod_{i\in S} z_i$ on sign strings.
+Set $\phi_S=3^{|S|/2}\chi_S$, $b_{\theta S}(\omega)=\E_{\omega,\theta}\chi_S$,
+and define
+\[
+ q_\theta=\norm{\E_{\rho,\theta}\phi-\E_{\sigma,\theta}\phi}^2,\qquad
+ h_\theta(\omega)^2=\sum_S(3/5)^{|S|} b_{\theta S}(\omega)^2.
+\]
+A word of weight $j$ occurs under uniform axes with probability $3^{-j}$.
+It follows that $\E_\theta q_\theta=L$, $q_\theta\le3^m L$ and
+$\E_\theta h_\theta(\omega)^2=\pnorm{\omega}^2$. For two independent records at
+one setting and from one state $\omega$,
+\begin{equation}
+ \norm{\E_{\omega,\theta}\phi\phi^\top}_F^2
+ =\E_{\omega,\theta}\prod_i(1+3z_i z_i')^2=10^m h_\theta(\omega)^2.
+ \label{a:eq2}
+\end{equation}
+The last equality expands $(1+3s)^2=10+6s$ for $s=\pm1$.
+If a random subset $J$ includes each site independently with probability $1/5$,
+Pauli orthogonality also gives
+\[
+ \pnorm{\omega}^2=\E_J 2^{|J|}\Tr\omega_J^2\le(6/5)^m .
+\]
+This norm is multiplicative on tensor products. In fact the test only
+needs a known $K_0\ge \E_\theta h_\theta(\sigma)$, $1\le K_0\le e^{O(m)}$.
+One can use $K_0=K^n$ in Theorem~\ref{th:marg} and $(6/5)^n$ in Theorem~\ref{th:test}.
+
+\para{Sample size for the pilot estimate}
+Use $M=\lceil m^4(14/5)^m\rceil$ triples with uniform axes. For each
+word of weight $j$ and both laws, estimate its coefficient by the sample
+mean of $3^j$ times the compatible parity, zero if incompatible. Clip to
+$[-1,1]$. Each summand has variance at most $3^j$. Bernstein and a union
+bound over $2\cdot4^m$ means give errors at most $C\sqrt{m3^j/M}$
+simultaneously with probability $1-o(1)$. When $m3^j/M>1$ clipping
+already suffices. The squared error of the weighted vector in $h_\theta$
+is at most $Cm(1+9/5)^m/M=o(1)$ for every setting. This uses all
+compatible parities in one shot. Independence between them is unnecessary.
+
+
+\Needspace{7\baselineskip}
+\subsection{Allocation of copies across settings}\label{a:2}
+Work on the good pilot event. Define
+\[
+ w_\theta=1+\widehat h_\theta(\rho)+\widehat h_\theta(\sigma),
+ \qquad W=\E_{\theta\ {\rm uniform}}w_\theta .
+\]
+Then $w_\theta\ge1$ and $w_\theta\ge h_\theta(\rho)+h_\theta(\sigma)$
+for large $m$. Reject immediately if $W>4K_0$. Under the null
+$W\le1+2K_0+o(1)$, so this costs only the pilot failure probability.
+Enumerating the settings for this calculation is allowed.
+
+Draw subsequent settings from $\lambda_\theta=3^{-m}w_\theta/W$.
+The score $u_\theta=Wq_\theta/w_\theta$ has mean $L$ under $\lambda$
+and is bounded by $4K_0 3^m L$. For a triple at one such setting, use
+$W_{\rm diff}=\phi(z)-\phi(z')$ with independent $\rho,\sigma$ outcomes.
+By \eqref{a:eq2} and positive order, the covariance $C_\theta$ of $W_{\rm diff}$ has
+$\norm{C_\theta}_F\le10^{m/2}w_\theta$. Take two independent means of
+$t$ triples and use $\widehat u=(W/w_\theta)\overline W_{{\rm diff},1}^\top\overline W_{{\rm diff},2}$.
+Conditional on the pilot and axes it has mean $u=u_\theta$ and
+\begin{equation}
+ \operatorname{Var}(\widehat u)\le 2uB/t+B^2/t^2,\qquad B=4K_0\,10^{m/2}.
+ \label{a:eq3}
+\end{equation}
+To obtain \eqref{a:eq3}, put $d=\E W_{\rm diff}$ and use the independence of the two sample means. Before rescaling, their inner product has variance
+\[
+ \frac{2d^\top C_\theta d}{t}+\frac{\Tr(C_\theta^2)}{t^2}.
+\]
+The first term comes from the two linear fluctuations and the second from their product.
+
+\para{Dyadic signal levels and rejection threshold}
+Use levels $r=1,2,4,\ldots$ through the first power of two at least
+$8K_0 3^m$. Write $J_0$ for their number. When $L>0$, the scores below
+$L/2$ contribute at most $L/2$ to the mean. Some interval
+$[rL/2,rL)$ has probability at least $1/(2J_0 r)$.
+Draw $\lceil16J_0 r\rceil$ independent settings at every level.
+At each draw take the median of an odd number $C_1m+O(1)$ of independent
+estimates with $t=\lceil C_2 B/(ra)\rceil$. Reject if any median
+exceeds $ra/4$. The algorithm never uses the unknown $L$.
+
+By \eqref{a:eq3}, Chebyshev gives error probability at most $1/8$ for one estimate
+under $u=0$ or $u\ge ra/2$ in the respective directions when $C_2$ is
+large enough. The median bounds all relevant errors simultaneously with
+probability $1-o(1)$ for large enough $C_1$. The informative interval is
+missed with probability at most $e^{-8}$. This proves the success claim.
+The pilot and all ceiling costs fit the budget
+\begin{equation}
+ \operatorname{poly}(m,1/g)\,10^{m/2} K_0
+ \label{a:eq4}
+\end{equation}
+since $14/5<\sqrt{10}$ and $3^m\le10^{m/2}$.
+The level search builds on the randomized mixedness test of \cite[Sec.~4.2]{mixed}.
+The pilot and reweighting account for both unknown sign laws.
+
+
+\Needspace{7\baselineskip}
+\subsection{Adaptive testing bound from a finite block}\label{a:3}
+Use $\Tr$ for the ordinary trace and $\tr$ for trace divided by the
+dimension on the space in question. Take $k$ qubits, $d=2^k$, a density
+matrix $\tau$ with positive outcome probabilities in all Pauli settings,
+and a finite real-indexed family of Hermitian matrices $A_i$. Suppose
+\begin{equation}
+ S=\Big(\sum_i A_i^2\Big)^{1/2}\succ0,\quad Z=\tr S,\quad
+ [A_i,S]=0\quad\text{for all }i.
+ \label{a:eq5}
+\end{equation}
+For each setting $\theta$ with rank-one outcome projectors $E_z$ put
+\[
+ R_{zi}=\Tr(E_z A_i)/d,\qquad
+ p=\diag_z\Tr(E_z\tau),\qquad
+ \mu=\max_\theta\norm{R^\top p^{-1}R}_F^2,\qquad
+ b=\big(Z^4/\mu\big)^{1/k}.
+\]
+\begin{auxframe}\noindent\textbf{Block lemma.}
+If $b>1$ and $0<g<\min(R_{\rm cap},g_*)$, then there are fixed, known
+marginals for which testing needs at least $b^n/\poly(n)$ copies.
+\end{auxframe}
+Here $R_{\rm cap}$ is the information cap and $R$ is the response matrix.
+Blocks lie entirely within one register. The state $\tau$ need not commute
+with the matrices $A_i$ or their variance.
+
+\para{Upper bound on the block base}
+Let $G_{zz'}=\prod_i(1+3z_i z_i')$. With uniform axes, the Pauli calculation in \eqref{a:eq1} applied to each $A_i/d$ gives
+\begin{align}
+ \tr S^2 &= \E_\theta\Tr(GRR^\top)
+ \le 10^{k/2}\sqrt\mu\,\E_\theta h_\theta(\tau).
+ \label{a:eq6}
+\end{align}
+The two factors in Cauchy--Schwarz can be evaluated directly. We have $\norm{p^{1/2}Gp^{1/2}}_F=10^{k/2}h_\theta(\tau)$ by \eqref{a:eq2},
+and $\norm{p^{-1/2}RR^\top p^{-1/2}}_F=\norm{R^\top p^{-1}R}_F$.
+Since $Z^2\le\tr S^2$, \eqref{a:eq6} implies $b^k\le10^k \pnorm{\tau}^2\le12^k$.
+Equality in the first comparison requires a scalar $S$ and equality in
+the matrix Cauchy--Schwarz step for every setting.
+
+\para{Product null for the block construction}
+Define $C_i=S^{-1}A_i$, $D_0=S/Z$ and $\omega=D_0/d$.
+Then $\sum C_i^2=\id$. Reserve one flag qubit and $r$ further qubits
+in each register. Set $l=\lfloor(n-1-\lceil5\log_2 n\rceil)/k\rfloor$
+and $r=n-1-kl$. Put $\delta=n^{-2}$. The marginal in each register is
+\begin{equation}
+ \eta=\big[(1-\delta)\omega^{\otimes l}
+                  +\delta\tau^{\otimes l}\big]\otimes\id_{2^{r+1}}/2^{r+1}.
+ \label{a:eq7}
+\end{equation}
+Write $\sigma=\eta\otimes\eta$. The additional qubits are part of the
+$n$ input qubits per side. The controller receives no ancillary system.
+
+
+\Needspace{7\baselineskip}
+\subsection{Spectral edge of the Gaussian series}\label{a:4}
+Let $L_c=2^{2r}$ be the dimension of all reserved qubits excluding flags.
+Take the complete Pauli basis $P_j$ there and $F_j=P_j/L_c$. Reorder the
+tensor factors for notation. With independent real standard Gaussians $x_s$
+put
+\[
+ B_s=C_{i_1}\otimes\cdots\otimes C_{i_{2l}}\otimes F_j\otimes X\otimes X,
+ \qquad G_x=\sum_s x_s B_s .
+\]
+Thus $\sum_s B_s^2=\id$. Put $B=D_0^{\otimes 2l}\otimes\id$ and
+$S_n=D\sigma$. We have $[B,G_x]=0$ by \eqref{a:eq5} and $S_n\succeq(1-\delta)^2 B$ by \eqref{a:eq7}.
+The argument also applies when $S_n$ and $G_x$ fail to commute. The two flags give
+zero partial traces for $BG_x$.
+
+\para{Moment comparison}
+For a centered Gaussian series with Hermitian coefficients $C_s$ and
+$\sum C_s^2=\id$, the matrix of any one Wick pairing has norm at most
+one. To see this, read the product from right to left. At the first
+occurrence of a pair apply the isometry $v\mapsto\sum_s C_s v\otimes e_s$.
+At its second occurrence move the corresponding index next to the matrix
+space by a permutation and apply the adjoint isometry. The composite
+is exactly the sum of products with indices identified by the pairing.
+A noncrossing pairing gives the identity by successively closing adjacent
+pairs. The same argument applies to tensor products of such families.
+
+On the reserved qubits the completeness relation
+$\sum_j (F_j)_{ab}(F_j)_{cd}=\delta_{ad}\delta_{bc}/L_c$ is the covariance
+of the normalized Gaussian unitary ensemble. For a pairing $\pi$ of $2p$
+positions its normalized trace contribution is
+$L_c^{\#\mathrm{cycles}((1\,2\,\cdots\,2p)\pi)-p-1}$, by summing the free
+matrix indices. This is nonnegative, equals one for noncrossing pairings
+and is at most $L_c^{-2}$ otherwise \cite[Ch.~1]{mingo}. Each contraction factors across
+the block, reserved and flag spaces. For $G_{\rm ref}$ a normalized GUE of size $L_c$,
+\begin{equation}
+ \E\tr G_x^{2p}\le \E\tr G_{\rm ref}^{2p},\qquad
+ \E\tr(BG_x^{2p})=\mathrm{Cat}_p+O_p(L_c^{-2})\quad(p\text{ fixed}).
+ \label{a:eq8}
+\end{equation}
+Here $O_p$ allows dependence on the fixed integer $p$. The second
+identity uses $\tr B=1$ and positivity. Odd expectations vanish.
+
+\para{Operator norm bound}
+For completeness, $\E\lambda_{\max}(G_{\rm ref})\le2$ by Gaussian comparison
+with $2\operatorname{Re}\langle v,\mathbf z\rangle/\sqrt{L_c}$ on complex unit
+vectors, where $\mathbf z$ is standard complex normal. For unit vectors $v,w$, the increment variance of $v^\dagger G_{\rm ref}v$ is $2(1-|\langle v,w\rangle|^2)/L_c$, bounded
+by that of the comparison process. Gaussian concentration at Lipschitz
+constant $L_c^{-1/2}$ and a union bound for $\pm G_{\rm ref}$ give
+$(\E\norm{G_{\rm ref}}_{\op}^{2p})^{1/(2p)}\le2+C\sqrt{p/L_c}$ \cite[Chs.~5,7]{versh}.
+Take $p=n^2$ in \eqref{a:eq8}. Since $L_c\ge n^{10}$, Markov bounds
+$\Prb(\norm{G_x}_{\op}>2+\kappa)$ by
+$D[(2+o(1))/(2+\kappa)]^{2p}=o(1)$ for every fixed $\kappa>0$.
+
+
+\Needspace{7\baselineskip}
+\subsection{Admissibility and the information gap}\label{a:5}
+Take $0<\alpha<1/2$, and then $\kappa>0$ with $\alpha(2+\kappa)<1$.
+Condition on the symmetric convex event $\mathcal K=\{\norm{G_x}_{\op}
+\le2+\kappa\}$. Define the alternative
+\begin{equation}
+ \rho_x=(S_n+\alpha B G_x)/D .
+ \label{a:eq9}
+\end{equation}
+It has trace one, the same two marginals as $\sigma$ and
+$\rho_x\succeq c_\alpha\sigma$ for a fixed positive $c_\alpha$ at large
+$n$. For the last assertion use $|\alpha B G_x|\preceq\alpha(2+\kappa)B$ and
+$B\preceq S_n/(1-\delta)^2$. The alternative with $S_n$ replaced by
+$B$ in \eqref{a:eq9} is also physical, with the corresponding two marginals.
+The joint trace distance between the two alternatives is at most $2\delta$
+by \eqref{a:eq7}, as is the distance between either pair of marginals. Thus their
+mutual informations differ uniformly by $o(1)$ by \cite{aud}.
+
+\para{Weighted spectral law}
+For the latter state the product of its marginals is $B/D$.
+Since $B$ commutes with $G_x$, its mutual information is
+$\tr[B\phi(\alpha G_x)]/\log2$, where
+$\phi(t)=(1+t)\log(1+t)-t$. On $\mathcal K$ the expected weighted
+spectral law converges to the variance-one semicircle. In fact \eqref{a:eq8}
+gives every fixed moment. Restricting to $\mathcal K$ changes such moments
+by $o(1)$ by Cauchy--Schwarz with the doubled moment. Polynomial
+approximation on the compact interval then gives convergence of the mean.
+
+For concentration, $G_x$ is a GUE series on the reserved system.
+For every unit vector $v$ on the whole space,
+\[
+ \sum_s |v^\dagger B_s v|^2\le L_c^{-1}.
+\]
+For each product $C$ of the block and flag factors, completeness gives
+\[
+ \sum_j |v^\dagger(C\otimes F_j)v|^2
+ =L_c^{-1}\norm{\Tr_{\rm other}[(C\otimes I)vv^\dagger]}_F^2 .
+\]
+Writing $v$ as a matrix $V$ of Frobenius norm one, the last squared
+norm is $\norm{V^\dagger C V}_F^2\le\Tr(V^\dagger C^2 V)$, up to a
+transpose. Sum over $C$. It follows that
+$\norm{G_x-G_y}_{\op}\le\norm{x-y}_2/\sqrt{L_c}$.
+On $\mathcal K$ the weighted trace functional is therefore
+$O_\alpha(1/\sqrt{L_c})$-Lipschitz by eigenvalue comparison inside
+each eigenspace of $B$. Extend it with the same Lipschitz constant
+and clip to its bounded range. Gaussian concentration and
+$\Prb(\mathcal K)\to1$ yield convergence in probability to
+\begin{equation}
+ F(\alpha)=\int_{-2}^2\phi(\alpha t)\frac{\sqrt{4-t^2}}{2\pi\log2}\,\dd t.
+ \label{a:eq10}
+\end{equation}
+For $0<\alpha<1/2$, pairing $t$ and $-t$ makes the derivative positive. At the endpoint, $Z=(t+2)/4$ has law $\mathrm{Beta}(3/2,3/2)$. With $\psi$ the digamma function, differentiation of the beta integral gives
+\[
+ F(1/2)\log 2=\EE[2Z\log(2Z)]
+  =\log 2+\psi(5/2)-\psi(4)=5/6-\log 2.
+\]
+Continuity follows by bounded convergence. Choose $\alpha$ with $g<F(\alpha)<R_{\rm cap}$.
+The final restriction to the QMI interval is deferred until after the
+adaptive comparison.
+
+
+\Needspace{7\baselineskip}
+\subsection{Information bound for adaptive settings}\label{a:6}
+Let $p_{\theta z}=\Tr(\sigma E_{\theta z})$ and let $f_{\theta z}$ be the
+column vector with entries $\Tr(BB_s E_{\theta z})/D$. The likelihood is
+$p_{\theta z}+\alpha f_{\theta z}^\top x$. Put
+\begin{equation}
+ M_\theta=\sum_z f_{\theta z}f_{\theta z}^\top/p_{\theta z},\qquad
+ \norm{M_\theta}_F\le\gamma:=\delta^{-2}(\sqrt\mu/Z^2)^{2l}.
+ \label{a:eq11}
+\end{equation}
+To verify \eqref{a:eq11}, the product null includes $\tau^{\otimes 2l}$ with
+maximally mixed extra qubits at weight $\delta^2$. Replace its denominator
+by this lower bound, using positive order. The resulting matrices
+factor. Each signal block contributes at most $\sqrt\mu/Z^2$, since
+$D_0 C_i=A_i/Z$. The complete GUE basis and the flags contribute
+at most one each, as follows also by bounding their positive matrices
+by their traces. For every outcome $\norm{f_{\theta z}}\le
+\Tr(BE_{\theta z})/D\le p_{\theta z}/(1-\delta)^2$ by Cauchy--Schwarz
+in the normalized state proportional to $B^{1/2} E_{\theta z} B^{1/2}$
+and $\sum B_s^2=\id$.
+
+\para{Posterior updates}
+Include the policy coins in the history. Under the $\mathcal K$-conditioned
+prior let $u_t,V_t$ be the posterior mean and covariance of $x$.
+Then $u_0=0$ and $V_t\preceq I$. The density is standard Gaussian
+times a log-concave function, the convex indicator times positive affine
+likelihoods on its support. The log partition function of a linear tilt
+minus half the squared tilt norm is concave by completing the square and
+applying Pr\'ekopa's theorem \cite{prek}. Its Hessian is $V_t-I$ at zero.
+All settings are fixed along the given history.
+
+At the next chosen setting $a$ the predictive probabilities are
+$q_z=p_{az}+\alpha f_{az}^\top u_t\ge c_\alpha p_{az}$. Bayes' rule gives
+$u_{t+1}-u_t=\alpha V_t f_{az}/q_z$. For any \emph{fixed} probe $\theta$,
+$J_t=M_\theta^{1/2}u_t$ is a martingale with jumps bounded by
+$C\sqrt\gamma$ and conditional squared increments at most
+$C\Tr(M_\theta V_t M_a V_t)\le C\gamma^2$ in expectation.
+
+\para{Uniform bound over the settings}
+For $\lambda=1/(C\sqrt\gamma)$ small enough that $\lambda$ times each
+jump norm is at most one, the Hessian norm of $f(y)=\cosh(\lambda\norm y)$
+is at most $\lambda^2 f(y)$. Along one jump $f$ grows by at most a factor
+$e$. Taylor's formula gives $\E f(J_t)\le e^{C't\gamma}$.
+For $t\gamma\le1$ integrate the union tail
+$\min(1,2\cdot3^m e^{C'-\lambda s})$ to obtain
+$\E\max_\theta u_t^\top M_\theta u_t\le C''m^2\gamma$.
+Thus the transcript KL to the null is at most $C N m^2\gamma$ by the
+chain rule and $\chi^2(q,p_a)=\alpha^2 u_t^\top M_a u_t$.
+For $N=\lfloor1/(m^3\gamma)\rfloor$ this vanishes. Pinsker and the final
+conditioning from Section~\ref{a:5} give total variation $o(1)$. The
+discarded prior mass under $\mathcal K$ tends to zero, and generating the
+transcript contracts total variation. Uniform success requires total
+variation at least $1/3$. Finally $\gamma^{-1}=\delta^2 b^{kl}$ and
+$kl=n-O(\log n)$, proving the block lemma.
+
+
+\Needspace{7\baselineskip}
+\subsection{An explicit three-qubit block}\label{a:7}
+Use the spin $U=(X+\pauliy+Z)/\sqrt3$ and its eigenbasis on each site.
+On three sites, let $\tau$ be the equal mixture of the all-plus and
+all-minus $U$ eigenstates. In every Pauli setting the two constant sign
+strings have probability $1/4$ each and the other six have probability
+$1/12$ each. The following construction specifies a list of Hermitian
+matrices through real Gram factors. All families in the list are concatenated.
+
+\para{Diagonal matrices}
+Write $U_J$ for $U$ on $J$ and identity elsewhere, and $U_{123}$ for
+the full product. Use two lists of matrices expanded on the ordered
+families $(I,U_{12},U_{13},U_{23})$ and $(U_1,U_2,U_3,U_{123})$.
+The respective coefficient matrices $L$ must satisfy $LL^\top$ equal to
+\[
+ \begin{pmatrix}a&b\mathbf e^\top\\ b\mathbf e&c\mathbf e\mathbf e^\top\end{pmatrix},
+ \qquad
+ \begin{pmatrix}(e-f)I_3+f\mathbf e\mathbf e^\top&\ell_0\mathbf e\\
+                       \ell_0\mathbf e^\top&h\end{pmatrix},
+ \qquad \mathbf e=(1,1,1)^\top.
+\]
+Take any real Gram factor $L$ and use one matrix per column.
+We need a large value of $Z^4/\mu$ while keeping both Gram matrices positive. The following integers give a feasible point for these constraints. Their scale is immaterial because the ratio is homogeneous.
+
+\begin{equation}
+\begin{split}
+ (a,b,c)&=(3091,12116,47508),\\
+ (f,e,\ell_0,h)&=(13767,17746,74726,369981),\\
+ (r,s,t)&=(38964,8553,288621).
+\end{split}\label{a:eq12}
+\end{equation}
+These matrices are positive semidefinite since $ac-b^2=49772$,
+$e>f>0$ and $(e+2f)h-3\ell_0^2=814452$.
+
+\para{Flip matrices}
+On $\ell$ selected sites, let $x,\bar x$ be opposite $U$ eigenstrings.
+For weight $v>0$ include both Hermitian matrices
+\[
+ \sqrt{2^{\ell-2}v}\,(|x\rangle\langle\bar x|+|\bar x\rangle\langle x|),
+ \qquad
+ i\sqrt{2^{\ell-2}v}\,(|x\rangle\langle\bar x|-|\bar x\rangle\langle x|).
+\]
+For each pair of sites take $x=+-$, once with weight $r$ and identity
+on the remaining site, once with weight $s$ and $U$ there.
+On all three sites use each of the three complementary pairs of
+nonconstant strings once, with weight $t/3$.
+
+\para{Physical variance}
+The sum of squares for one flip pair is $2^{\ell-1}v$ times the
+projection onto its two strings. Hence $\sum A_i^2$ has eigenvalue
+$v_+=a+6b+9c+3e+6f+6\ell_0+h=1457536$ on constant strings and
+$v_-=a-2b+c+3e-2f-2\ell_0+h+4(r+s)+4t/3=847496$ on the others.
+Every flip preserves these two sectors. This proves \eqref{a:eq5}, with
+$Z=(\sqrt{v_+}+3\sqrt{v_-})/4$.
+
+
+\Needspace{7\baselineskip}
+\subsection{Verification of the three-qubit block}\label{a:8}
+Index subsets by three-bit masks $0,\ldots,7$. Let $F_{z,J}=\chi_J(z)$,
+$D_w=\diag_J 3^{|J|}$ and $p$ be the diagonal sign law of $\tau$.
+Then $P=F^\top p F$ has unit diagonal, $1/3$ when the masks differ
+in two positions and zero elsewhere. Define a real $8\times 8$ matrix
+$C$ by inserting the two Gram matrices of Section~\ref{a:7} on the even and odd
+masks, respectively. Add $r$ on each weight-two diagonal and $3s+t$
+on the weight-three diagonal. For every choice of axes,
+\[
+ RR^\top=\frac{1}{64} F D_w^{-1/2} C D_w^{-1/2} F^\top .
+\]
+For each diagonal basis element we have $\Tr(E_z U_J)=3^{-|J|/2}\chi_J(z)$.
+For a single sign projector the squared modulus of its off-diagonal
+entry in the $U$ basis is $(1-1/3)/4=1/6$, and the entry changes sign
+with the outcome. For $\ell$ flips the real and imaginary quadratures
+therefore contribute $2^\ell v(1/6)^\ell=v3^{-\ell}$ times the
+outer product of the corresponding parity vector, before division
+by $64$. A remaining factor $U$ adds its sign and a factor $1/\sqrt3$
+on each side. All phase dependence has disappeared.
+
+Using $F^\top F=8I$ in the Fisher matrix calculation gives
+\[
+ L=D_w^{-1/2}P^{-1}D_w^{-1/2},\qquad
+ \mu=\Tr(CLCL)=7270060757/8 .
+\]
+The lower endpoint is consequently
+\begin{equation}
+ b_3=\left[
+ \frac{8}{7270060757}
+ \left(\frac{\sqrt{1457536}+3\sqrt{847496}}4\right)^4
+ \right]^{1/3},\qquad
+ 10.217762 < b_3 < 10.217763 .
+ \label{a:eq13}
+\end{equation}
+The strict bounds use integer square-root enclosures with denominator
+$10^{14}$. The calculation of $RR^\top$ from the one-site projectors uses all 27 settings and retains the complex phases.
+Equation \eqref{a:eq4} and the block lemma now prove Theorem~\ref{th:test}.
+
+\para{Slack in the block inequalities}
+Here $\tr S^2=1000006$ and $\Tr(D_w P D_w P)=1120$, so $10^3\pnorm{\tau}^2
+=1120$. The two ratios in \eqref{a:eq6} are
+\[
+ \frac{\tr S^2}{Z^2}=1.01565\ldots,\qquad
+ \frac{\tr S^2}{\sqrt{1120\,\mu}}=0.99121\ldots .
+\]
+The construction therefore falls short of its own upper bound
+$1120^{1/3}=10.38498\ldots$ from \eqref{a:eq4}.
+In \eqref{a:eq7}, $\pnorm{\omega}<\pnorm{\tau}$ since
+$\pnorm{\omega}^2=1+3[(\sqrt{v_+}-\sqrt{v_-})/(4Z)]^2/25$.
+This comparison concerns the specified marginals only. Neither ratio
+bounds the efficiency of arbitrary tests.
+
+
+\Needspace{7\baselineskip}
+\subsection{Exact testing base for restricted marginals}\label{a:9}
+Here we use blocks with $S$ scalar, so the state $\omega$ in \eqref{a:eq7}
+is maximally mixed. The scaling of each whole block family cancels
+from $b$. There are two useful equalities in \eqref{a:eq6}.
+
+\para{One site}
+Take $\tau=I/2$ and the matrices $(I,\sqrt3 X,\sqrt3 \pauliy,\sqrt3 Z)$.
+Then $S^2=10 I$, $\mu=10$ and the copy base is $10$.
+The upper bound follows from \eqref{a:eq4}. Since $\pnorm{\omega}\ge1$ with equality
+only at maximal mixing, this proves Theorem~\ref{th:marg} at $K=1$.
+
+\para{Two sites}
+Use $\tau=(II+UU)/4$, $V=(X-\pauliy)/\sqrt2$ and $W=(X+\pauliy-2Z)/\sqrt6$.
+Juxtaposition denotes tensor product. Take
+\[
+ \sqrt2(II+5UU),\quad\sqrt8(UI+IU),\quad\sqrt2(UI-IU),
+ \quad\sqrt8(VV+WW),\quad\sqrt8(VW-WV).
+\]
+Their squares sum to $104I$. In all nine settings the sign law is
+$p_{xy}=(1+xy/3)/4$. With the two-site versions of $F,P,D_w$ in
+Section~\ref{a:8}, the Pauli coefficient matrix on compatible words has row
+Gram matrix $P D_w P$. To compute this matrix, for axes $a,b$ write
+$a=U/\sqrt3+v_a V+w_a W$ and similarly for $b$. With rows ordered as
+$II,aI,Ib,ab$, the coefficient matrix is
+\[
+ \begin{pmatrix}
+ \sqrt2&0&0&0&0\\
+ 0&\sqrt{8/3}&\sqrt{2/3}&0&0\\
+ 0&\sqrt{8/3}&-\sqrt{2/3}&0&0\\
+ 5\sqrt2/3&0&0&\sqrt8(v_av_b+w_aw_b)&\sqrt8(v_aw_b-w_av_b)
+ \end{pmatrix}.
+\]
+Use $v_a^2+w_a^2=v_b^2+w_b^2=2/3$ to obtain the stated Gram matrix.
+Hence $\mu=\Tr(D_w P D_w P)=104$,
+$\pnorm{\tau}^2=104/100$ and the copy base is $\sqrt{104}$.
+The product null uses a vanishing weight of this $\tau$ on many blocks.
+Its trace distance to maximal mixing tends to zero. A promise of
+convergence in trace norm therefore does not imply the base $10$.
+
+\para{Interpolation by tensor products}
+Fix $K\in[1,\sqrt{104}/10]$ and let
+$\beta=\log K/\log(\sqrt{104}/10)$. Reserve $r=\lceil5\log_2 n\rceil$
+qubits and a flag on each side as above. Write $N_0=n-r-1$ and use
+$l_2=\lfloor\beta N_0/2\rfloor$ two-site blocks and $l_1=N_0-2l_2$
+one-site blocks per register. In \eqref{a:eq7} replace the two tensor powers by
+the respective products over these blocks. The proof of the block lemma
+uses only multiplicativity of the block contractions, so \eqref{a:eq11} gives
+a lower cost up to polynomial factors of
+$10^{l_1}104^{l_2}=(10K)^{n-O(\log n)}$.
+The marginal states can be disclosed to the controller in advance.
+
+By the triangle inequality and multiplicativity,
+$\pnorm{\eta}^2\le(104/100)^{l_2}\le K^n$. Thus the hard inputs satisfy the constraint of Theorem~\ref{th:marg}. Bound \eqref{a:eq4} applies to that whole class,
+including arbitrary states with those norm constraints.
+The two costs agree up to polynomial factors, proving Theorem~\ref{th:marg}.
+
+\Needspace{7\baselineskip}
+\subsection{Tomography under a mutual information constraint}\label{a:tomo}
+Let $\alpha=\min\{0.4,\sqrt R\}$ and $0<\xi\le\alpha/4$.
+We give details for the cap and the numerical trace tolerance.
+The high-weight construction follows the Pauli tomography and
+mixedness literature \cite{tomo,mixed}. Put $j=\lfloor0.9m\rfloor$,
+$r=\binom mj3^j$ and choose independent fair signs $x_P$ on
+this shell. Let
+\[
+       G_x=r^{-1/2}\sum_{w(P)=j}x_PP,\qquad
+       T_x=I+\alpha G_x .
+\]
+Then $\hs{G_x}^2=1$ and $\on{G_x}\le2.1$ with probability
+$1-o(1)$. For the latter use \cite[Corollary 2.17]{bvh} at
+tail parameter $m^2$. Both matrix variance sums are identity,
+the summand norm is $r^{-1/2}$ and the entry covariance has
+operator norm $D/r$ by Pauli orthogonality in ordinary Frobenius
+norm. This also bounds the squared weak variance. Since $r/D$
+grows exponentially, all correction terms tend to zero.
+Also retain only signs with $\tr G_x^4\le 5/2$. This event has
+probability bounded below. In fact sign pairing gives
+\[
+   \EE\tr G_x^4=2-2/r+r^{-2}\sum_{P,Q}\tr(PQPQ)=2+o(1) .
+\]
+For fixed supports the average commutation sign is $(-1/3)^u$
+where $u\ge 2j-m$ is the overlap size. Apply Markov's inequality.
+Both signs of a retained perturbation give positive states
+bounded by $1.84I$ in $T$ units. The marginals are maximally
+mixed since every word meets both sides.
+Averaging the two entropy deficits over opposite signs shows that at least half the retained signs satisfy $I\le\alpha^2\le R$. The scalar bound used in this average is
+
+\[
+ \tfrac12[(1+y)\log_2(1+y)+(1-y)\log_2(1-y)]\le y^2
+                 \qquad(|y|\le1),
+\]
+by the positive even series whose coefficients sum to one.
+Restrict the uniform cube to the retained signs with $I\le R$.
+Its mass before conditioning is bounded below.
+
+For any proposed reconstruction, let $A$ be the set of allowed
+signs it estimates within trace distance $\xi$. The Hamming
+distance between $A$ and $-A$ exceeds $r/2500$ when $A$ is
+nonempty. In fact the trace distance between the states at $x$
+and $-x$ is at least $\alpha/\sqrt{5/2}$ since
+$\tn{G_x}\ge(\tr G_x^2)^{3/2}/(\tr G_x^4)^{1/2}$ by H\"older. Moving $r/2500$ signs costs at
+most $\alpha/50$ in trace distance by normalized Hilbert--Schmidt
+domination. The difference exceeds $2\xi$. One of the distances
+of a uniform cube point to $A$ and $-A$ is at least $r/5000$,
+and their expectations are equal. The bounded differences
+inequality for Hamming distance to $A$ gives
+$\PP(A)\le e^{-\Omega(r)}$ on the cube, hence also under the
+conditioned prior.
+
+For each setting and each retained sign vector the chi-squared
+divergence of the sign law from uniform is
+$\alpha^2\binom mj/r=\alpha^2\,3^{-j}$ by parity orthogonality.
+The chain rule relative to the same controller with uniform signs
+bounds the mutual information between the latent signs and
+an $s$-shot transcript by $s\cdot\alpha^2\,3^{-j}$ in nats.
+Under the product of the two marginals of this joint law, the
+success event has probability at most $e^{-\Omega(r)}$ by the
+preceding ball estimate. Binary data processing therefore requires
+$\Omega(r)$ nats for success $2/3$. Thus
+\[
+                s=\Omega(r3^j)=\Omega(100^n/\sqrt n).
+\]
+For the upper bound each shadow in $T$ units has the form
+\[
+     Y=\bigotimes_i(\Id+3z_i\theta_i),\qquad \hs{Y}^2=10^m.
+\]
+Averaging $s$ independent shadows gives expected squared normalized Hilbert--Schmidt error at most $10^m/s$. Projection onto the set of rescaled states cannot increase this error.
+Since $\tn X\le\hs X$, Markov's inequality gives the required accuracy with $O(10^m/\xi^2)$ copies.
+
+
