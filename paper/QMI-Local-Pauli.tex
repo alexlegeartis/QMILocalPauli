@@ -123,13 +123,13 @@ with Local Pauli Measurements\par}
 {\large Alexey Kravatskiy\par}
 \end{center}
 \begin{abstract}
-We show that, under local Pauli measurements, estimating the quantum mutual information (QMI) of two $n$-qubit registers requires exponentially more copies than testing their independence and exponentially fewer than reconstructing their joint state. The result holds for any fixed error tolerance $\eps>0$ in bits, even when the measurement axes for each copy depend on all previous outcomes.
+We show that estimating the quantum mutual information (QMI) of two $n$-qubit registers from local Pauli measurements requires exponentially more copies than testing exact independence and exponentially fewer than full tomography. This holds for arbitrary states at any fixed estimation error $\eps>0$ and testing gap $g>0$, both in bits. Each copy yields all $2n$ signs. Our lower bounds allow the axes to depend on all previous records.
 
-For example, estimating QMI to within $0.1$ bit requires between $85.72044^n$ and $94.63727^n$ copies in the worst case for all sufficiently large $n$. Tomography to small fixed trace distance requires $100^{n+o(n)}$ copies. By contrast, known bounds on entropy estimation and tomography imply that with collective measurements the saving is only a factor of order $n^4$ at small fixed errors.
+For example, estimating QMI to within $0.1$ bit requires between $85.72044^n$ and $94.63727^n$ copies in the worst case for all sufficiently large $n$. Tomography to sufficiently small fixed trace distance requires $100^{n+o(n)}$ copies. By contrast, known bounds on entropy estimation and tomography imply that with collective measurements the saving is only a factor of order $n^4$ at small fixed errors.
 
-Testing independence becomes exponentially harder when the null hypothesis allows even a small amount of correlation. Write $I$ for QMI in bits. For any fixed $g>0$, testing $I=0$ against $I\ge g$ takes at most $12^{n+o(n)}$ copies. Replacing $I=0$ by $I\le\eta$ for any fixed $0<\eta<g$ raises the required number of copies above $85.72044^n$ for all sufficiently large $n$. These exponential gaps persist even under a fixed cap $I\le R$ with $R>\max\{2\eps,g\}$.
+Write $I$ for QMI in bits. Testing exact independence ($I=0$) against $I\ge g$ takes at most $12^{n+o(n)}$ copies. Allowing $I\le\eta$ under the null for any fixed $0<\eta<g$ raises the cost above $85.72044^n$ copies for all sufficiently large $n$. Both exponential gaps and the lower bound for tolerant testing persist under any fixed cap $I\le R$ with $R>\max\{2\eps,g\}$.
 
-The estimation lower bound combines moment matching with an analysis of the full sequence of adaptive measurements. For the upper bound, we choose the Pauli axes independently and uniformly and use positivity of the state to control posterior moments.
+The estimation lower bound combines moment matching with perturbations of high Pauli weight. The estimator uses independent uniform settings and unrestricted classical computation. We use a Gaussian approximation based on local shadows and exploit positivity to control the posterior moments needed for a polynomial approximation to the entropy.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
